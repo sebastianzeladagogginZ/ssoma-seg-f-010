@@ -2327,7 +2327,7 @@ var CONFIG = {
 
 /* Versión del panel — SUBIR con cada modificación publicada (V17, V18, …).
    Se muestra al pie del menú lateral (id="verBadge"). */
-var PANEL_VERSION = "V70";
+var PANEL_VERSION = "V71";
 
 /* ===== Usuarios DEMO (ficticios — solo se usan sin endpoint; el acceso real
    se valida en el servidor contra la pestaña "Jefes" del Sheet) ===== */
@@ -3310,6 +3310,24 @@ function cobPorSemana(arr){
    Se decidió con el historial de ATS ago–oct 2026. */
 var CUADRILLAS_ROTATIVAS=["PLANTA EXTERNA ▸ ON Negocios","MANTENIMIENTO ▸ Mangas Críticas","MANTENIMIENTO ▸ Mantenimiento - Ultra"];
 function esDivRotativa(comp){ return CUADRILLAS_ROTATIVAS.some(function(k){ return norm(k)===norm(comp); }); }
+/* V71 · Cuadrillas RETIRADAS de una división. Las demás CONSERVAN su número (no se
+   renumera): Normalización de Red queda CU 1, 2, 4, 5, 6. El total de la hoja «Cuadrillas»
+   sigue siendo el N° más alto (6); la retirada simplemente no se exige.
+   Sin efecto retroactivo, igual que las altas y bajas del padrón (V69): rige desde la
+   semana (sáb→vie) que contiene «desde»; las semanas anteriores siguen contándola.
+   Si después alguien registra ese N° en la división vieja, va a «N° fuera de lista»
+   (se ve aparte y no suma ni resta). El formulario y la app ATS bloquean ese N° ahí. */
+var CUADRILLAS_RETIRADAS={
+  // 16-dic-2026 · pedido de R. Quispe: la CU 3 pasó a PLANTA EXTERNA ▸ ON Negocios (allí sigue como CU 3).
+  "MANTENIMIENTO ▸ Normalización de Red": { "3": { desde:"2026-12-12", destino:"PLANTA EXTERNA ▸ ON Negocios" } }
+};
+function cuadRetiro(comp, num){
+  var m=null; Object.keys(CUADRILLAS_RETIRADAS).forEach(function(k){ if(norm(k)===norm(comp)) m=CUADRILLAS_RETIRADAS[k]; });
+  return (m && m[numCuadrilla(num)]) || null;
+}
+// Sábado (ISO) de la semana desde la que ya no está en la división; "" si sigue en ella.
+function cuadRetiroDesde(comp, num){ var r=cuadRetiro(comp,num); if(!r) return ""; var s=sabadoDe(r.desde); return s?fechaISO(s):r.desde; }
+function cuadRetiradaEn(comp, num, iso){ var d=cuadRetiroDesde(comp,num); return !!d && !!iso && iso>=d; }
 // "06" → "6" (el formulario guarda el N° tal cual se tipeó).
 function numCuadrilla(v){ var s=String(v==null?"":v).trim(); return /^\d+$/.test(s)?String(parseInt(s,10)):s; }
 function porNumero(a,b){ return (+a)-(+b) || String(a).localeCompare(String(b)); }
@@ -3335,8 +3353,9 @@ function novDe(div, unidad){ return (APP.novIdx && APP.novIdx[novClave(div,unida
 function novEnDia(div, unidad, iso){ var L=novDe(div,unidad); for(var i=0;i<L.length;i++){ if(L[i].desde<=iso && iso<=L[i].hasta) return L[i]; } return null; }
 function novEnRango(div, unidad, de, ha){ var L=novDe(div,unidad), r=null; for(var i=0;i<L.length;i++){ if(L[i].hasta>=de && L[i].desde<=ha && (!r || L[i].hasta>r.hasta)) r=L[i]; } return r; }
 function diasNoDisp(div, unidad, de, ha){
-  if(!novDe(div,unidad).length) return 0;
-  var n=0, g=0; for(var d=parseISO(de); d && fechaISO(d)<=ha && g++<400; d.setDate(d.getDate()+1)){ if(esDiaLaborable(d) && novEnDia(div,unidad,fechaISO(d))) n++; }
+  var rd=cuadRetiroDesde(div,unidad);                  // V71: cuadrilla retirada → desde ese día no se le exige
+  if(!novDe(div,unidad).length && !rd) return 0;
+  var n=0, g=0; for(var d=parseISO(de); d && fechaISO(d)<=ha && g++<400; d.setDate(d.getDate()+1)){ var iso=fechaISO(d); if(esDiaLaborable(d) && ((rd && iso>=rd) || novEnDia(div,unidad,iso))) n++; }
   return n;
 }
 function diasDisp(div, unidad, de, ha){ return Math.max(0, diasLaborables(de,ha)-diasNoDisp(div,unidad,de,ha)); }
@@ -3371,7 +3390,7 @@ function udUnidad(d, key, de, ha){ return d.rotativa ? diasLaborables(de,ha) : d
 function udDiv(d, de, ha){
   var base=diasLaborables(de,ha);
   if(d.rotativa || !d.unidades || !d.unidades.length) return d.total*base;
-  var s=0; d.unidades.forEach(function(u){ s+= novDe(d.comp,u.key).length ? diasDisp(d.comp,u.key,de,ha) : base; });
+  var s=0; d.unidades.forEach(function(u){ s+= (novDe(d.comp,u.key).length || u.retiro) ? diasDisp(d.comp,u.key,de,ha) : base; });
   return s;
 }
 // Trae las marcas del servidor (liviano). Solo vuelve a pintar si algo cambió.
@@ -3515,19 +3534,21 @@ function coberturaDeSemana(weekItems, sab){
     d.nums[num]=1;                                      // dedup: misma cuadrilla no suma 2 veces
   });
   return Object.keys(porDiv).map(function(k){
-    var d=porDiv[k], reg=Object.keys(d.nums).sort(porNumero), lista, fuera=[], dentro, nD=0;
+    var d=porDiv[k], reg=Object.keys(d.nums).sort(porNumero), lista, fuera=[], dentro, nD=0, nR=0;
     if(esDivRotativa(d.comp)){
       // Sin lista fija: cuentan las cuadrillas distintas que registraron (tope al total).
       lista=reg.map(function(n){ return { num:n, ok:true }; });
       dentro=Math.min(reg.length,d.total);
     } else {
-      lista=[]; for(var i=1;i<=d.total;i++){ var nv=novSemana(d.comp,String(i),sab); if(nv) nD++; lista.push({ num:String(i), ok:!!d.nums[String(i)], nov:nv }); }
-      fuera=reg.filter(function(n){ return !(/^\d+$/.test(n) && +n>=1 && +n<=d.total); });
+      // V71: las cuadrillas retiradas esa semana no se listan (las demás conservan su N°: CU 1, 2, 4…).
+      var sISO=sab?fechaISO(sab):"", fueraDeDiv=function(n){ return cuadRetiradaEn(d.comp,n,sISO); };
+      lista=[]; for(var i=1;i<=d.total;i++){ if(fueraDeDiv(String(i))){ nR++; continue; } var nv=novSemana(d.comp,String(i),sab); if(nv) nD++; lista.push({ num:String(i), ok:!!d.nums[String(i)], nov:nv }); }
+      fuera=reg.filter(function(n){ return !(/^\d+$/.test(n) && +n>=1 && +n<=d.total && !fueraDeDiv(n)); });
       dentro=lista.filter(function(c){ return c.ok && !c.nov; }).length;
     }
-    var act=d.total-nD, faltan=Math.max(act-dentro,0);
+    var base=d.total-nR, act=base-nD, faltan=Math.max(act-dentro,0);
     var pct=act?Math.round(dentro/act*100):(nD?100:0);
-    return { tipo:"cuadrilla", comp:d.comp, total:act, totalBase:d.total, noDisp:nD, dentro:dentro, faltan:faltan, pct:pct,
+    return { tipo:"cuadrilla", comp:d.comp, total:act, totalBase:base, noDisp:nD, dentro:dentro, faltan:faltan, pct:pct,
              lista:lista, fuera:fuera, rotativa:esDivRotativa(d.comp) };
   });
 }
@@ -4746,9 +4767,14 @@ function prodDivisiones(){
   var out=[], meta=metaCuadrillas();
   Object.keys(meta).forEach(function(comp){
     if(!divEnAlcanceCob(comp)) return;
-    var total=+meta[comp]||0, rot=esDivRotativa(comp), u=[];
-    if(!rot) for(var i=1;i<=total;i++) u.push({ key:String(i), label:"CU "+i });
-    out.push({ comp:comp, tipo:"cuadrilla", total:total, rotativa:rot, unidades:u });
+    var total=+meta[comp]||0, rot=esDivRotativa(comp), u=[], vig=total, hoyI=fechaISO(new Date());
+    // V71: una cuadrilla retirada sigue en la lista (para las semanas en que SÍ estuvo) con «retiro»;
+    // desde ese día no se le exige y las vistas la ocultan en los períodos posteriores. total = las vigentes hoy.
+    if(!rot) for(var i=1;i<=total;i++){
+      var rd=cuadRetiroDesde(comp,i), rt=rd?cuadRetiro(comp,i):null; if(rd && rd<=hoyI) vig--;
+      u.push(rd ? { key:String(i), label:"CU "+i+" (pasó a "+divName(rt.destino)+")", retiro:rd, destino:rt.destino } : { key:String(i), label:"CU "+i });
+    }
+    out.push({ comp:comp, tipo:"cuadrilla", total:(rot?total:vig), rotativa:rot, unidades:u });
   });
   Object.keys(PADRON_INDIVIDUAL).forEach(function(ab){
     var porDiv={}, orden=[];
@@ -4792,7 +4818,7 @@ function prodIndice(docs, divs){
     if(!d) return;
     var num=numCuadrilla(r.cuadrilla)||"—";
     if(d.rotativa){ (d.idx[num]=d.idx[num]||[]).push(it); return; }
-    if(d.idx[num]) d.idx[num].push(it); else (d.fuera[num]=d.fuera[num]||[]).push(it);
+    if(d.idx[num] && !cuadRetiradaEn(d.comp,num,r.fecha)) d.idx[num].push(it); else (d.fuera[num]=d.fuera[num]||[]).push(it);   // V71: N° retirado → fuera de lista
   });
   divs.forEach(function(d){ if(d.rotativa) d.unidades=Object.keys(d.idx).sort(porNumero).map(function(k){ return { key:k, label:"CU "+k }; }); });
 }
@@ -4943,7 +4969,7 @@ function renderCuadroFusionado(divs, hoy, ini){
   var calc=function(d,S){
     var st=S.dias.map(function(di){
       var z={ di:di, fut:(di>hoy || di<ini), req:0, hoy:(di===hoy), a:0, c:0 };
-      if(!z.fut){ if(d.rotativa) z.req=d.total; else d.unidades.forEach(function(u){ if(!novEnDia(d.comp,u.key,di)) z.req++; }); var x=prodSumar(d.idx,di,di); z.a=x.a; z.c=x.c; }
+      if(!z.fut){ if(d.rotativa) z.req=d.total; else d.unidades.forEach(function(u){ if(!novEnDia(d.comp,u.key,di) && !(u.retiro && di>=u.retiro)) z.req++; }); var x=prodSumar(d.idx,di,di); z.a=x.a; z.c=x.c; }
       return z;
     });
     var de=S.de<ini?ini:S.de, ha=S.ha<hoy?S.ha:(S.cur?(ayer>=de?ayer:hoy):hoy), ev={pct:null,cls:"n"};
@@ -5014,7 +5040,8 @@ function prodAnalisisHTML(d, R, dias, per){
   var prev=prodRangoPrevio(per,R), evp=null;
   if(prev){ var xp=prodSumar(d.idx,prev.desde,prev.hasta); evp=prodEval(xp.a,xp.c,udDiv(d,prev.desde,prev.hasta),1); }
   // por unidad (cuadrilla CU n o persona), peor primero · dd = días exigidos sin los de vacaciones o destaque
-  var us=d.unidades.map(function(u){ var y=prodContar(d.idx[u.key],R.desde,R.hasta), dd=udUnidad(d,u.key,R.desde,R.hasta);
+  var us=d.unidades.filter(function(u){ return !(u.retiro && R.desde>=u.retiro); })      // V71: retirada antes del período → no se lista
+    .map(function(u){ var y=prodContar(d.idx[u.key],R.desde,R.hasta), dd=udUnidad(d,u.key,R.desde,R.hasta);
       return { key:u.key, label:u.label, a:y.a, c:y.c, dd:dd, nov:d.rotativa?null:novEnRango(d.comp,u.key,R.desde,R.hasta), ev:prodEval(y.a,y.c,dd,1) }; })
     .sort(function(p,q){ return (p.ev.pct==null?1e9:p.ev.pct)-(q.ev.pct==null?1e9:q.ev.pct) || String(p.label).localeCompare(String(q.label),undefined,{numeric:true}); });
   var cumplen=us.filter(function(u){ return u.ev.cls==="g"||u.ev.cls==="b"; });
@@ -5079,7 +5106,7 @@ function prodAnalisisHTML(d, R, dias, per){
     '<div class="pan-k">'+
       '<div><div class="l">ATS</div><div class="v"><b>'+x.a+'</b> / '+ev.exp+' · '+pctT(x.a)+'%</div><span class="mbar"><i style="width:'+Math.min(100,pctT(x.a))+'%"></i></span></div>'+
       '<div><div class="l">Charlas de 5 min</div><div class="v"><b>'+x.c+'</b> / '+ev.exp+' · '+pctT(x.c)+'%</div><span class="mbar cv"><i style="width:'+Math.min(100,pctT(x.c))+'%"></i></span></div>'+
-      '<div><div class="l">'+(esP?"Personas":"Cuadrillas")+' que cumplen</div><div class="v"><b>'+cumplen.length+'</b> de '+(d.rotativa?us.length+' registradas':(disp.length<d.total?disp.length+' disponibles':d.total))+'</div><div class="s">'+(nombresOk||'Ninguna todavía')+'</div></div>'+
+      '<div><div class="l">'+(esP?"Personas":"Cuadrillas")+' que cumplen</div><div class="v"><b>'+cumplen.length+'</b> de '+(d.rotativa?us.length+' registradas':(disp.length<us.length?disp.length+' disponibles':us.length))+'</div><div class="s">'+(nombresOk||'Ninguna todavía')+'</div></div>'+
       '<div><div class="l">Revisión SSOMA</div><div class="v"><b>'+st.Aprobado+'</b> aprobados</div><div class="s">'+st.Pendiente+' por revisar · '+st.Anulado+' anulados</div></div>'+
     '</div>'+
     '<div class="pan-hall"><h5>Hallazgos</h5><ul>'+H.map(function(h){ return '<li>'+h+'</li>'; }).join("")+'</ul></div>'+
@@ -5234,7 +5261,9 @@ function renderProdTabla(){
        sems.map(function(s){ var x=prodSumar(d.idx,s.desde,s.hasta); return '<td>'+prodCelda(prodEval(x.a,x.c,udDiv(d,s.desde,s.hasta),1),"d|"+d.comp+"|"+s.desde)+'</td>'; }).join("")+'</tr>';
     if(!open) return;
     d.unidades.forEach(function(u){
+      if(u.retiro && sems.length && sems[0].desde>=u.retiro) return;                         // V71: retirada antes de estas semanas → no se lista
       h+='<tr class="pt-u"><td title="'+esc(u.label)+'">'+esc(u.label)+'</td>'+sems.map(function(s){
+        if(u.retiro && s.desde>=u.retiro) return '<td><span class="pc n" title="Desde esta semana es de '+esc(u.destino||"otra división")+': no cuenta aquí">—</span></td>';
         var dd=udUnidad(d,u.key,s.desde,s.hasta), x=prodContar(d.idx[u.key],s.desde,s.hasta), ev=prodEval(x.a,x.c,dd,1);
         if(d.rotativa && !(x.a+x.c)) ev={ a:0, c:0, tot:0, exp:0, esp:0, pct:null, cls:"n" };   // rotativa: ese N° no trabajó esa semana
         if(!d.rotativa && !dd && s.dias){                                                      // toda la semana de vacaciones o destacada
