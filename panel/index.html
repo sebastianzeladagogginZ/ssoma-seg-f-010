@@ -2327,7 +2327,7 @@ var CONFIG = {
 
 /* Versión del panel — SUBIR con cada modificación publicada (V17, V18, …).
    Se muestra al pie del menú lateral (id="verBadge"). */
-var PANEL_VERSION = "V73";
+var PANEL_VERSION = "V74";
 
 /* ===== Usuarios DEMO (ficticios — solo se usan sin endpoint; el acceso real
    se valida en el servidor contra la pestaña "Jefes" del Sheet) ===== */
@@ -3581,7 +3581,7 @@ var NET_ONSITE="ON-Site - Corporativo", NET_INST="Instalaciones - Corporativo";
 var PADRON_INDIVIDUAL={
   "NETWORKING":[
     // ── ON-Site - Corporativo ──
-    {dni:"41421543",nombre:"QUISPE MEDINA JUAN MANUEL",div:NET_ONSITE},
+    {dni:"41421543",nombre:"QUISPE MEDINA JUAN MANUEL",div:NET_ONSITE,baja:"2026-12-17"},     // pasa a oficina (sin campo)
     {dni:"74885450",nombre:"PETSA WISUM ELI",div:NET_ONSITE},
     {dni:"75344537",nombre:"CABANILLAS ALAMO DANIEL ENRIQUE",div:NET_ONSITE},
     {dni:"73050277",nombre:"CASTRO ARANGO JOSE ABEL",div:NET_ONSITE},
@@ -3590,10 +3590,10 @@ var PADRON_INDIVIDUAL={
     {dni:"47787404",nombre:"GARCIA ARMIJO MIGUEL ANGEL",div:NET_ONSITE},
     {dni:"72126999",nombre:"HURTADO VALLE VICTOR GABRIEL",div:NET_ONSITE},
     {dni:"45136221",nombre:"PUMARRUMI CORMAN EBER",div:NET_ONSITE},
-    {dni:"75131658",nombre:"RAMOS VILLANUEVA JOHN ANGEL",div:NET_ONSITE},
+    {dni:"75131658",nombre:"RAMOS VILLANUEVA JOHN ANGEL",div:NET_ONSITE,baja:"2026-12-17"},   // pasa a oficina (sin campo)
     {dni:"74219379",nombre:"RIVERA RODRIGUEZ CARLOS MANUEL",div:NET_ONSITE},
     {dni:"71765976",nombre:"SOSA ALVA FABIAN BRUNO",div:NET_ONSITE},
-    {dni:"45321581",nombre:"BRAVO VARGAS JAVIER ELLIOT",div:NET_ONSITE},          // registrado 2026-10-12
+    {dni:"45321581",nombre:"BRAVO VARGAS JAVIER ELLIOT",div:NET_ONSITE,baja:"2026-12-17"},    // registrado 2026-10-12; renuncia
     {dni:"60753590",nombre:"MAYON RIMACHE GONZALO FRANCO",div:NET_ONSITE},        // registrado 2026-10-12
     {dni:"74552003",nombre:"LLANCO SANTOS LUCAS DANIEL",div:NET_ONSITE,alta:"2026-11-10"},
     {dni:"76212811",nombre:"RIVERA RAMOS ELIAZAR ANTONY",div:NET_ONSITE,alta:"2026-11-10"},
