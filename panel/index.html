@@ -2456,7 +2456,7 @@ var CONFIG = {
 
 /* Versión del panel — SUBIR con cada modificación publicada (V17, V18, …).
    Se muestra al pie del menú lateral (id="verBadge"). */
-var PANEL_VERSION = "V76";
+var PANEL_VERSION = "V76.1";
 
 /* ===== Usuarios DEMO (ficticios — solo se usan sin endpoint; el acceso real
    se valida en el servidor contra la pestaña "Jefes" del Sheet) ===== */
@@ -5632,6 +5632,12 @@ function v76PuedeArea(comp){
   if(v76EsSSOMA()) return true;
   return (APP.userAreas||[]).some(function(a){ return norm(a)===norm(comp); });
 }
+// V76.1 · «Cierre del día» y «Mínimo con trabajos declarados» muestran solo las divisiones cuyo
+// cierre el usuario puede leer (SSOMA: todas; jefe: las suyas). Con el filtro de área fijo en su
+// área grande, un jefe veía las otras divisiones como «por cerrar»: el servidor (con razón) solo
+// le entrega los cierres de sus divisiones.
+function v76PuedeVer(comp){ return v76EsSSOMA() || (APP.userAreas||[]).some(function(a){ return norm(a)===norm(comp); }); }
+function v76Divs(){ return (APP._prodDivs||[]).filter(function(d){ return v76PuedeVer(d.comp); }); }
 function v76Plazo(di){ return v75Habil(di,1); }                    // a las 10:00 de ese día (el sábado vence el lunes)
 function v76FueraPlazo(di){ var p=v76Plazo(di), n=new Date(), f=fechaISO(n), h=pad(n.getHours())+":"+pad(n.getMinutes()); return f>p || (f===p && h>"10:00"); }
 function v76Puede(d, di){
@@ -5738,7 +5744,7 @@ function renderAsistencia(forzar){
   if(!on) return renderAsistenciaV75();
   var nav=document.getElementById("asNav"), body=document.getElementById("asBody"); if(!nav||!body) return;
   if(!forzar){ var ae=document.activeElement; if(ae && ae.closest && ae.closest("#asisCard .v76-form")) return; }   // no pisa lo que se está escribiendo
-  var divs=APP._prodDivs||[], hoy=fechaISO(new Date()), ini=prodInicio(), listo=v76Listo(), i76=listo?(APP.v76Inicio||""):"";
+  var divs=v76Divs(), hoy=fechaISO(new Date()), ini=prodInicio(), listo=v76Listo(), i76=listo?(APP.v76Inicio||""):"";
   if(!APP.asisDia){ APP.asisDia=v75Habil(hoy,-1); APP._asisAuto=APP.asisDia; }
   if(i76 && APP.asisDia===APP._asisAuto && APP.asisDia<i76){ APP.asisDia=(i76>hoy?hoy:i76); APP._asisAuto=APP.asisDia; }   // 1.ª vez: arranca en el inicio del cierre
   if(APP.asisDia>hoy) APP.asisDia=hoy; if(APP.asisDia<ini) APP.asisDia=ini;
@@ -5878,7 +5884,7 @@ function renderIdeal(){
   var on=v76Activo(); v76Titulos(on);
   if(!on) return renderIdealV75();
   var body=document.getElementById("idealBody"), sub=document.getElementById("idealSub"); if(!body) return;
-  var divs=APP._prodDivs||[]; APP.idealOpen=APP.idealOpen||"";
+  var divs=v76Divs(); APP.idealOpen=APP.idealOpen||"";
   if(!divs.length){ body.innerHTML='<div class="load-note" style="justify-content:flex-start">El alcance seleccionado no tiene cuadrillas ni personas.</div>'; return; }
   if(!v76Listo()){ if(sub) sub.textContent=""; body.innerHTML=v76Espera(); v76EsperaWire(body); return; }
   var per=APP.prodPer||"semana", R=prodRango(per), i76=APP.v76Inicio||"", de=(i76 && R.desde<i76)?i76:R.desde;
@@ -5961,7 +5967,7 @@ function renderAtsCola(scope){
     var sub=[per, fechaCorta(r.fecha), r.cliente?esc(r.cliente):(r.circuito?'circuito '+esc(r.circuito):'')].filter(Boolean).join(' · ');
     return '<div class="q-it"><a class="q-doc" href="'+esc(r.carpeta||"#")+'" target="_blank" rel="noopener" title="Abrir en Drive"><i></i></a>'+
       '<div class="q-tx"><b>'+esc(r.tipo==="Charla"?"Charla":"ATS")+' · '+esc(divName(r.area||""))+'</b><span>'+sub+'</span></div>'+
-      '<div class="q-ac"><button type="button" class="q-ok" data-c="'+esc(r.carpeta)+'">Aprobar</button><button type="button" class="q-x" data-c="'+esc(r.carpeta)+'">Anular</button></div></div>';
+      (atsSoloLectura()?'':'<div class="q-ac"><button type="button" class="q-ok" data-c="'+esc(r.carpeta)+'">Aprobar</button><button type="button" class="q-x" data-c="'+esc(r.carpeta)+'">Anular</button></div>')+'</div>';
   }).join("");
   box.querySelectorAll(".q-ok").forEach(function(b){ b.onclick=function(){ atsAprobar(b.getAttribute("data-c")); }; });
   box.querySelectorAll(".q-x").forEach(function(b){ b.onclick=function(){ atsAnular(b.getAttribute("data-c")); }; });
@@ -6377,6 +6383,7 @@ function atsRowCells(r){
     '<button class="ats-archivar" data-c="'+esc(r.carpeta)+'" title="Quitar de Anulados (queda guardado en el registro). Úsalo si ya se corrigió y volvió a subir con otros datos." style="'+bArch+'">Archivar</button>'; }
   else if(st.key==="Aprobado"){ acc='<button class="ats-anular" data-c="'+esc(r.carpeta)+'" style="'+bAn+';margin-left:0">Anular</button>'; }
   else { acc='<button class="ats-aprobar" data-c="'+esc(r.carpeta)+'" style="'+bAp+'">Aprobar</button><button class="ats-anular" data-c="'+esc(r.carpeta)+'" style="'+bAn+'">Anular</button>'; }
+  if(atsSoloLectura()) acc=(st.key==="Anulado")?'<span style="font-size:11px;color:#a39b93">Se pidió resubir</span>':'';   // V76.1
   return '<td class="tnum">'+esc(fechaLarga(r.fecha))+'</td><td>'+pill+'</td><td>'+esc(r.cliente||"—")+'</td>'+
     '<td>'+esc(r.circuito||"—")+'</td><td class="tnum">'+esc(r.cuadrilla||"—")+'</td>'+
     '<td><b>'+esc(divName(r.area))+'</b><span style="display:block;font-size:11px;color:#a39b93">'+esc(parentArea(r.area))+'</span></td>'+
@@ -6448,6 +6455,8 @@ function renderAtsTabla(base, estadoFilter){
 }
 
 /* ===== Acciones de revisión — autonomía del área (aprobar / anular) ===== */
+// V76.1 · El perfil de solo lectura (puede_aprobar=false) no revisa documentos ATS.
+function atsSoloLectura(){ return !!(APP.user && APP.user.puede_aprobar===false); }
 function _atsRevisorNombre(){
   if(!APP.user) return "Panel";
   var n=APP.user.nombre||"Jefe";
@@ -6458,6 +6467,7 @@ function atsAprobar(carpeta){ if(carpeta) atsEnviarRevision("ats_aprobar", carpe
 function atsAnular(carpeta){ if(carpeta) atsModalAnular(carpeta); }
 function atsArchivar(carpeta){ if(carpeta) atsModalArchivar(carpeta); }
 function atsEnviarRevision(action, carpeta, mensaje){
+  if(atsSoloLectura()){ toast("Perfil de solo lectura: no puede aprobar, anular ni archivar.","bad"); return; }   // V76.1
   if(!(CONFIG.ATS_ENDPOINT_URL && CONFIG.ATS_ENDPOINT_URL.indexOf("http")===0)){ toast("Sin conexión con la app de campo.","bad"); return; }
   var body={ action:action, token:CONFIG.ATS_REVIEW_TOKEN, carpeta:carpeta, revisadoPor:_atsRevisorNombre(), mensaje:mensaje||"" };
   fetch(CONFIG.ATS_ENDPOINT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).catch(function(){});
