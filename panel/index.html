@@ -504,6 +504,10 @@
           </button>
         </div>
       </div>
+      <div class="lfield" id="lclaveWrap" style="display:none">
+        <label for="lclave">Clave del perfil</label>
+        <input id="lclave" type="password" placeholder="Clave" maxlength="64" autocomplete="off">
+      </div>
       <button class="btn-primary" type="submit">Ingresar al panel</button>
       <div class="login-err" id="lerr" role="alert" aria-live="assertive"></div>
     </form>
@@ -1078,7 +1082,7 @@
         <div class="card" id="cliCard" style="margin-bottom:16px">
           <div class="ch"><h3>Buscar cliente<span class="v75-new">NUEVO</span></h3><span class="sub">Por código de cliente o circuito, nombre del cliente, cuadrilla, persona o DNI · todo su historial de ATS y charlas</span></div>
           <div class="cb">
-            <div class="cli-in"><input type="search" id="cliQ" list="cliDL" autocomplete="off" placeholder="Ej.: 470475 · LIMA AIRPORT · CU 7 · 72811243"><datalist id="cliDL"></datalist></div>
+            <div class="cli-in"><input type="search" id="cliQ" list="cliDL" autocomplete="off" placeholder="Ej.: 470475 · LIMA AIRPORT · CU 7 · apellido o DNI"><datalist id="cliDL"></datalist></div>
             <div id="cliRes"><div class="cli-hint" style="margin-top:8px">Escribe al menos 2 caracteres. Se busca en todo el historial del área seleccionada arriba.</div></div>
           </div>
         </div>
@@ -1929,6 +1933,84 @@ html.oscuro #view-ats .tp-legend{color:var(--muted)}
 html.oscuro #view-ats .tp-dot{border:2.5px solid #dcd5d0;background:#231f1b}
 html.oscuro #view-ats .tp-dot.ok{border-color:#231f1b;background:#86d4a2;box-shadow:0 0 0 1.5px #86d4a2}
 html.oscuro #view-ats .tp-dash{border-top:2px dashed #86d4a2}
+html.oscuro #view-ats .v75-new{color:#231f1b;background:#7fb8fe}
+html.oscuro #view-ats .f-rango{color:var(--muted)}
+html.oscuro #view-ats input[type=date]{border:1px solid var(--line);background:#231f1b;color:var(--ink)}
+html.oscuro #view-ats .prod-rango{color:var(--muted)}
+html.oscuro #view-ats .pr-pre button,html.oscuro #view-ats .as-nav button{color:#b6aea8;background:#1c1916;border:1px solid #4f4a44}
+html.oscuro #view-ats .pr-pre button:hover,html.oscuro #view-ats .as-nav button:hover{background:#171410}
+html.oscuro #view-ats .cli-in input{border:1.5px solid #4f4a44;background:#231f1b;color:var(--ink)}
+html.oscuro #view-ats .cli-in input:focus{outline:none;border-color:var(--brand2)}
+html.oscuro #view-ats .cli-hint{color:var(--soft)}
+html.oscuro #view-ats .cli-sum>div{background:var(--bg2);border:1px solid var(--line)}
+html.oscuro #view-ats .cli-sum .l{color:var(--muted)}
+html.oscuro #view-ats .cli-sum .s{color:var(--muted)}
+html.oscuro #view-ats .cli-pick button{color:#b6aea8;background:#231f1b;border:1px solid #4f4a44}
+html.oscuro #view-ats .cli-pick button:hover{background:#1c1916}
+html.oscuro #view-ats .v75t th{background:var(--bg2);color:#a19a94;border-bottom:1px solid var(--line)}
+html.oscuro #view-ats .v75t td{border-bottom:1px solid #1c1916}
+html.oscuro #view-ats .v75t a.dl{color:var(--brand2)}
+html.oscuro #view-ats .v75-wrap{border:1px solid var(--line)}
+html.oscuro #view-ats .as-nav label{color:#b6aea8}
+html.oscuro #view-ats .as-sum>div{border:1px solid var(--line);background:var(--bg2);color:var(--muted)}
+html.oscuro #view-ats .as-sum b{color:var(--ink)}
+html.oscuro #view-ats .as-sum .ok b{color:#86d4a2}
+html.oscuro #view-ats .as-sum .pa b{color:#fd9e72}
+html.oscuro #view-ats .as-sum .no b{color:#ff9580}
+html.oscuro #view-ats .as-sum .su b{color:#b6aea8}
+html.oscuro #view-ats .as-div{border:1px solid var(--line);background:#231f1b}
+html.oscuro #view-ats .as-dh{background:#181513}
+html.oscuro #view-ats .as-dh:hover{background:#1c1916}
+html.oscuro #view-ats .as-dh .nm small{color:var(--soft)}
+html.oscuro #view-ats .as-dh .ct{color:var(--muted)}
+html.oscuro #view-ats .as-st.ok{background:#1e2722;color:#77b892}
+html.oscuro #view-ats .as-st.pa{background:#2d2318;color:#fd9e72}
+html.oscuro #view-ats .as-st.no{background:#2d2220;color:#f48674}
+html.oscuro #view-ats .as-st.vac{background:#26221d;color:#d98f68}
+html.oscuro #view-ats .as-st.des{background:#2a231b;color:#fd9e72}
+html.oscuro #view-ats .as-st.sc{background:#1c1916;color:#b6aea8}
+html.oscuro #view-ats .as-st.mu{background:#1c1916;color:#827b76}
+html.oscuro #view-ats .as-sus{color:#b6aea8}
+html.oscuro #view-ats .as-sus i{color:var(--soft)}
+html.oscuro #view-ats .as-ico.y{color:#86d4a2}
+html.oscuro #view-ats .as-ico.x{color:#ff9580}
+html.oscuro #view-ats .as-ico.m{color:#716a64}
+html.oscuro #view-ats .fzt .detg .d.dlink{color:var(--brand2)}
+html.oscuro #view-ats .id-box{border:1px solid var(--line);background:var(--bg2)}
+html.oscuro #view-ats .id-box .l{color:var(--muted)}
+html.oscuro #view-ats .id-box .s{color:var(--muted)}
+html.oscuro #view-ats .id-box.ideal{border:2px solid var(--brand2);background:#231f1b}
+html.oscuro #view-ats .id-arrow{color:var(--soft)}
+html.oscuro #view-ats .id-note{background:#1d1916;border:1px solid #4f4a44;color:#b6aea8}
+html.oscuro #view-ats .v75t tr.clk:hover td{background:#181513}
+html.oscuro #view-ats .v75t tr.sel td{background:#13110d}
+html.oscuro #view-ats .v75t tr.det td{background:#231f1b}
+html.oscuro #view-ats .as-div.v76-edit{border-color:var(--brand2);box-shadow:0 0 0 1px var(--brand2)}
+html.oscuro #view-ats .v76-bar{border-top:1px solid var(--line);background:#231f1b;color:var(--muted)}
+html.oscuro #view-ats .v76-bar button,html.oscuro #view-ats .v76-fa button{border:1.5px solid var(--brand2);background:var(--brand2);color:#231f1b}
+html.oscuro #view-ats .v76-fa button.v76-cancel{background:#231f1b;color:#b6aea8;border-color:#4f4a44}
+html.oscuro #view-ats .v76-pl{color:var(--soft)}
+html.oscuro #view-ats .v76-pl.venc{color:#fd9e72}
+html.oscuro #view-ats .v76-ok{background:#1e2722;color:#6da484;border-top:1px solid var(--line)}
+html.oscuro #view-ats .v76-form{border-top:1px solid var(--line);background:#231f1b}
+html.oscuro #view-ats .v76-fh{color:var(--ink)}
+html.oscuro #view-ats .v76-fh span{color:var(--muted)}
+html.oscuro #view-ats .v76-r{border-top:1px solid #1c1916}
+html.oscuro #view-ats .v76-r.ok .u{color:#77b892}
+html.oscuro #view-ats .v76-r.ns .u{color:#827b76}
+html.oscuro #view-ats .v76-x select,html.oscuro #view-ats .v76-x input.tk{border:1px solid var(--line);background:#231f1b;color:var(--ink)}
+html.oscuro #view-ats .v76-r.ns select{border-color:#6a645e;background:#1c1916}
+html.oscuro #view-ats .stp{border:1.5px solid #4f4a44;background:#231f1b}
+html.oscuro #view-ats .stp button{border:0;background:#1c1916;color:#b6aea8}
+html.oscuro #view-ats .stp button:hover{background:#171410}
+html.oscuro #view-ats .stp input{border:0;color:var(--ink);background:#231f1b}
+html.oscuro #view-ats .v76-cnt{color:#fd9e72}
+html.oscuro #view-ats .v76-cnt.ok{color:#77b892}
+html.oscuro #view-ats .v76-plazo{color:var(--soft)}
+html.oscuro #view-ats .v76-alc{color:var(--muted)}
+html.oscuro #view-ats .v76-rt{border:1.5px solid var(--brand2);background:#231f1b;color:var(--brand2)}
+html.oscuro #view-ats .as-st.sin{background:#231f1b;color:#827b76;border:1px dashed #57514b}
+html.oscuro #view-ats .v75t tr.v76-dl:hover td{background:#181513}
 html.oscuro{--on:#f4832c;--on-ink:#fd9e72;--on-soft:#402303;--on-wash:#2a231b;--ink:#ddd6d1;--ink2:#b6aea8;--muted:#827b76;--soft:#716a64;--line:#413d39;--line2:#383531;--panel:#231f1b;--bg:#181513;--bg2:#1d1916;--side:#1c1916;--info:#7fb8fe;--infobg:#22252a;--shadow-lg:0 12px 32px rgba(0,0,0,0.31)}
 html.oscuro body{background:var(--bg)}
 html.oscuro .msg-input,html.oscuro #atsAnularMsg{background:var(--panel);color:var(--ink)}
@@ -2448,15 +2530,14 @@ var CONFIG = {
   DRIVE_EVIDENCIAS_URL: "",
   // Endpoint de la app de campo "ATS y Charla de 5 min" (doGet?action=registros) que alimenta
   // la pestaña ATS · Charla 5 min. Déjalo vacío para ocultar la pestaña de datos reales.
-  ATS_ENDPOINT_URL: "https://script.google.com/macros/s/AKfycbzpT_x5ITn5RZBFfKOALsbMF3wEHAJbr2eS4opmNBUtnpV1zToPYiSh097cF8sr45sb/exec",
-  // Token para las acciones de revisión (aprobar/anular). Debe COINCIDIR con REVIEW_TOKEN
-  // del backend de la app de campo (Codigo.gs). Barrera básica para uso interno.
-  ATS_REVIEW_TOKEN: "oni-ssoma-2026-review"
+  ATS_ENDPOINT_URL: "https://script.google.com/macros/s/AKfycbzpT_x5ITn5RZBFfKOALsbMF3wEHAJbr2eS4opmNBUtnpV1zToPYiSh097cF8sr45sb/exec"
+  // V77 · Aprobar / anular / archivar viajan con la SESIÓN del panel: el servidor de la app de
+  // campo la confirma con el del panel (quién revisa, permiso y alcance). Sin llaves en el código.
 };
 
 /* Versión del panel — SUBIR con cada modificación publicada (V17, V18, …).
    Se muestra al pie del menú lateral (id="verBadge"). */
-var PANEL_VERSION = "V76.1";
+var PANEL_VERSION = "V77";
 
 /* ===== Usuarios DEMO (ficticios — solo se usan sin endpoint; el acceso real
    se valida en el servidor contra la pestaña "Jefes" del Sheet) ===== */
@@ -2645,10 +2726,18 @@ function renderDemoHint(){
   });
 }
 
+/* V77 · Clave opcional por perfil: el campo aparece si el servidor la pide para esa área
+   (y este navegador lo recuerda para la próxima vez). */
+function v77ClaveMostrar(on){ var w=document.getElementById("lclaveWrap"); if(w) w.style.display=on?"":"none"; if(!on){ var i=document.getElementById("lclave"); if(i) i.value=""; } }
+function v77ClaveRecordada(area){ try{ return localStorage.getItem("panelClave::"+norm(area))==="1"; }catch(e){ return false; } }
+function v77ClaveRecordar(area,on){ try{ if(on) localStorage.setItem("panelClave::"+norm(area),"1"); else localStorage.removeItem("panelClave::"+norm(area)); }catch(e){} }
+function v77ClaveValor(){ var w=document.getElementById("lclaveWrap"), i=document.getElementById("lclave"); return (w && w.style.display!=="none" && i)?String(i.value||"").trim():""; }
+(function(){ var la=document.getElementById("larea"); if(la) la.addEventListener("change",function(){ v77ClaveMostrar(v77ClaveRecordada(la.value)); }); })();
+
 document.getElementById("loginForm").addEventListener("submit",function(e){
   e.preventDefault();
   var btn=this.querySelector("button[type=submit]"), err=document.getElementById("lerr");
-  var area=document.getElementById("larea").value, p=document.getElementById("lpass").value.trim();
+  var area=document.getElementById("larea").value, p=document.getElementById("lpass").value.trim(), clave=v77ClaveValor();
   err.textContent="";
   if(!area){ err.textContent="Selecciona tu área."; return; }
   if(!p){ err.textContent="Ingresa el DNI del encargado."; return; }
@@ -2677,7 +2766,7 @@ document.getElementById("loginForm").addEventListener("submit",function(e){
     // observaciones junto con el login: un viaje menos (~1,5–2,5 s). Con caché no hace
     // falta: el panel pinta al instante desde ella y revalida en segundo plano.
     fetch(CONFIG.ENDPOINT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:"login",area:area,dni:p,incluir_obs:!hayCacheObsLocal()})})
+      body:JSON.stringify({action:"login",area:area,dni:p,clave:clave||undefined,incluir_obs:!hayCacheObsLocal()})})
       .then(function(r){return r.text();})
       .then(function(txt){
         if(!txt || txt.charAt(0)!=="{") throw new Error("respuesta transitoria no-JSON");   // → reintento
@@ -2688,9 +2777,12 @@ document.getElementById("loginForm").addEventListener("submit",function(e){
         if(res && res.ok && res.token){
           APP.token=res.token; guardarSesion(res.token,res.user);
           if(res.observaciones) APP._obsPrefetch={obs:res.observaciones, rev:res.rev};
+          v77ClaveRecordar(area, !!clave);
+          v77PadronAntesDeEntrar(res.user, res.padron);   // V77: el padrón llega con el login
           iniciarSesion(res.user);
         }
-        else if(res && res.error==="credenciales"){ err.textContent="DNI incorrecto para el área seleccionada."; }
+        else if(res && res.error==="requiere_clave"){ v77ClaveMostrar(true); v77ClaveRecordar(area,true); err.textContent="Este perfil tiene clave: escríbela para ingresar."; var lc=document.getElementById("lclave"); if(lc) lc.focus(); }
+        else if(res && res.error==="credenciales"){ err.textContent=clave?"DNI o clave incorrectos para el área seleccionada.":"DNI incorrecto para el área seleccionada."; }
         else if(res && res.error==="muchos_intentos"){ err.textContent="Demasiados intentos fallidos para esta área. Espera unos minutos e inténtalo de nuevo."; }
         else { err.textContent="No se pudo verificar el acceso. Reintenta."; }
       })
@@ -2731,6 +2823,7 @@ function iniciarSesion(user){
     if(APP.pollTimer) clearInterval(APP.pollTimer);
     APP.pollTimer=setInterval(function(){                                   // auto-refresco cada 1 min
       if(document.hidden) return;
+      cargarPadron(600000);                                                 // V77: el padrón, cada 10 min
       var _v=(document.querySelector(".nav-item.active")||{dataset:{}}).dataset.view;
       if(_v==="ats"){                                                       // refresca ATS en segundo plano: solo cambia lo que cambió
         cargarAts(null, true); cargarNovedades(refrescarTrasNovedad); cargarTrabajos(180000);   // V76: cierres cada 3 min
@@ -2756,6 +2849,7 @@ document.getElementById("logoutBtn").onclick=function(){
   if(APP.pollTimer) clearInterval(APP.pollTimer);
   try{ localStorage.removeItem(obsCacheKey()); }catch(e){}   // no dejar PII en caché local al salir
   IDB.limpiar();                                             // V70: tampoco inspecciones ni ATS
+  v77PadronBorrarCache();                                    // V77: ni el padrón
   borrarSesion();                                            // "Salir" olvida la sesión recordada
   location.reload();
 };
@@ -3465,7 +3559,7 @@ function porNumero(a,b){ return (+a)-(+b) || String(a).localeCompare(String(b));
    NOVEDADES: cuadrillas o personas de VACACIONES o DESTACADAS a otra área
    (hoja "Novedades" del servidor; rango desde–hasta). Mientras dure la marca:
    · Cobertura semanal: la unidad sale del total de esa semana si la marca cubre la
-     mitad o más de sus días hábiles (lun–sáb).
+     mitad o más de sus días hábiles (lun–sáb, sin feriados).
    · Mínimo de ATS/charlas: no se le exigen los días marcados.
    Marcan SSOMA o el jefe de esa división (no los perfiles de solo lectura).
    Cuadrillas rotativas (ON Negocios PE, Mangas Críticas, Ultra) no se marcan.
@@ -3697,7 +3791,7 @@ function coberturaDeSemana(weekItems, sab){
 
    ALTAS Y BAJAS SIN EFECTO RETROACTIVO (V69). Cada semana se mide con el padrón
    que había en ESA semana: una semana cerrada no cambia si después entra o sale
-   gente. Por eso a nadie se le borra de esta lista:
+   gente. Por eso a nadie se le borra del padrón (V77: hoja «Padrón» del servidor, ya no este código):
      · Persona nueva  → se agrega con  alta:"AAAA-MM-DD"  (fecha en que se registra).
      · Sale / cambia de rol → se deja y se le pone  baja:"AAAA-MM-DD".
      · Cambia de subdivisión → baja en la fila vieja + fila nueva con alta (misma fecha).
@@ -3707,51 +3801,62 @@ function coberturaDeSemana(weekItems, sab){
    Los comentarios «registrado …» son solo referencia; lo que manda es alta/baja.
    ============================================================ */
 var NET_ONSITE="ON-Site - Corporativo", NET_INST="Instalaciones - Corporativo";
-var PADRON_INDIVIDUAL={
-  "NETWORKING":[
-    // ── ON-Site - Corporativo ──
-    {dni:"41421543",nombre:"QUISPE MEDINA JUAN MANUEL",div:NET_ONSITE,baja:"2026-12-17"},     // pasa a oficina (sin campo)
-    {dni:"74885450",nombre:"PETSA WISUM ELI",div:NET_ONSITE},
-    {dni:"75344537",nombre:"CABANILLAS ALAMO DANIEL ENRIQUE",div:NET_ONSITE},
-    {dni:"73050277",nombre:"CASTRO ARANGO JOSE ABEL",div:NET_ONSITE},
-    {dni:"71618777",nombre:"CORREA CORONADO CESAR IVAN",div:NET_ONSITE},
-    {dni:"47160041",nombre:"GAMARRA PALOMINO FREDY RICARDO",div:NET_ONSITE},
-    {dni:"47787404",nombre:"GARCIA ARMIJO MIGUEL ANGEL",div:NET_ONSITE},
-    {dni:"72126999",nombre:"HURTADO VALLE VICTOR GABRIEL",div:NET_ONSITE},
-    {dni:"45136221",nombre:"PUMARRUMI CORMAN EBER",div:NET_ONSITE},
-    {dni:"75131658",nombre:"RAMOS VILLANUEVA JOHN ANGEL",div:NET_ONSITE,baja:"2026-12-17"},   // pasa a oficina (sin campo)
-    {dni:"74219379",nombre:"RIVERA RODRIGUEZ CARLOS MANUEL",div:NET_ONSITE},
-    {dni:"71765976",nombre:"SOSA ALVA FABIAN BRUNO",div:NET_ONSITE},
-    {dni:"45321581",nombre:"BRAVO VARGAS JAVIER ELLIOT",div:NET_ONSITE,baja:"2026-12-17"},    // registrado 2026-10-12; renuncia
-    {dni:"60753590",nombre:"MAYON RIMACHE GONZALO FRANCO",div:NET_ONSITE},        // registrado 2026-10-12
-    {dni:"74552003",nombre:"LLANCO SANTOS LUCAS DANIEL",div:NET_ONSITE,alta:"2026-11-10"},
-    {dni:"76212811",nombre:"RIVERA RAMOS ELIAZAR ANTONY",div:NET_ONSITE,alta:"2026-11-10"},
-    {dni:"72028088",nombre:"CARRIZALES RAMIREZ RUSSELL NOE",div:NET_ONSITE,baja:"2026-11-10"},   // pasa a Jefe de Instalaciones
-    {dni:"72811243",nombre:"RODRIGUEZ JIMENEZ JOSE MIGUEL",div:NET_ONSITE,alta:"2026-12-17"},  // viene de Instalaciones (periodo de prueba)
-    // ── Instalaciones - Corporativo ──
-    {dni:"70507697",nombre:"VALDERRAMA LOCK LUIS ENRIQUE",div:NET_INST},          // DNI corregido 2026-10-12 (antes 70507679)
-    {dni:"70895127",nombre:"VIRHUEZ CARRIÓN JHOEL ABELARDO",div:NET_INST},
-    {dni:"70972897",nombre:"ALCAZAR VILCA DIEGO ABELARDO",div:NET_INST},
-    {dni:"71727030",nombre:"CABRERA SILVA DIEGO ABEL",div:NET_INST},
-    {dni:"71962696",nombre:"GUZMAN CAMACHO ELEAZAR MOISES",div:NET_INST,baja:"2026-12-17"},   // se retiró
-    {dni:"72077927",nombre:"ROJAS YACTAYO RICARDO ANTONIO",div:NET_INST},
-    {dni:"73485235",nombre:"PACARI SARMIENTO JOSE NELSON",div:NET_INST,baja:"2026-12-17"},    // se retiró
-    {dni:"73865894",nombre:"CARLOS FALCON EDSON RODRIGO",div:NET_INST},
-    {dni:"76029857",nombre:"MINAYA RIVERA BRIAN ALEXANDER",div:NET_INST},         // registrado 2026-10-12
-    {dni:"72811243",nombre:"RODRIGUEZ JIMENEZ JOSE MIGUEL",div:NET_INST,baja:"2026-12-17"},   // registrado 2026-10-12; pasa a ON-Site
-    {dni:"60785002",nombre:"ARIAS ESPICHAN SEBASTIAN",div:NET_INST,alta:"2026-11-10"},
-    {dni:"75495654",nombre:"ANGULO PILARES MARCIAL JESUS",div:NET_INST,baja:"2026-11-10"},      // retiro del área
-    {dni:"75577082",nombre:"ÑIQUEN ORTEGA ANDERSON",div:NET_INST,baja:"2026-11-10"}             // retiro del área
-  ],
-  "INSPECCIÓN Y DISEÑO":[
-    {dni:"46195003",nombre:"TORIBIO POMA ANTHONY NELSON"},
-    {dni:"75351929",nombre:"MALCA NALVARTE MIGUEL ANGEL"},
-    {dni:"70814374",nombre:"DE LA CRUZ COLLANTES KEVIN JOSEPH"},
-    {dni:"16140603",nombre:"RODRIGUEZ OSORIO ANTONIO EDUARDO"},
-    {dni:"73277588",nombre:"CALDERÓN DIONISIO ANDRÉ VISARIONOVICH"},
-    {dni:"44588261",nombre:"OJEDA SANCHEZ JOSE LUIS"}            // registrado 2026-10-05
-  ]
-};
+/* V77 · El padrón YA NO vive en este código (era público y tenía DNIs). Lo entrega el servidor
+   (hoja «Padrón») junto con la sesión, SOLO con las personas del alcance del usuario, y se guarda
+   en este navegador hasta pulsar «Salir». Mismas reglas de altas y bajas (ver arriba). */
+var PADRON_INDIVIDUAL={};
+var PADRON_KEY="panelPadron::";
+function v77PadronClave(){ return PADRON_KEY+((APP.userAreas||[]).join("|")); }
+// Filas del servidor [{a,d,dni,n,alta,baja}] → { "NETWORKING":[{dni,nombre,div,alta,baja}], … }
+function v77PadronArmar(filas){
+  var P={}, claves=Object.keys(AREAS_DIV||{});
+  (filas||[]).forEach(function(r){
+    if(!r || !r.a || !r.dni || !r.n) return;
+    var ab=String(r.a); claves.forEach(function(k){ if(norm(k)===norm(r.a)) ab=k; });
+    var p={ dni:padDni(r.dni), nombre:String(r.n) };
+    if(r.d){ var dv=String(r.d); (AREAS_DIV[ab]||[]).forEach(function(x){ if(norm(x)===norm(r.d)) dv=x; }); p.div=dv; }
+    if(r.alta) p.alta=String(r.alta);
+    if(r.baja) p.baja=String(r.baja);
+    (P[ab]=P[ab]||[]).push(p);
+  });
+  return P;
+}
+// Aplica el padrón del servidor y lo guarda para la próxima apertura. true si cambió.
+function v77PadronAplicar(filas){
+  var P=v77PadronArmar(filas);
+  try{ localStorage.setItem(v77PadronClave(), JSON.stringify({ t:Date.now(), p:P })); }catch(e){}
+  APP._padronAt=Date.now();
+  if(JSON.stringify(P)===JSON.stringify(PADRON_INDIVIDUAL)) return false;
+  PADRON_INDIVIDUAL=P; return true;
+}
+function v77PadronDesdeCache(){
+  try{ var o=JSON.parse(localStorage.getItem(v77PadronClave())||"null"); if(o && o.p && typeof o.p==="object"){ PADRON_INDIVIDUAL=o.p; return true; } }catch(e){}
+  PADRON_INDIVIDUAL={}; return false;
+}
+function v77PadronBorrarCache(){ try{ for(var i=localStorage.length-1;i>=0;i--){ var k=String(localStorage.key(i)); if(k.indexOf(PADRON_KEY)===0) localStorage.removeItem(k); } }catch(e){} }
+// Al entrar (login o sesión recordada): fija el alcance y deja listo el padrón ANTES de pintar.
+function v77PadronAntesDeEntrar(user, filas){
+  if(!user) return;
+  APP.userAreas=(user.areas && user.areas.length) ? user.areas.slice() : (user.area==="*" ? ["*"] : [user.area]);
+  if(Array.isArray(filas)) v77PadronAplicar(filas); else v77PadronDesdeCache();
+}
+// Trae el padrón del servidor (como mucho cada `minMs`). Repinta solo si cambió.
+function cargarPadron(minMs){
+  if(!tieneEndpoint() || !APP.token || APP._padronPidiendo) return;
+  if(APP._padronAt && Date.now()-APP._padronAt<(minMs||0)) return;
+  APP._padronPidiendo=true; var tok=APP.token;
+  fetch(CONFIG.ENDPOINT_URL+(CONFIG.ENDPOINT_URL.indexOf("?")>=0?"&":"?")+"action=padron&token="+encodeURIComponent(tok))
+    .then(function(r){ return r.text(); }).then(function(txt){
+      APP._padronPidiendo=false; var j=null; try{ j=JSON.parse(txt); }catch(e){}
+      if(tok!==APP.token || !j) return;
+      if(j.error==="sesion_invalida"){ sesionExpirada(); return; }
+      if(j.ok && Array.isArray(j.padron) && v77PadronAplicar(j.padron)) v77PadronRepintar();
+    }).catch(function(){ APP._padronPidiendo=false; });
+}
+function v77PadronRepintar(){
+  if(typeof v76Editando==="function" && v76Editando()) return;   // no interrumpe un cierre a medio llenar
+  refrescarTrasNovedad();
+}
 function padronDe(areaBig){ return PADRON_INDIVIDUAL[areaBig]||null; }
 // ¿La persona estaba en el padrón en la semana que abre el sábado `sab`?
 // El alta cuenta desde su semana; la baja deja de contar desde la suya (ver ALTAS Y BAJAS).
@@ -4538,7 +4643,7 @@ function precalentarDatos(){
   if(!tieneEndpoint() || APP._precalentado) return; APP._precalentado=true;
   asegurarHistorico().catch(function(){});
   if(!APP.atsCargado) cargarAts(null, false);
-  cargarMetasCuadrillas(); cargarNovedades(); cargarTrabajos(30000);
+  cargarMetasCuadrillas(); cargarNovedades(); cargarTrabajos(30000); cargarPadron(600000);   // V77
 }
 function kpi(bg,fg,icon,val,label,trend,goto){
   var clk=goto?' clk':'';
@@ -4655,7 +4760,7 @@ function cargarAts(onReady, silent){
   }
   APP._atsPidiendo=true;
   if(kp && !silent) kp.innerHTML='<div class="load-note" style="grid-column:1/-1"><span class="spinner"></span> Cargando registros de ATS / Charla…</div>';   // silent=auto-refresco: sin spinner (no parpadea ni colapsa)
-  var url=CONFIG.ATS_ENDPOINT_URL+(CONFIG.ATS_ENDPOINT_URL.indexOf("?")>=0?"&":"?")+"action=registros&limit=100000";  // limit alto: carga TODO (incl. pendientes viejos), no solo los ~1000 más recientes
+  var url=CONFIG.ATS_ENDPOINT_URL+(CONFIG.ATS_ENDPOINT_URL.indexOf("?")>=0?"&":"?")+"action=registros&limit=100000"+(APP.token?"&sesion="+encodeURIComponent(APP.token):"");   // V77: solo con sesión  // limit alto: carga TODO (incl. pendientes viejos), no solo los ~1000 más recientes
   // El /exec de Apps Script a veces responde un 404 transitorio en el primer intento
   // (por la redirección a googleusercontent). Reintentamos unas pocas veces antes de rendirnos.
   var intentos=0, MAX=4;
@@ -4664,6 +4769,7 @@ function cargarAts(onReady, silent){
     fetch(url).then(function(r){return r.text();}).then(function(txt){
       if(!txt || txt.charAt(0)!=="{") throw new Error("respuesta transitoria no-JSON");
       var data=JSON.parse(txt);
+      if(data && data.ok===false) throw new Error(String(data.error||"error"));   // V77: un rechazo NO vacía la lista
       var raw=Array.isArray(data)?data:((data&&data.registros)||[]);
       var lista=raw.map(normalizarAts).filter(function(x){return x.fecha;});
       // Dedup por DOCUMENTO (ciclo de revisión). Una carpeta de Drive = un documento lógico;
@@ -4895,7 +5001,37 @@ function renderAts(){
 var PROD_ST={r:"No cumple",g:"Cumple",b:"Sobresaliente",n:"Sin mínimo exigido"};
 var PROD_COL={r:"#c8402f",g:"#2e8a57",b:"#2f6db5",n:"#a39b93"};
 function parseISO(s){ var p=String(s||"").split("-"); if(p.length<3) return null; var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d.getTime())?null:d; }
-function esDiaLaborable(d){ return d.getDay()!==0; }                     // lunes a sábado
+/* V77 · FERIADOS. Un feriado nacional no es día hábil: no se exige el mínimo de ATS / charla ni
+   el cierre del día, y el plazo del cierre salta al siguiente día hábil. Si una cuadrilla trabajó
+   (guardias), su jefe puede declarar el cierre y entonces se le exige el ATS de lo declarado.
+   La lista la manda el servidor (hoja «Feriados», editable); esta es la copia de respaldo. */
+var FERIADOS_BASE={
+  "2026-01-01":"Año Nuevo","2026-04-02":"Jueves Santo","2026-04-03":"Viernes Santo","2026-05-01":"Día del Trabajo",
+  "2026-06-07":"Batalla de Arica y Día de la Bandera","2026-06-29":"San Pedro y San Pablo","2026-07-23":"Día de la Fuerza Aérea del Perú",
+  "2026-07-28":"Fiestas Patrias","2026-07-29":"Fiestas Patrias","2026-08-06":"Batalla de Junín","2026-08-30":"Santa Rosa de Lima",
+  "2026-10-08":"Combate de Angamos","2026-11-01":"Todos los Santos","2026-12-08":"Inmaculada Concepción","2026-12-09":"Batalla de Ayacucho",
+  "2026-12-25":"Navidad",
+  "2027-01-01":"Año Nuevo","2027-03-25":"Jueves Santo","2027-03-26":"Viernes Santo","2027-05-01":"Día del Trabajo",
+  "2027-06-07":"Batalla de Arica y Día de la Bandera","2027-06-29":"San Pedro y San Pablo","2027-07-23":"Día de la Fuerza Aérea del Perú",
+  "2027-07-28":"Fiestas Patrias","2027-07-29":"Fiestas Patrias","2027-08-06":"Batalla de Junín","2027-08-30":"Santa Rosa de Lima",
+  "2027-10-08":"Combate de Angamos","2027-11-01":"Todos los Santos","2027-12-08":"Inmaculada Concepción","2027-12-09":"Batalla de Ayacucho",
+  "2027-12-25":"Navidad"
+};
+var FERIADOS=(function(){ try{ var o=JSON.parse(localStorage.getItem("panelFeriados")||"null"); if(o && o.m && typeof o.m==="object") return o.m; }catch(e){} return FERIADOS_BASE; })();
+function esFeriado(iso){ return Object.prototype.hasOwnProperty.call(FERIADOS, iso); }
+function feriadoNombre(iso){ return esFeriado(iso)?String(FERIADOS[iso]||"Feriado"):""; }
+// Lista del servidor [{f,n}] → reemplaza la de respaldo. true si cambió (hay que repintar).
+function v77Feriados(lista){
+  if(!Array.isArray(lista)) return false;
+  var m={}; lista.forEach(function(x){ if(x && /^\d{4}-\d{2}-\d{2}$/.test(String(x.f||""))) m[x.f]=String(x.n||"Feriado"); });
+  if(JSON.stringify(m)===JSON.stringify(FERIADOS)) return false;
+  FERIADOS=m; try{ localStorage.setItem("panelFeriados", JSON.stringify({ t:Date.now(), m:m })); }catch(e){}
+  return true;
+}
+function esDomingo(d){ return d.getDay()===0; }
+function esDiaLaborable(d){ return d.getDay()!==0 && !esFeriado(fechaISO(d)); }   // lunes a sábado, sin feriados (V77)
+// "domingo" o "feriado (Año Nuevo)" para un día no hábil ("" si es hábil).
+function diaNoLabTxt(iso){ var d=parseISO(iso); if(!d) return ""; return esDomingo(d)?"domingo":(esFeriado(iso)?"feriado ("+feriadoNombre(iso)+")":""); }
 function diasLaborables(desde, hasta){                                    // ISO, ambos inclusive
   var a=parseISO(desde), b=parseISO(hasta), n=0, g=0; if(!a||!b) return 0;
   while(a<=b && g++<400){ if(esDiaLaborable(a)) n++; a.setDate(a.getDate()+1); }
@@ -5069,7 +5205,7 @@ function renderProduccion(){
       '<span>Total: <b class="pv tnum" style="color:'+PROD_COL[evG.cls]+'">'+(evG.pct==null?'—':evG.pct+'%')+'</b> '+
       '<span class="pc-st '+evG.cls+'">'+PROD_ST[evG.cls]+'</span> · ATS '+G.a+' / '+evG.exp+' · Charlas '+G.c+' / '+evG.exp+'</span>'+
       (est.length?'<span>'+est.join(' · ')+'</span>':'')+
-      (dias?'':'<span>Hoy es domingo: no hay mínimo exigido.</span>')+'</div>'+
+      (dias?'':'<span>Hoy es '+esc(diaNoLabTxt(R.desde)||"día no hábil")+': no hay mínimo exigido.</span>')+'</div>'+
     '<div class="ptiles">'+tiles+'</div>'+
     (selD?prodAnalisisHTML(selD,R,dias,APP.prodPer):'<div style="font-size:11.5px;color:var(--soft);margin-top:8px">Toca una división para ver su análisis detallado.</div>');
   cont.querySelectorAll(".ptile").forEach(function(b){
@@ -5296,7 +5432,7 @@ function renderAsistenciaV75(){
     G.ex+=c.ex; G.ok+=c.ok; G.pa+=c.pa; G.no+=c.no; G.su+=c.su;
     return { d:d, A:A, c:c };
   }).sort(function(a,b){ return (b.c.no-a.c.no) || (b.c.pa-a.c.pa) || String(a.d.comp).localeCompare(String(b.d.comp)); });
-  var h='<div class="as-dia">'+esc(v75FechaLarga(di))+(di===hoy?' <span class="as-st mu">hoy, aún en curso</span>':'')+(!lab?' <span class="as-st mu">domingo · no se exige mínimo</span>':'')+'</div>'+
+  var h='<div class="as-dia">'+esc(v75FechaLarga(di))+(di===hoy?' <span class="as-st mu">hoy, aún en curso</span>':'')+(!lab?' <span class="as-st mu">'+esc(diaNoLabTxt(di))+' · no se exige mínimo</span>':'')+'</div>'+
     '<div class="as-sum"><div><b>'+G.ex+'</b>exigidas</div><div class="ok"><b>'+G.ok+'</b>cumplieron ATS + charla</div><div class="pa"><b>'+G.pa+'</b>incompletas</div>'+
     '<div class="no"><b>'+G.no+'</b>sin registro y sin sustento</div><div class="su"><b>'+G.su+'</b>con sustento (vacaciones, destaque o no salió a campo)</div>'+(G.cx?'<div class="pa"><b>'+G.cx+'</b>con sustento pero sí subieron documentos · revisar</div>':'')+'</div>';
   bloques.forEach(function(B){
@@ -5310,7 +5446,7 @@ function renderAsistenciaV75(){
     if(open){
       h+='<div class="v75-wrap" style="border:0;border-top:1px solid var(--line);border-radius:0;max-height:none"><table class="v75t"><thead><tr><th>'+(esP?'Persona':'Cuadrilla')+'</th><th>ATS</th><th>Charla</th><th>Clientes del día y documentos</th><th>Estado / sustento</th></tr></thead><tbody>';
       filas.forEach(function(F){
-        var tx={ok:"Cumplió",pa:(!F.nC?"Falta charla":"Falta ATS"),no:"Sin registro · sin sustento",mu:(!lab?"Domingo":"—"),vac:"Vacaciones",des:"Destacada",sc:"No salió a campo"}[F.st];
+        var tx={ok:"Cumplió",pa:(!F.nC?"Falta charla":"Falta ATS"),no:"Sin registro · sin sustento",mu:(!lab?(esDomingo(parseISO(di))?"Domingo":"Feriado"):"—"),vac:"Vacaciones",des:"Destacada",sc:"No salió a campo"}[F.st];
         var sus=F.nov?'<div class="as-sus">'+(F.its.length?'<span class="as-st pa" title="Tiene registrado que no salió / no estaba, pero ese día sí subió documentos">⚠ Sustento y documentos a la vez · revisar</span><br>':'')+v75Sustento(F.nov)+'</div>':'';
         h+='<tr><td><b>'+esc(F.u.label)+'</b></td>'+
           '<td><span class="as-ico '+(F.nA?'y':(F.nov?'m':'x'))+'">'+(F.nA?'✓ '+(F.nA>1?F.nA:''):(F.nov?'—':'✕'))+'</span></td>'+
@@ -5530,11 +5666,13 @@ function cargarTrabajos(minMs){
     APP._v76Pidiendo=false; var j=null; try{ j=JSON.parse(txt); }catch(e){}
     if(tok!==APP.token) return;
     if(j && j.error==="sesion_invalida"){ sesionExpirada(); return; }
+    var ferCambio=(j && j.ok && j.feriados)?v77Feriados(j.feriados):false;   // V77
     var antes=v76Firma();
     if(j && j.ok){ APP._v76Estado="ok"; APP._v76Tok=tok; APP._v76At=Date.now(); APP.v76Inicio=String(j.inicio||""); v76Indexar((j.trabajos||[]).map(v76DeSrv)); try{ localStorage.setItem("v76ok","1"); }catch(e){} }
     else if(j && /accion_no_reconocida/.test(String(j.error||""))){ APP._v76Estado="no"; APP._v76Tok=tok; APP._v76At=Date.now(); APP.v76T=null; try{ localStorage.removeItem("v76ok"); }catch(e){} }
     else if(APP._v76Estado!=="ok") APP._v76Estado="err";
     if(v76Firma()!==antes) v76Refrescar();
+    else if(ferCambio && !v76Editando()) refrescarTrasNovedad();
   }).catch(function(){
     APP._v76Pidiendo=false;
     if(tok===APP.token && APP._v76Estado!=="ok"){ var a=v76Firma(); APP._v76Estado="err"; if(v76Firma()!==a) v76Refrescar(); }
@@ -5595,17 +5733,19 @@ function v76Eval(d, key, di, its){
   return z;
 }
 function v76Dia(d, di){
-  var lab=esDiaLaborable(parseISO(di)), hoy=fechaISO(new Date()), filas=[], c={ ex:0, cer:0, sin:0, trab:0, cub:0, falt:0, sus:0, rev:0 };
+  var lab=esDiaLaborable(parseISO(di)), fer=!lab && !esDomingo(parseISO(di)), hoy=fechaISO(new Date()), filas=[], c={ ex:0, cer:0, sin:0, trab:0, cub:0, falt:0, sus:0, rev:0 };
   v76Unidades(d,di).forEach(function(u){
     var its=v76Items(d,u.key,di), z=v76Eval(d,u.key,di,its);
-    if(!lab){ z.st="mu"; z.tx="Domingo"; }
+    // V77 · feriado: el cierre es opcional; solo se mide lo que se declaró como trabajado.
+    var cuenta=lab || (fer && z.dec && z.dec.n>0);
+    if(!cuenta){ z.st="mu"; z.tx=fer?(z.dec?"Feriado · "+z.tx:"Feriado"):"Domingo"; }   // igual que el domingo de V76
     filas.push({ u:u, its:its, z:z, cs:v75Clientes(its) });
-    if(!lab || di>hoy) return;
+    if(!cuenta || di>hoy) return;
     if(z.excl){ c.sus++; if(z.dec) c.cer++; if(z.rev) c.rev++; return; }
     c.ex++; if(z.sin){ c.sin++; return; }
     c.cer++; c.trab+=z.ra; c.cub+=z.oa; c.falt+=z.ra-z.oa;
   });
-  return { filas:filas, c:c, lab:lab };
+  return { filas:filas, c:c, lab:lab, fer:fer };
 }
 /* ---- Formulario del cierre ---- */
 function v76Motivos(){
@@ -5642,7 +5782,7 @@ function v76Plazo(di){ return v75Habil(di,1); }                    // a las 10:0
 function v76FueraPlazo(di){ var p=v76Plazo(di), n=new Date(), f=fechaISO(n), h=pad(n.getHours())+":"+pad(n.getMinutes()); return f>p || (f===p && h>"10:00"); }
 function v76Puede(d, di){
   var hoy=fechaISO(new Date()), no={ ok:false, txt:"" };
-  if(di>hoy || !esDiaLaborable(parseISO(di)) || (APP.v76Inicio && di<APP.v76Inicio)) return no;
+  if(di>hoy || esDomingo(parseISO(di)) || (APP.v76Inicio && di<APP.v76Inicio)) return no;   // V77: feriado = cierre opcional
   if(window.V76_DEMO) return { ok:true, txt:String(window.V76_DEMO.plazoTxt||"") };
   if(APP._v76Estado!=="ok" || !v76PuedeArea(d.comp)) return no;
   var pt=v76FechaCorta(v76Plazo(di))+", 10:00", fuera=v76FueraPlazo(di);
@@ -5773,7 +5913,7 @@ function renderAsistencia(forzar){
   var bloques=divs.map(function(d){ var A=v76Dia(d,di); Object.keys(G).forEach(function(k){ G[k]+=A.c[k]; }); return { d:d, A:A }; })
     .sort(function(a,b){ return ((b.A.c.cer>0)-(a.A.c.cer>0)) || (b.A.c.falt-a.A.c.falt) || (b.A.c.sin-a.A.c.sin) || String(a.d.comp).localeCompare(String(b.d.comp)); });
   var pct=G.trab?Math.round(G.cub/G.trab*100):null;
-  var h='<div class="as-dia">'+esc(v75FechaLarga(di))+(di===hoy?' <span class="as-st mu">hoy, aún en curso</span>':'')+(!lab?' <span class="as-st mu">domingo · no se exige mínimo</span>':'')+'</div>'+
+  var h='<div class="as-dia">'+esc(v75FechaLarga(di))+(di===hoy?' <span class="as-st mu">hoy, aún en curso</span>':'')+(!lab?' <span class="as-st mu">'+esc(diaNoLabTxt(di))+' · no se exige mínimo</span>':'')+'</div>'+
     '<div class="as-sum"><div><b>'+G.ex+'</b>exigidas</div>'+
     '<div class="'+(G.sin?'pa':'ok')+'"><b>'+G.sin+'</b>por cerrar</div>'+
     '<div><b>'+G.trab+'</b>trabajos declarados</div>'+
@@ -5798,7 +5938,7 @@ function renderAsistencia(forzar){
         if(APP.v76Ultimo && APP.v76Ultimo.k===k) h+='<div class="v76-ok">Guardado. Declaraste <b>'+A.c.trab+'</b> '+(A.c.trab===1?'trabajo':'trabajos')+' · <b>'+A.c.cub+'</b> '+(A.c.cub===1?'tiene':'tienen')+' su ATS'+(A.c.falt?' · <b>'+(A.c.falt===1?'falta ':'faltan ')+A.c.falt+' ATS</b>':' · no falta ningún ATS')+(A.c.sin?' · '+(A.c.sin===1?'queda ':'quedan ')+A.c.sin+' por cerrar':'')+'.</div>';
         var q=v76Quien(A);
         h+='<div class="v76-bar">'+(P.ok?'<button type="button" class="v76-go" data-dk="'+esc(key)+'">'+(A.c.cer?'Corregir cierre':'Declarar cierre')+'</button>':'')+
-          '<span>'+(q?esc(q):(A.lab&&di<=hoy?'Aún sin cierre: se mide con la regla actual (1 ATS + 1 charla).':''))+'</span>'+
+          '<span>'+(q?esc(q):(A.lab&&di<=hoy?'Aún sin cierre: se mide con la regla actual (1 ATS + 1 charla).':(A.fer&&di<=hoy?'Feriado: el cierre es opcional. Si alguien trabajó, declara sus trabajos y se le exigirá su ATS.':'')))+'</span>'+
           (P.txt?'<span class="v76-pl'+(P.venc?' venc':'')+'">'+esc(P.txt)+'</span>':'')+'</div>';
         h+=v76TablaHTML(d,di,A,filas);
       }
@@ -5849,9 +5989,10 @@ function v76Periodo(d, de, ha){
   var T={ ra:0, oa:0, rc:0, oc:0, ex:0, cer:0, sin:0, hoy:0, sus:0, trab:0, cub:0, falt:0, demas:0, rev:0, faltas:[], porU:{} };
   var hoy=fechaISO(new Date()); if(ha>hoy) ha=hoy;
   for(var t=parseISO(de), g=0; t && fechaISO(t)<=ha && g++<400; t.setDate(t.getDate()+1)){
-    if(!esDiaLaborable(t)) continue; var di=fechaISO(t);
+    if(esDomingo(t)) continue; var di=fechaISO(t), fer=!esDiaLaborable(t);   // V77: en feriado solo lo declarado como trabajado
     v76Unidades(d,di).forEach(function(u){
       var z=v76Eval(d,u.key,di,v76Items(d,u.key,di));
+      if(fer && !(z.dec && z.dec.n>0)) return;
       var U=T.porU[u.key]||(T.porU[u.key]={ label:u.label, ra:0, oa:0, rc:0, oc:0, cer:0, sin:0, trab:0, falt:0 });
       if(z.excl){ T.sus++; if(z.rev) T.rev++; if(z.dec){ T.cer++; U.cer++; } return; }
       if(z.sin && di===hoy){ T.hoy++; return; }                    // hoy, aún sin cierre: todavía no se exige
@@ -5866,7 +6007,7 @@ function v76Periodo(d, de, ha){
   return T;
 }
 // Proyección del próximo mes: promedio de trabajos por unidad-día cerrado (últimas 4 semanas,
-// los «no salió» cuentan como 0) × cuadrillas o personas × días hábiles (lun–sáb) del mes.
+// los «no salió» cuentan como 0) × cuadrillas o personas × días hábiles (lun–sáb, sin feriados) del mes.
 // Se calcula con al menos 2 semanas (12 días hábiles) y 20 días-unidad cerrados.
 function v76Proyeccion(d){
   var hoy=fechaISO(new Date()), ha=v75Habil(hoy,-1), de=v75Dia(ha,-27), cer=0, trab=0, campo=0, dc={};
@@ -5943,8 +6084,9 @@ function renderIdeal(){
     '<li>Cada día el coordinador (jefe de la división) declara en «Cierre del día» cuántos <b>trabajos</b> hizo cada cuadrilla o persona, o que <b>no salió</b> a campo, con su motivo. Queda su nombre y la hora; si corrige, se guarda el historial.</li>'+
     '<li>Se exigen <b>tantos ATS como trabajos declarados</b> + <b>1 charla</b> al día. Los ATS de más no compensan trabajos sin ATS de otra cuadrilla ni de otro día.</li>'+
     '<li>«No salió» y las marcas de vacaciones o destaque no se exigen; si ese día igual subió documentos, se marca para revisar.</li>'+
-    '<li>Un día <b>sin cierre</b> se mide con la regla actual (1 ATS + 1 charla) y queda «por cerrar». <b>Hoy</b> no se exige mientras no se cierre. Plazo para cerrar: <b>10:00 del día hábil siguiente</b>; después solo SSOMA corrige.</li>'+
-    '<li><b>Proyección</b>: promedio de trabajos por cuadrilla o persona al día en las últimas 4 semanas con cierre × cuadrillas o personas × días hábiles (lun–sáb) del próximo mes. Se calcula con al menos 2 semanas de cierres.</li>'+
+    '<li>Un día <b>sin cierre</b> se mide con la regla actual (1 ATS + 1 charla) y queda «por cerrar». <b>Hoy</b> no se exige mientras no se cierre. Plazo para cerrar: <b>10:00 del día hábil siguiente</b> (los domingos y feriados no cuentan); después solo SSOMA corrige.</li>'+
+    '<li><b>Feriados</b>: no se exige el mínimo ni el cierre. Si alguien trabajó (guardia), su jefe lo declara y ese día se le mide como cualquier otro. La lista sale de la hoja «Feriados».</li>'+
+    '<li><b>Proyección</b>: promedio de trabajos por cuadrilla o persona al día en las últimas 4 semanas con cierre × cuadrillas o personas × días hábiles (lun–sáb, sin feriados) del próximo mes. Se calcula con al menos 2 semanas de cierres.</li>'+
     (i76?'<li>El cierre del día empezó el <b>'+esc(v75FechaLarga(i76))+'</b>; los días anteriores se miden solo con la regla actual.</li>':'')+
     '</ul></div>';
   body.innerHTML=h;
@@ -6241,7 +6383,7 @@ function renderProdTabla(){
    Verde = la meta (línea punteada) y los puntos que la ALCANZAN (relleno verde, número verde).
    Diaria (filtro "Últimos 7 días"): documentos que cuentan por día hábil vs. meta diaria.
    Semanal (30 / 90 días / todo): % de la meta por semana sáb→vie (meta = 100%).
-   Domingos fuera. Cuentan aprobados + por revisar, asignados a una cuadrilla o persona.
+   Domingos y feriados fuera. Cuentan aprobados + por revisar, asignados a una cuadrilla o persona.
    Con filtro de tipo (solo ATS / solo charlas) la meta es 1 documento de ese tipo. */
 function renderTendenciaProd(f){
   var cont=document.getElementById("atsTrend"), sub=document.getElementById("atsTrendSub"); if(!cont) return false;
@@ -6317,7 +6459,7 @@ function renderTendenciaProd(f){
   cont.innerHTML='<div class="tp-chips">'+chips+'</div>'+
     '<div class="lchart" data-lc="'+id+'">'+prodTrendSVG(cfg,560)+'</div>'+
     '<div class="tp-legend"><span><i class="tp-dot"></i>'+leyPunto+'</span><span><i class="tp-dot ok"></i>'+leyOk+'</span>'+
-    '<span><i class="tp-dash"></i>'+leyMeta+'</span><span>Domingos no aparecen · cuentan aprobados y por revisar</span></div>';
+    '<span><i class="tp-dash"></i>'+leyMeta+'</span><span>Domingos y feriados no aparecen · cuentan aprobados y por revisar</span></div>';
   return true;
 }
 function tendChip(lbl, val, extra, barra){
@@ -6469,10 +6611,21 @@ function atsArchivar(carpeta){ if(carpeta) atsModalArchivar(carpeta); }
 function atsEnviarRevision(action, carpeta, mensaje){
   if(atsSoloLectura()){ toast("Perfil de solo lectura: no puede aprobar, anular ni archivar.","bad"); return; }   // V76.1
   if(!(CONFIG.ATS_ENDPOINT_URL && CONFIG.ATS_ENDPOINT_URL.indexOf("http")===0)){ toast("Sin conexión con la app de campo.","bad"); return; }
-  var body={ action:action, token:CONFIG.ATS_REVIEW_TOKEN, carpeta:carpeta, revisadoPor:_atsRevisorNombre(), mensaje:mensaje||"" };
-  fetch(CONFIG.ATS_ENDPOINT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).catch(function(){});
-  // Actualización optimista (el POST es no-cors) + re-sincroniza con el servidor.
+  // V77 · Viaja la SESIÓN del panel: el servidor de la app de campo confirma quién es, si puede
+  // revisar y si el documento es de su alcance; el «revisado por» lo pone el servidor.
   var anular=(action==="ats_anular"), archivar=(action==="ats_archivar");
+  var previo=APP.ats.filter(function(x){ return x.carpeta===carpeta; }).map(function(x){
+    return { x:x, estado:x.estado, revisadoPor:x.revisadoPor, revisadoEn:x.revisadoEn, mensaje:x.mensaje, archivos:x.archivos, k:atsDocKey(x) }; });
+  var body={ action:action, sesion:APP.token, carpeta:carpeta, mensaje:mensaje||"" };
+  fetch(CONFIG.ATS_ENDPOINT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
+    .then(function(r){ return r.text(); })
+    .then(function(txt){
+      var res=null; try{ res=JSON.parse(txt); }catch(e){}
+      if(res && res.ok){ if(res.revisadoPor) APP.ats.forEach(function(x){ if(x.carpeta===carpeta) x.revisadoPor=res.revisadoPor; }); return; }
+      atsRevertir(previo); toast(atsErrTxt(res && res.error),"bad");
+    }, function(){ atsRevertir(previo); toast("No se pudo confirmar con la app de campo. Revisa tu conexión e intenta de nuevo.","bad"); });
+  body.revisadoPor=_atsRevisorNombre();   // solo para pintar al instante; el servidor pone el definitivo
+  // Actualización optimista + re-sincroniza con el servidor.
   var nuevo=anular?"Anulado":archivar?"Archivado":"Aprobado";
   APP.ats.forEach(function(x){ if(x.carpeta===carpeta){ x.estado=nuevo; x.revisadoPor=body.revisadoPor; x.revisadoEn=fechaISO(new Date());
     if(anular){ x.mensaje=mensaje; x.archivos=0; }
@@ -6481,6 +6634,18 @@ function atsEnviarRevision(action, carpeta, mensaje){
   toast(anular?"Anulado — enviado a papelera; se pedirá resubir 📤":archivar?"Anulado archivado — se quitó de la lista 🗂️":"Documento aprobado ✓","ok");
   conPantallaQuieta(renderAts);
   setTimeout(function(){ var a=document.querySelector(".nav-item.active"); if(a && a.dataset.view==="ats"){ cargarAts(null, true); } }, 3000);
+}
+// V77 · Si el servidor rechaza la revisión, se deshace el cambio optimista.
+function atsRevertir(previo){
+  (previo||[]).forEach(function(p){ var x=p.x; x.estado=p.estado; x.revisadoPor=p.revisadoPor; x.revisadoEn=p.revisadoEn; x.mensaje=p.mensaje; x.archivos=p.archivos;
+    if(APP.atsArchivadosLocal) delete APP.atsArchivadosLocal[p.k]; });
+  if(vistaActual()==="ats") conPantallaQuieta(renderAts);
+}
+function atsErrTxt(e){
+  if(e==="no_autorizado") return "Tu perfil no puede revisar este documento (solo lectura o fuera de tu área).";
+  if(e==="sesion_invalida") return "Tu sesión expiró. Vuelve a ingresar.";
+  if(e==="sesion_no_verificada") return "La app de campo no pudo confirmar tu sesión ahora. Intenta de nuevo en un momento.";
+  return "No se pudo guardar la revisión. Intenta de nuevo.";
 }
 function atsModalAnular(carpeta){
   var wrap=document.createElement("div");
@@ -7447,7 +7612,7 @@ rosterReady = cargarAreas();
   if(!tieneEndpoint()) return;
   // Sesión recordada → entra directo: pinta al instante desde la caché local y revalida.
   var s=leerSesion();
-  if(s){ APP.token=s.t; iniciarSesion(s.u); return; }
+  if(s){ APP.token=s.t; v77PadronAntesDeEntrar(s.u, null); iniciarSesion(s.u); return; }
   // Si el login queda abierto un rato, despierta al servidor al enfocar el DNI
   // (una instancia "fría" de Apps Script puede tardar varios segundos extra).
   var lp=document.getElementById("lpass"), ult=Date.now();

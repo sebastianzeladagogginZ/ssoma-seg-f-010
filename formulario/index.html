@@ -309,10 +309,7 @@ function tieneListaPropia(){ return !!(EPP_DIV[_claveDiv()]||TOOLS_DIV[_claveDiv
 function divCorta(){ return String(ST.division||"").replace(/ - Corporativo$/,""); }
 /* Registro de personal = INGRESO MANUAL (Apellidos, Nombres, N° de documento),
    igual que en el resto de la herramienta. No hay lista desplegable ni
-   autocompletado por DNI.
-   Referencia (por si a futuro se requiere precargar personal de ON-Site):
-     NETWORKING ▸ ON-Site - Corporativo:
-       · BRAVO VARGAS JAVIER ELLIOT — DNI 45321581  */
+   autocompletado por DNI. */
 /* Personal INDIVIDUAL sin recursos de cuadrilla (redes/oficina): el formulario
    solo inspecciona persona + EPP + herramientas. Se ocultan señalización,
    herramientas generales, escalera, kit FO, extintor y botiquín. */
