@@ -1032,6 +1032,39 @@
           #view-ats .v75t tr.sel td{background:#f0ece7}
           #view-ats .v75t tr.det td{background:#fffdfb;padding:10px 12px}
           #view-ats .id-pct{font-weight:800;font-variant-numeric:tabular-nums}
+          /* ===== V76 · Cierre del día ===== */
+          #view-ats .as-div.v76-edit{border-color:var(--brand2);box-shadow:0 0 0 1px var(--brand2)}
+          #view-ats .v76-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:9px 12px;border-top:1px solid var(--line);background:#fffdfb;font-size:12px;color:var(--muted)}
+          #view-ats .v76-bar button,#view-ats .v76-fa button{font:inherit;font-size:12.5px;font-weight:800;border-radius:999px;padding:7px 16px;cursor:pointer;border:1.5px solid var(--brand2);background:var(--brand2);color:#fff}
+          #view-ats .v76-fa button.v76-cancel{background:#fffdfb;color:#4a433d;border-color:#d6cfc7}
+          #view-ats .v76-bar button[disabled],#view-ats .v76-fa button[disabled]{opacity:.55;cursor:wait}
+          #view-ats .v76-pl{margin-left:auto;font-size:11.5px;color:var(--soft)}
+          #view-ats .v76-pl.venc{color:#b1501a;font-weight:700}
+          #view-ats .v76-ok{padding:9px 12px;background:#e3f3e9;color:#1d5e3e;font-size:12.5px;border-top:1px solid var(--line)}
+          #view-ats .v76-form{border-top:1px solid var(--line);padding:10px 12px 12px;background:#fffdfb}
+          #view-ats .v76-fh{font-size:13px;color:var(--ink);margin-bottom:6px;line-height:1.45}
+          #view-ats .v76-fh span{display:block;font-size:11.5px;color:var(--muted)}
+          #view-ats .v76-r{display:grid;grid-template-columns:minmax(90px,1fr) auto minmax(260px,2.4fr);gap:6px 10px;align-items:center;padding:7px 0;border-top:1px solid #f3efea}
+          #view-ats .v76-r .u{font-weight:800;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+          #view-ats .v76-r.ok .u{color:#23704a} #view-ats .v76-r.ok .u::after{content:" ✓"}
+          #view-ats .v76-r.ns .u{color:#77706a}
+          #view-ats .v76-x{display:flex;gap:6px;min-width:0}
+          #view-ats .v76-x select{flex:1.4 1 0;min-width:0} #view-ats .v76-x input.tk{flex:1 1 0;min-width:0}
+          #view-ats .v76-x select,#view-ats .v76-x input.tk{font:inherit;font-size:12.5px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+          #view-ats .v76-r.ns select{border-color:#b9b0a6;background:#f3efea;font-weight:700}
+          #view-ats .stp{display:inline-flex;align-items:center;border:1.5px solid #d6cfc7;border-radius:10px;overflow:hidden;background:#fff}
+          #view-ats .stp button{font:inherit;font-size:17px;font-weight:800;width:36px;height:36px;border:0;background:#f3efea;color:#4a433d;cursor:pointer;padding:0}
+          #view-ats .stp button:hover{background:#ece7e2}
+          #view-ats .stp input{width:46px;height:36px;border:0;text-align:center;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:#fff;-moz-appearance:textfield;appearance:textfield}
+          #view-ats .stp input::-webkit-outer-spin-button,#view-ats .stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+          #view-ats .v76-fa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+          #view-ats .v76-cnt{font-size:12px;font-weight:700;color:#b1501a} #view-ats .v76-cnt.ok{color:#23704a}
+          #view-ats .v76-plazo{font-size:11px;color:var(--soft);flex-basis:100%}
+          #view-ats .v76-alc{font-size:12px;color:var(--muted);margin:0 0 8px}
+          #view-ats .v76-rt{font:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:5px 12px;margin-left:8px;cursor:pointer;border:1.5px solid var(--brand2);background:#fffdfb;color:var(--brand2)}
+          #view-ats .as-st.sin{background:#fff;color:#77706a;border:1px dashed #cfc6bc}
+          #view-ats .v75t tr.v76-dl{cursor:pointer} #view-ats .v75t tr.v76-dl:hover td{background:#faf8f5}
+          @media(max-width:640px){#view-ats .v76-r{grid-template-columns:1fr auto}#view-ats .v76-x{grid-column:1/-1}#view-ats .v76-pl{margin-left:0;flex-basis:100%}}
         </style>
         <div class="filters">
           <input type="search" id="atsSearch" placeholder="Buscar cliente, código, cuadrilla, persona o DNI…">
@@ -1054,13 +1087,13 @@
         <div class="ats-fz">
           <div class="rs-h"><h3>Mínimo de ATS y charlas</h3><span class="ats-md-sub">1 ATS + 1 charla por día laborable · toca una semana para ver el detalle</span><span class="fz-n" id="fzN"></span></div>
           <div id="atsMinDia"></div>
-          <div class="md-key"><span>Toca un día del detalle semanal para ver su asistencia ↓</span><span>% del mínimo:</span><span class="hm-leg"><i class="hm-c h0">0</i><i class="hm-c h5">50</i><i class="hm-c h9">99</i><i class="hm-c ok">100</i></span><span class="md-tip">Semana en curso, por día:</span><span><span class="dd"><i class="y"></i></span>ATS y charla</span><span><span class="dd"><i class="p"></i></span>parcial</span><span><span class="dd"><i class="x"></i></span>faltó</span><span><span class="dd"><i class="h"></i></span>hoy</span><span><span class="dd"><i class="s"></i></span>nadie exigido</span></div>
+          <div class="md-key"><span id="mdKeyTxt">Toca un día del detalle semanal para ver su asistencia ↓</span><span>% del mínimo:</span><span class="hm-leg"><i class="hm-c h0">0</i><i class="hm-c h5">50</i><i class="hm-c h9">99</i><i class="hm-c ok">100</i></span><span class="md-tip">Semana en curso, por día:</span><span><span class="dd"><i class="y"></i></span>ATS y charla</span><span><span class="dd"><i class="p"></i></span>parcial</span><span><span class="dd"><i class="x"></i></span>faltó</span><span><span class="dd"><i class="h"></i></span>hoy</span><span><span class="dd"><i class="s"></i></span>nadie exigido</span></div>
         </div>
         <!-- V75 · Asistencia por día (cualquier fecha) con el sustento de la no salida a campo -->
         <div class="card" id="asisCard" style="margin-bottom:16px">
           <div class="ch prod-ch">
-            <div><h3>Asistencia por día<span class="v75-new">NUEVO</span></h3>
-              <span class="prod-sub">Elige cualquier fecha: qué cuadrilla o persona subió su ATS y su charla, a qué clientes fue y, si no salió a campo, el sustento registrado por su jefe</span></div>
+            <div><h3 id="asisH3">Asistencia por día<span class="v75-new">NUEVO</span></h3>
+              <span class="prod-sub" id="asisSub">Elige cualquier fecha: qué cuadrilla o persona subió su ATS y su charla, a qué clientes fue y, si no salió a campo, el sustento registrado por su jefe</span></div>
             <div class="as-nav" id="asNav"></div>
           </div>
           <div class="cb" id="asBody"></div>
@@ -1091,7 +1124,7 @@
         </div>
         <!-- V75 · Mínimo ideal: 1 ATS por cliente atendido + 1 charla al día -->
         <div class="card" id="idealCard" style="margin-bottom:16px">
-          <div class="ch"><h3>Mínimo ideal · 1 ATS por cliente + 1 charla al día<span class="v75-new">PROPUESTA</span></h3><span class="sub" id="idealSub"></span></div>
+          <div class="ch"><h3 id="idealH3">Mínimo ideal · 1 ATS por cliente + 1 charla al día<span class="v75-new">PROPUESTA</span></h3><span class="sub" id="idealSub"></span></div>
           <div class="cb" id="idealBody"></div>
         </div>
         <div class="card" id="prodTblCard" style="margin-bottom:16px;display:none"><!-- V70: reemplazado por el cuadro fusionado (se mantiene oculto: renderProduccion lo usa) -->
@@ -2423,7 +2456,7 @@ var CONFIG = {
 
 /* Versión del panel — SUBIR con cada modificación publicada (V17, V18, …).
    Se muestra al pie del menú lateral (id="verBadge"). */
-var PANEL_VERSION = "V75";
+var PANEL_VERSION = "V76";
 
 /* ===== Usuarios DEMO (ficticios — solo se usan sin endpoint; el acceso real
    se valida en el servidor contra la pestaña "Jefes" del Sheet) ===== */
@@ -2692,7 +2725,7 @@ function iniciarSesion(user){
         historicoRed().catch(function(){ toast("No se pudo actualizar. Se conservan los últimos datos.","bad"); }).then(function(){ setRefreshSpinning(false); });
         if(_v==="cobertura") cargarNovedades(refrescarTrasNovedad);
       }
-      else if(_v==="ats"){ cargarAts(null, true); cargarNovedades(refrescarTrasNovedad); }   // quieto: sin spinner ni saltos
+      else if(_v==="ats"){ cargarAts(null, true); cargarNovedades(refrescarTrasNovedad); cargarTrabajos(0); }   // quieto: sin spinner ni saltos
       else cargarDatos(true);
     };
     if(APP.pollTimer) clearInterval(APP.pollTimer);
@@ -2700,7 +2733,7 @@ function iniciarSesion(user){
       if(document.hidden) return;
       var _v=(document.querySelector(".nav-item.active")||{dataset:{}}).dataset.view;
       if(_v==="ats"){                                                       // refresca ATS en segundo plano: solo cambia lo que cambió
-        cargarAts(null, true); cargarNovedades(refrescarTrasNovedad);
+        cargarAts(null, true); cargarNovedades(refrescarTrasNovedad); cargarTrabajos(180000);   // V76: cierres cada 3 min
       } else if(_v==="historico" || _v==="cobertura"){                      // usan APP.historico; el poll no trae dato nuevo → no repintar (no colapsar)
         if(_v==="cobertura") cargarNovedades(refrescarTrasNovedad);         // salvo marcas nuevas de vacaciones/destaque
       } else {
@@ -2983,7 +3016,7 @@ function navTo(v){
   else if(v==="evidencias") renderEvidencias();
   else if(v==="historico") cargarHistorico();
   else if(v==="cobertura"){ APP.cobSemanaIdx=null; cargarCobertura(); }   // siempre abre en la semana en curso
-  else if(v==="ats"){ cargarMetasCuadrillas(); cargarNovedades(refrescarTrasNovedad); if(APP.atsCargado) renderAts(); else cargarAts(); }
+  else if(v==="ats"){ cargarMetasCuadrillas(); cargarNovedades(refrescarTrasNovedad); cargarTrabajos(30000); if(APP.atsCargado) renderAts(); else cargarAts(); }
 }
 // Menú lateral en móvil: se abre/cierra con scrim y refleja el estado en aria-expanded.
 function abrirMenu(){
@@ -4505,7 +4538,7 @@ function precalentarDatos(){
   if(!tieneEndpoint() || APP._precalentado) return; APP._precalentado=true;
   asegurarHistorico().catch(function(){});
   if(!APP.atsCargado) cargarAts(null, false);
-  cargarMetasCuadrillas(); cargarNovedades();
+  cargarMetasCuadrillas(); cargarNovedades(); cargarTrabajos(30000);
 }
 function kpi(bg,fg,icon,val,label,trend,goto){
   var clk=goto?' clk':'';
@@ -5236,7 +5269,7 @@ function asisUnidades(d, di){
   if(d.rotativa && lab && di<=hoy){ falt=Math.max(0,d.total-out.length); }
   return { filas:out, faltRot:falt, lab:lab };
 }
-function renderAsistencia(){
+function renderAsistenciaV75(){
   var nav=document.getElementById("asNav"), body=document.getElementById("asBody"); if(!nav||!body) return;
   var divs=APP._prodDivs||[], hoy=fechaISO(new Date()), ini=prodInicio();
   if(!APP.asisDia) APP.asisDia=v75Habil(hoy,-1);
@@ -5391,7 +5424,7 @@ function idealDiv(d, de, ha){
   T.cls=req?((T.oa<T.ra||T.oc<T.rc)?"r":"g"):"n";
   return T;
 }
-function renderIdeal(){
+function renderIdealV75(){
   var body=document.getElementById("idealBody"), sub=document.getElementById("idealSub"); if(!body) return;
   var divs=APP._prodDivs||[]; APP.idealOpen=APP.idealOpen||"";
   if(!divs.length){ body.innerHTML='<div class="load-note" style="justify-content:flex-start">El alcance seleccionado no tiene cuadrillas ni personas.</div>'; return; }
@@ -5440,6 +5473,479 @@ function renderIdeal(){
     '<li>Límite: un cliente atendido sin ningún documento no aparece. Para el mundo ideal completo, el número de clientes del día debería venir de la programación u órdenes de trabajo de cada unidad de negocio.</li></ul></div>';
   body.innerHTML=h;
   body.querySelectorAll("tr.clk").forEach(function(tr){ tr.onclick=function(){ var c=tr.getAttribute("data-c"); APP.idealOpen=(APP.idealOpen===c)?"":c; renderIdeal(); }; });
+}
+/* ============================================================
+   V76 · CIERRE DEL DÍA — el coordinador declara los trabajos del día
+   Por cuadrilla o persona y día (lun–sáb), el jefe de la división o SSOMA declara:
+     · cuántos TRABAJOS hizo (1 o más), o
+     · que NO SALIÓ a campo, con el motivo (mismas causas que las marcas de Novedades).
+   Mínimo con trabajos declarados (por unidad y día exigido):
+     · declaró N trabajos → se exigen N ATS + 1 charla (los ATS de más no compensan otros)
+     · «no salió» o marca de vacaciones / destaque / sin campo → no se exige
+     · sin cierre → regla actual (1 ATS + 1 charla) y queda «por cerrar»
+   Al declarar NO se ven los ATS subidos (el número debe ser independiente); se ven al guardar.
+   Datos: hoja «Trabajos» (Trabajos.gs · acciones «trabajos» y «trabajos_guardar»). Vale la última
+   declaración de cada día + unidad; las correcciones quedan como historial en la hoja.
+   Plazo: 10:00 del día hábil siguiente; después solo SSOMA corrige (lo valida el servidor).
+   Si el servidor aún no tiene estas acciones, las dos tarjetas siguen como en V75.
+   ============================================================ */
+var V76_DSEM=["dom","lun","mar","mié","jue","vie","sáb"];
+function v76Clave(comp,u,f){ return norm(comp)+"|"+String(u)+"|"+f; }
+function v76Indexar(rows){
+  var idx={}, ult="";
+  (rows||[]).forEach(function(r){ var k=v76Clave(r.comp,r.u,r.f); if(!idx[k] || String(r.en)>=String(idx[k].en)) idx[k]=r; if(String(r.en)>ult) ult=String(r.en); });
+  APP.v76T={ rows:rows||[], idx:idx, ult:ult };
+}
+function v76DeSrv(x){ var n=parseInt(x.n,10); return { f:String(x.f||""), comp:String(x.d||""), u:String(x.u==null?"":x.u), e:String(x.e||""), n:n>0?n:null, ns:String(x.ns||""), nsTxt:String(x.t||""), tk:String(x.tk||""), por:String(x.p||""), en:String(x.en||"") }; }
+function v76Hash(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function v76Num(x,n){ var p=Math.pow(10,n); return (Math.round(x*p)/p).toFixed(n).replace(".",","); }
+function v76Mil(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," "); }
+function v76Hora(en){ var t=new Date(en); return isNaN(t.getTime())?String(en||""):(pad(t.getDate())+" "+MES3[t.getMonth()]+" "+pad(t.getHours())+":"+pad(t.getMinutes())); }
+function v76FechaCorta(iso){ var d=parseISO(iso); return d?(V76_DSEM[d.getDay()]+" "+d.getDate()+" "+MES3[d.getMonth()]):String(iso||""); }
+/* ---- Servidor: estado, carga y refresco ---- */
+// ¿Se usa el cierre del día? Sí si el servidor ya tiene la función (o la tenía la última vez que se preguntó).
+function v76Activo(){
+  if(window.V76_DEMO) return true;
+  if(!tieneEndpoint() || APP._v76Estado==="no") return false;
+  if(APP._v76Estado==="ok") return true;
+  try{ return localStorage.getItem("v76ok")==="1"; }catch(e){ return false; }
+}
+function v76Listo(){
+  if(window.V76_DEMO){
+    if(!APP.v76T){ var rows=null; try{ rows=window.V76_DEMO.cargar(); }catch(e){ rows=null; } if(!rows) return false; APP.v76Inicio=String(window.V76_DEMO.inicio||""); v76Indexar(rows); }
+    return true;
+  }
+  return !!(APP.v76T && APP._v76Tok===APP.token);
+}
+function v76Firma(){ return (APP._v76Estado||"")+"|"+(APP.v76Inicio||"")+"|"+(APP.v76T?(APP.v76T.rows.length+"|"+APP.v76T.ult):"-"); }
+// Trae los cierres (último año) del alcance del usuario. Solo vuelve a pintar si algo cambió.
+function cargarTrabajos(minMs){
+  if(window.V76_DEMO || !tieneEndpoint() || !APP.token || APP._v76Pidiendo) return;
+  var mio=(APP._v76Tok===APP.token), edad=APP._v76At?(Date.now()-APP._v76At):1e12;
+  if(mio && edad<(minMs||0)) return;
+  if(mio && APP._v76Estado==="no" && edad<600000) return;            // servidor sin la función: vuelve a preguntar cada 10 min
+  APP._v76Pidiendo=true; var tok=APP.token;
+  var url=CONFIG.ENDPOINT_URL+(CONFIG.ENDPOINT_URL.indexOf("?")>=0?"&":"?")+"action=trabajos&token="+encodeURIComponent(tok)+"&desde="+v75Dia(fechaISO(new Date()),-400);
+  fetch(url).then(function(r){ return r.text(); }).then(function(txt){
+    APP._v76Pidiendo=false; var j=null; try{ j=JSON.parse(txt); }catch(e){}
+    if(tok!==APP.token) return;
+    if(j && j.error==="sesion_invalida"){ sesionExpirada(); return; }
+    var antes=v76Firma();
+    if(j && j.ok){ APP._v76Estado="ok"; APP._v76Tok=tok; APP._v76At=Date.now(); APP.v76Inicio=String(j.inicio||""); v76Indexar((j.trabajos||[]).map(v76DeSrv)); try{ localStorage.setItem("v76ok","1"); }catch(e){} }
+    else if(j && /accion_no_reconocida/.test(String(j.error||""))){ APP._v76Estado="no"; APP._v76Tok=tok; APP._v76At=Date.now(); APP.v76T=null; try{ localStorage.removeItem("v76ok"); }catch(e){} }
+    else if(APP._v76Estado!=="ok") APP._v76Estado="err";
+    if(v76Firma()!==antes) v76Refrescar();
+  }).catch(function(){
+    APP._v76Pidiendo=false;
+    if(tok===APP.token && APP._v76Estado!=="ok"){ var a=v76Firma(); APP._v76Estado="err"; if(v76Firma()!==a) v76Refrescar(); }
+  });
+}
+function v76Editando(){ var e=APP.v76Edit||{}; return Object.keys(e).some(function(k){ return e[k] && k.slice(-10)===APP.asisDia; }); }
+function v76Refrescar(){
+  if(vistaActual()!=="ats" || !APP.atsCargado || APP.atsError || v76Editando()) return;   // no interrumpe un cierre a medio llenar
+  conPantallaQuieta(renderAts);
+}
+function v76Espera(){
+  if(!window.V76_DEMO && !APP._v76Pidiendo && APP._v76Estado!=="err") cargarTrabajos(0);
+  return APP._v76Estado==="err"
+    ? '<div class="load-note" style="justify-content:flex-start;color:#8f2e22">No se pudo cargar el cierre del día. <button type="button" class="v76-rt">Reintentar</button></div>'
+    : '<div class="load-note" style="justify-content:flex-start"><span class="spinner"></span> Cargando el cierre del día…</div>';
+}
+function v76EsperaWire(box){ box.querySelectorAll(".v76-rt").forEach(function(b){ b.onclick=function(){ APP._v76Estado=""; cargarTrabajos(0); renderAsistencia(true); renderIdeal(); }; }); }
+var V76_TIT=null;
+function v76Titulos(on){
+  var N={ asisH3:'Cierre del día<span class="v75-new">NUEVO</span>',
+          asisSub:'El coordinador declara cuántos trabajos hizo cada cuadrilla o persona, o por qué no salió a campo. El panel lo cruza con los ATS y charlas subidos: 1 ATS por trabajo + 1 charla al día.',
+          idealH3:'Mínimo con trabajos declarados · 1 ATS por trabajo + 1 charla al día<span class="v75-new">NUEVO</span>',
+          mdKeyTxt:'Toca un día del detalle semanal para ver su cierre del día ↓' };
+  if(!V76_TIT){ V76_TIT={}; Object.keys(N).forEach(function(id){ var el=document.getElementById(id); V76_TIT[id]=el?el.innerHTML:""; }); }
+  Object.keys(N).forEach(function(id){ var el=document.getElementById(id), h=on?N[id]:V76_TIT[id]; if(el && el.innerHTML!==h) el.innerHTML=h; });
+}
+/* ---- Unidades, documentos y evaluación ---- */
+function v76De(comp,u,f){ var r=APP.v76T && APP.v76T.idx[v76Clave(comp,u,f)]; return (r && !r.anula)?r:null; }
+// Unidades de una división en un día: padrón de ese día (personas), CU 1…total sin las retiradas
+// (cuadrillas fijas) o CU 1…total + las que registraron ese día (rotativas).
+function v76Unidades(d, di){
+  if(d.tipo==="persona") return v75PadronDia(d,di);
+  if(d.rotativa){
+    var s={}; for(var i=1;i<=(d.total||0);i++) s[String(i)]=1;
+    Object.keys(d.idx).forEach(function(k){ if((d.idx[k]||[]).some(function(it){ return it.f===di; })) s[k]=1; });
+    return Object.keys(s).sort(porNumero).map(function(k){ return { key:k, label:"CU "+k }; });
+  }
+  return d.unidades.filter(function(u){ return !(u.retiro && di>=u.retiro); });
+}
+function v76Items(d, key, di){
+  var c=d._v76c||(d._v76c={}), m=c[key];
+  if(!m){ m=c[key]={}; (d.tipo==="persona"?v75ItemsPersona(d,key):(d.idx[key]||[])).forEach(function(it){ (m[it.f]=m[it.f]||[]).push(it); }); }
+  return m[di]||[];
+}
+function v76Eval(d, key, di, its){
+  var dec=v76De(d.comp,key,di), nov=d.rotativa?null:novEnDia(d.comp,key,di), nA=0, nC=0;
+  its.forEach(function(it){ if(it.t==="Charla") nC++; else nA++; });
+  var z={ dec:dec, nov:nov, nA:nA, nC:nC, ra:0, oa:0, rc:0, oc:0, demas:0, excl:false, sin:false, rev:false, st:"", tx:"" };
+  if(dec && dec.n>0){
+    z.ra=dec.n; z.rc=1; z.oa=Math.min(nA,dec.n); z.oc=nC?1:0; z.demas=Math.max(0,nA-dec.n);
+    var fA=z.ra-z.oa, fC=z.rc-z.oc;
+    if(!fA && !fC){ z.st="ok"; z.tx="Cumple"+(z.demas?" · "+z.demas+" ATS de más":""); }
+    else { z.st=(nA||nC)?"pa":"no"; z.tx=(fA?((fA>1?"Faltan ":"Falta ")+fA+" ATS"):"")+(fA&&fC?" y la charla":(fC?"Falta la charla":"")); }
+  } else if(dec){ z.excl=true; z.st=dec.ns||"sc"; z.tx="No salió"; z.rev=!!(nA+nC); }
+  else if(nov){ z.excl=true; z.st=novCls(nov); z.tx=novNombre(nov); z.rev=!!(nA+nC); }
+  else { z.sin=true; z.ra=1; z.rc=1; z.oa=nA?1:0; z.oc=nC?1:0; z.st="sin";
+    z.tx=(nA&&nC)?"Por cerrar · subió ATS y charla":((nA||nC)?"Por cerrar · incompleto":"Por cerrar · sin documentos"); }
+  return z;
+}
+function v76Dia(d, di){
+  var lab=esDiaLaborable(parseISO(di)), hoy=fechaISO(new Date()), filas=[], c={ ex:0, cer:0, sin:0, trab:0, cub:0, falt:0, sus:0, rev:0 };
+  v76Unidades(d,di).forEach(function(u){
+    var its=v76Items(d,u.key,di), z=v76Eval(d,u.key,di,its);
+    if(!lab){ z.st="mu"; z.tx="Domingo"; }
+    filas.push({ u:u, its:its, z:z, cs:v75Clientes(its) });
+    if(!lab || di>hoy) return;
+    if(z.excl){ c.sus++; if(z.dec) c.cer++; if(z.rev) c.rev++; return; }
+    c.ex++; if(z.sin){ c.sin++; return; }
+    c.cer++; c.trab+=z.ra; c.cub+=z.oa; c.falt+=z.ra-z.oa;
+  });
+  return { filas:filas, c:c, lab:lab };
+}
+/* ---- Formulario del cierre ---- */
+function v76Motivos(){
+  var L=[["sc","Trabajo en oficina / gabinete"],["sc","No programada ese día"],["vac","Vacaciones"],["des","Destacada a otra área"]];
+  (typeof NOV_CAUSAS!=="undefined"?NOV_CAUSAS:[]).forEach(function(c){ if(!L.some(function(o){ return o[1]===c; })) L.push(["sc",c]); });
+  return L;
+}
+function v76NsDeNov(nov){ var c=novCls(nov); return c==="vac"?"vac|Vacaciones":(c==="des"?"des|Destacada a otra área":"sc|"+(nov.destino||"Otro (detallar en el comentario)")); }
+function v76DK(d,di){ return norm(d.comp)+"|"+di; }
+function v76Borrador(d, di){
+  APP.v76Draft=APP.v76Draft||{}; var k=v76DK(d,di); if(APP.v76Draft[k]) return APP.v76Draft[k];
+  var D={}; v76Unidades(d,di).forEach(function(u){
+    var r=v76De(d.comp,u.key,di), nov=d.rotativa?null:novEnDia(d.comp,u.key,di);
+    D[u.key]= r ? { n:r.n>0?String(r.n):"", ns:r.n>0?"":((r.ns||"sc")+"|"+(r.nsTxt||"")), tk:r.tk||"" }
+                : { n:"", ns:nov?v76NsDeNov(nov):"", tk:"" };
+  });
+  return (APP.v76Draft[k]=D);
+}
+function v76Pend(A, D){ return A.filas.filter(function(F){ var x=D[F.u.key]||{}; return !(parseInt(x.n,10)>0) && !x.ns; }).length; }
+/* ---- Permisos y plazo (el servidor vuelve a validar todo) ---- */
+function v76EsSSOMA(){ return (APP.userAreas||[]).indexOf("*")>=0; }
+function v76PuedeArea(comp){
+  if(!APP.user || APP.user.puede_aprobar===false) return false;
+  if(v76EsSSOMA()) return true;
+  return (APP.userAreas||[]).some(function(a){ return norm(a)===norm(comp); });
+}
+function v76Plazo(di){ return v75Habil(di,1); }                    // a las 10:00 de ese día (el sábado vence el lunes)
+function v76FueraPlazo(di){ var p=v76Plazo(di), n=new Date(), f=fechaISO(n), h=pad(n.getHours())+":"+pad(n.getMinutes()); return f>p || (f===p && h>"10:00"); }
+function v76Puede(d, di){
+  var hoy=fechaISO(new Date()), no={ ok:false, txt:"" };
+  if(di>hoy || !esDiaLaborable(parseISO(di)) || (APP.v76Inicio && di<APP.v76Inicio)) return no;
+  if(window.V76_DEMO) return { ok:true, txt:String(window.V76_DEMO.plazoTxt||"") };
+  if(APP._v76Estado!=="ok" || !v76PuedeArea(d.comp)) return no;
+  var pt=v76FechaCorta(v76Plazo(di))+", 10:00", fuera=v76FueraPlazo(di);
+  if(v76EsSSOMA()) return { ok:true, txt:fuera?("Plazo del coordinador vencido ("+pt+") · SSOMA puede corregir"):("Plazo del coordinador: hasta el "+pt) };
+  if(fuera) return { ok:false, txt:"Plazo vencido ("+pt+") · solo SSOMA puede corregir", venc:true };
+  return { ok:true, txt:"Plazo para cerrar: hasta el "+pt };
+}
+/* ---- Guardar: solo las unidades que cambiaron (en la hoja queda el historial) ---- */
+function v76Cambios(d, di){
+  var D=(APP.v76Draft||{})[v76DK(d,di)]||{}, out=[];
+  v76Unidades(d,di).forEach(function(u){
+    var x=D[u.key]; if(!x) return;
+    var prev=v76De(d.comp,u.key,di), n=Math.min(30,parseInt(x.n,10)||0), tk=String(x.tk||"").trim().slice(0,40), r={ u:String(u.key), e:String(u.label||"") };
+    if(n>0){ r.n=n; r.tk=tk; }
+    else if(x.ns){ var p=String(x.ns).split("|"); r.ns=p[0]; r.t=p.slice(1).join("|")||"Otro"; r.tk=tk; }
+    else { if(prev) out.push({ u:String(u.key), e:String(u.label||""), borrar:true }); return; }
+    if(prev && (prev.n||null)===(r.n||null) && (prev.ns||"")===(r.ns||"") && (prev.nsTxt||"")===(r.t||"") && (prev.tk||"")===r.tk) return;   // sin cambios
+    out.push(r);
+  });
+  return out;
+}
+function v76ErrTxt(res){
+  var e=String((res&&res.error)||"");
+  if(e==="fuera_de_plazo") return "Venció el plazo (10:00 del día hábil siguiente). Pide a SSOMA que lo corrija.";
+  if(e==="no_autorizado") return "No tienes permiso para cerrar esta división.";
+  if(e==="fecha_futura") return "No se puede cerrar un día que aún no llega.";
+  if(e==="dia_no_laborable") return "Los domingos no se cierran.";
+  if(e==="causa_requerida") return "Falta el motivo de alguna cuadrilla o persona que no salió.";
+  if(e==="valor_invalido" || e==="fecha_invalida") return "Revisa los datos: de 1 a 30 trabajos por día.";
+  if(/accion_no_reconocida/.test(e)) return "El servidor todavía no tiene el cierre del día. Avisa a SSOMA.";
+  if(e==="red") return "Sin conexión: no se guardó. Lo que llenaste sigue en el formulario.";
+  return errTxt(res);
+}
+function v76Guardar(d, di, cb){
+  var filas=v76Cambios(d,di);
+  if(!filas.length){ cb({ ok:true, guardadas:0 }); return; }
+  if(window.V76_DEMO){
+    var en=new Date().toISOString(), por=(APP.user&&APP.user.nombre)||"—";
+    var nuevas=filas.map(function(x){ return x.borrar ? { f:di, comp:d.comp, u:x.u, anula:true, por:por, en:en }
+      : { f:di, comp:d.comp, u:x.u, e:x.e, n:x.n||null, ns:x.ns||"", nsTxt:x.t||"", tk:x.tk||"", por:por, en:en }; });
+    v76Indexar(APP.v76T.rows.concat(nuevas)); try{ window.V76_DEMO.guardar(APP.v76T.rows); }catch(e){}
+    cb({ ok:true, guardadas:nuevas.length }); return;
+  }
+  apiPost({ action:"trabajos_guardar", division:d.comp, fecha:di, filas:filas }).then(function(res){
+    if(res && res.ok){
+      var nd=norm(d.comp), keep=((APP.v76T&&APP.v76T.rows)||[]).filter(function(r){ return !(r.f===di && norm(r.comp)===nd); });
+      v76Indexar(keep.concat((res.trabajos||[]).map(v76DeSrv)));
+    }
+    cb(res||{ ok:false, error:"red" });
+  }).catch(function(){ cb({ ok:false, error:"red" }); });
+}
+function v76Quien(A){
+  var last=null; A.filas.forEach(function(F){ var r=F.z.dec; if(r && (!last || String(r.en)>String(last.en))) last=r; });
+  return last ? ("Cerrado por "+(last.por||"—")+" · "+v76Hora(last.en)) : "";
+}
+function v76FormHTML(d, di, A){
+  var D=v76Borrador(d,di), hid=v76Hash(norm(d.comp)).toString(36), esP=(d.tipo==="persona"), M=v76Motivos(), P=v76Puede(d,di);
+  var h='<div class="v76-form" data-dk="'+esc(d.comp)+'"><div class="v76-fh">¿Cuántos trabajos hizo cada '+(esP?'persona':'cuadrilla')+' el <b>'+esc(v75FechaLarga(di))+'</b>? Si no salió a campo, elige el motivo.'+
+    '<span>Los ATS y charlas subidos se muestran recién al guardar: así el número no depende de lo que se subió.</span></div>';
+  A.filas.forEach(function(F){
+    var u=F.u, x=D[u.key]||{ n:"", ns:"", tk:"" }, id=hid+"_"+String(u.key).replace(/[^A-Za-z0-9]/g,"");
+    var known=M.some(function(o){ return o[0]+"|"+o[1]===x.ns; });
+    var sel='<option value="">'+(x.ns?'— salió a campo —':'No salió… (motivo)')+'</option>'+
+      M.map(function(o){ var v=o[0]+"|"+o[1]; return '<option value="'+esc(v)+'"'+(x.ns===v?' selected':'')+'>'+esc(o[1])+'</option>'; }).join("")+
+      (x.ns && !known?'<option value="'+esc(x.ns)+'" selected>'+esc(String(x.ns).split("|").slice(1).join("|"))+'</option>':'');
+    h+='<div class="v76-r'+(x.ns?' ns':'')+(parseInt(x.n,10)>0?' ok':'')+'" data-u="'+esc(u.key)+'"><span class="u" title="'+esc(u.label)+'">'+esc(u.label)+'</span>'+
+      '<span class="stp"><button type="button" data-step="-1" aria-label="Un trabajo menos">−</button><input type="number" inputmode="numeric" min="1" max="30" id="v76n_'+id+'" value="'+esc(x.n)+'" placeholder="—" aria-label="Trabajos de '+esc(u.label)+'"><button type="button" data-step="1" aria-label="Un trabajo más">+</button></span>'+
+      '<span class="v76-x"><select id="v76s_'+id+'" aria-label="No salió a campo: motivo">'+sel+'</select><input type="text" class="tk" maxlength="40" id="v76t_'+id+'" value="'+esc(x.tk)+'" placeholder="Ticket (opcional)" aria-label="Ticket de '+esc(u.label)+'"></span></div>';
+  });
+  var p=v76Pend(A,D);
+  h+='<div class="v76-fa"><button type="button" class="v76-save">Guardar cierre</button><button type="button" class="v76-cancel">Cancelar</button>'+
+    '<span class="v76-cnt'+(p?'':' ok')+'">'+(p?plural(p,"pendiente","pendientes")+' por declarar · puedes guardar y completar después':'Todo declarado ✓')+'</span>'+
+    (P.txt?'<span class="v76-plazo">'+esc(P.txt)+'</span>':'')+'</div></div>';
+  return h;
+}
+function v76TablaHTML(d, di, A, filas){
+  var esP=(d.tipo==="persona"), lastEn="";
+  A.filas.forEach(function(F){ var r=F.z.dec; if(r && String(r.en)>lastEn) lastEn=String(r.en); });
+  var h='<div class="v75-wrap" style="border:0;border-top:1px solid var(--line);border-radius:0;max-height:none"><table class="v75t"><thead><tr><th>'+(esP?'Persona':'Cuadrilla')+'</th><th>Declaró</th><th>ATS</th><th>Charla</th><th>Estado</th><th>Clientes del día y documentos</th><th>Detalle</th></tr></thead><tbody>';
+  filas.forEach(function(F){
+    var z=F.z, r=z.dec, gris=(z.excl||z.st==="mu");
+    var ico=function(n){ return '<span class="as-ico '+(n?'y':(gris?'m':'x'))+'">'+(n?'✓'+(n>1?' '+n:''):(gris?'—':'✕'))+'</span>'; };
+    var dec=r?(r.n>0?'<b>'+r.n+'</b> '+(r.n>1?'trabajos':'trabajo'):'No salió'):'<span style="color:var(--soft)">—</span>';
+    var det='';
+    if(z.rev) det+='<span class="as-st pa" title="Se declaró que no salió (o tiene marca), pero ese día sí subió documentos">⚠ No salió, pero subió documentos · revisar</span>';
+    if(r && !(r.n>0)) det+='<div class="as-sus"><b>No salió a campo</b> · '+esc(r.nsTxt||"sin motivo")+'</div>';
+    else if(!r && z.nov) det+='<div class="as-sus">'+v75Sustento(z.nov)+'</div>';
+    if(r && r.tk) det+='<div class="as-sus">Ticket: '+esc(r.tk)+'</div>';
+    if(r && String(r.en)!==lastEn) det+='<div class="as-sus"><i>Declaró: '+esc(r.por||"—")+' · '+esc(v76Hora(r.en))+'</i></div>';
+    h+='<tr><td><b>'+esc(F.u.label)+'</b></td><td style="white-space:nowrap">'+dec+'</td><td>'+ico(z.nA)+'</td><td>'+ico(z.nC)+'</td>'+
+      '<td><span class="as-st '+esc(z.st)+'">'+esc(z.tx)+'</span></td><td>'+v75CliHTML(F.cs)+'</td><td>'+(det||'<span style="color:var(--soft)">—</span>')+'</td></tr>';
+  });
+  if(!filas.length) h+='<tr><td colspan="7" style="color:var(--soft)">Nada que mostrar con este filtro.</td></tr>';
+  return h+'</tbody></table></div>';
+}
+/* ---- Tarjeta «Cierre del día» (reemplaza a «Asistencia por día» cuando el servidor lo tiene) ---- */
+function renderAsistencia(forzar){
+  var on=v76Activo(); v76Titulos(on);
+  if(!on) return renderAsistenciaV75();
+  var nav=document.getElementById("asNav"), body=document.getElementById("asBody"); if(!nav||!body) return;
+  if(!forzar){ var ae=document.activeElement; if(ae && ae.closest && ae.closest("#asisCard .v76-form")) return; }   // no pisa lo que se está escribiendo
+  var divs=APP._prodDivs||[], hoy=fechaISO(new Date()), ini=prodInicio(), listo=v76Listo(), i76=listo?(APP.v76Inicio||""):"";
+  if(!APP.asisDia){ APP.asisDia=v75Habil(hoy,-1); APP._asisAuto=APP.asisDia; }
+  if(i76 && APP.asisDia===APP._asisAuto && APP.asisDia<i76){ APP.asisDia=(i76>hoy?hoy:i76); APP._asisAuto=APP.asisDia; }   // 1.ª vez: arranca en el inicio del cierre
+  if(APP.asisDia>hoy) APP.asisDia=hoy; if(APP.asisDia<ini) APP.asisDia=ini;
+  var di=APP.asisDia;
+  if(i76 && di<i76){                                                  // antes del inicio: asistencia como en V75
+    renderAsistenciaV75();
+    body.insertAdjacentHTML("afterbegin",'<div class="v76-alc">El cierre del día empezó el <b>'+esc(v75FechaLarga(i76))+'</b>. Este día es anterior: se muestra la asistencia con la regla de siempre (1 ATS + 1 charla).</div>');
+    return;
+  }
+  APP.asisOpen=APP.asisOpen||{}; APP.v76Edit=APP.v76Edit||{}; APP.v76Draft=APP.v76Draft||{};
+  nav.innerHTML='<button type="button" class="ar" data-as="-1" title="Día hábil anterior">◀</button>'+
+    '<input type="date" id="asFecha" value="'+di+'" min="'+ini+'" max="'+hoy+'" aria-label="Fecha">'+
+    '<button type="button" class="ar" data-as="1" title="Día hábil siguiente"'+(di>=hoy?' disabled':'')+'>▶</button>'+
+    '<button type="button" data-as="hoy">Hoy</button><button type="button" data-as="ayer">Día hábil anterior</button>'+
+    '<label><input type="checkbox" id="asSolo"'+(APP.asisSolo?' checked':'')+'> Solo por cerrar o con faltas</label>';
+  nav.querySelectorAll("[data-as]").forEach(function(b){ b.onclick=function(){
+    var k=b.getAttribute("data-as");
+    APP.asisDia = k==="hoy"?hoy:(k==="ayer"?v75Habil(hoy,-1):v75Habil(APP.asisDia,+k));
+    APP.v76Ultimo=null; renderAsistencia(true); }; });
+  var fi=document.getElementById("asFecha"); if(fi) fi.onchange=function(){ if(fi.value){ APP.asisDia=fi.value; APP.v76Ultimo=null; renderAsistencia(true); } };
+  var so=document.getElementById("asSolo"); if(so) so.onchange=function(){ APP.asisSolo=so.checked; renderAsistencia(true); };
+  if(!divs.length){ body.innerHTML='<div class="load-note" style="justify-content:flex-start">El alcance seleccionado no tiene cuadrillas ni personas.</div>'; return; }
+  if(!listo){ body.innerHTML=v76Espera(); v76EsperaWire(body); return; }
+  if(divs.length===1 && APP.asisOpen[divs[0].comp]===undefined) APP.asisOpen[divs[0].comp]=true;   // un jefe con una división: abierta
+  var lab=esDiaLaborable(parseISO(di)), G={ ex:0, cer:0, sin:0, trab:0, cub:0, falt:0, sus:0, rev:0 };
+  var bloques=divs.map(function(d){ var A=v76Dia(d,di); Object.keys(G).forEach(function(k){ G[k]+=A.c[k]; }); return { d:d, A:A }; })
+    .sort(function(a,b){ return ((b.A.c.cer>0)-(a.A.c.cer>0)) || (b.A.c.falt-a.A.c.falt) || (b.A.c.sin-a.A.c.sin) || String(a.d.comp).localeCompare(String(b.d.comp)); });
+  var pct=G.trab?Math.round(G.cub/G.trab*100):null;
+  var h='<div class="as-dia">'+esc(v75FechaLarga(di))+(di===hoy?' <span class="as-st mu">hoy, aún en curso</span>':'')+(!lab?' <span class="as-st mu">domingo · no se exige mínimo</span>':'')+'</div>'+
+    '<div class="as-sum"><div><b>'+G.ex+'</b>exigidas</div>'+
+    '<div class="'+(G.sin?'pa':'ok')+'"><b>'+G.sin+'</b>por cerrar</div>'+
+    '<div><b>'+G.trab+'</b>trabajos declarados</div>'+
+    (G.trab?'<div class="ok"><b>'+G.cub+'</b>con su ATS'+(pct!=null?' · '+pct+' %':'')+'</div>':'')+
+    (G.falt?'<div class="no"><b>'+G.falt+'</b>trabajos sin ATS</div>':'')+
+    '<div class="su"><b>'+G.sus+'</b>no salieron (con motivo)</div>'+
+    (G.rev?'<div class="pa"><b>'+G.rev+'</b>«no salió» pero subieron documentos · revisar</div>':'')+'</div>';
+  bloques.forEach(function(B){
+    var d=B.d, A=B.A, esP=(d.tipo==="persona"), key=d.comp, k=v76DK(d,di), open=!!APP.asisOpen[key], edit=!!APP.v76Edit[k];
+    var filas=A.filas.filter(function(F){ var z=F.z; return !APP.asisSolo || z.sin || z.ra>z.oa || z.rc>z.oc || z.rev; });
+    if(APP.asisSolo && !filas.length && !edit) return;
+    h+='<div class="as-div'+(edit?' v76-edit':'')+'"><div class="as-dh" data-k="'+esc(key)+'" role="button" tabindex="0" aria-expanded="'+open+'">'+
+      '<span class="pt-chev">'+(open?'▾':'▸')+'</span><span class="nm">'+esc(divName(d.comp))+'<small>'+esc(parentArea(d.comp))+' · '+plural(A.filas.length,esP?"persona":"cuadrilla",esP?"personas":"cuadrillas")+(esP?' en el padrón ese día':'')+(d.rotativa?' (rotativas)':'')+'</small></span>'+
+      (A.lab && di<=hoy ? (A.c.sin?'<span class="ct"><b style="color:#b1501a">'+A.c.sin+'</b> por cerrar</span>':'<span class="ct"><b style="color:#2e8a57">✓</b> cerrado</span>') : '')+
+      (A.c.trab?'<span class="ct"><b>'+A.c.trab+'</b> trabajos</span>':'')+
+      (A.c.falt?'<span class="ct"><b style="color:#c8402f">'+A.c.falt+'</b> sin ATS</span>':'')+
+      (A.c.sus?'<span class="ct"><b>'+A.c.sus+'</b> no salieron</span>':'')+'</div>';
+    if(open){
+      var P=v76Puede(d,di);
+      if(edit && P.ok) h+=v76FormHTML(d,di,A);
+      else {
+        if(APP.v76Ultimo && APP.v76Ultimo.k===k) h+='<div class="v76-ok">Guardado. Declaraste <b>'+A.c.trab+'</b> '+(A.c.trab===1?'trabajo':'trabajos')+' · <b>'+A.c.cub+'</b> '+(A.c.cub===1?'tiene':'tienen')+' su ATS'+(A.c.falt?' · <b>'+(A.c.falt===1?'falta ':'faltan ')+A.c.falt+' ATS</b>':' · no falta ningún ATS')+(A.c.sin?' · '+(A.c.sin===1?'queda ':'quedan ')+A.c.sin+' por cerrar':'')+'.</div>';
+        var q=v76Quien(A);
+        h+='<div class="v76-bar">'+(P.ok?'<button type="button" class="v76-go" data-dk="'+esc(key)+'">'+(A.c.cer?'Corregir cierre':'Declarar cierre')+'</button>':'')+
+          '<span>'+(q?esc(q):(A.lab&&di<=hoy?'Aún sin cierre: se mide con la regla actual (1 ATS + 1 charla).':''))+'</span>'+
+          (P.txt?'<span class="v76-pl'+(P.venc?' venc':'')+'">'+esc(P.txt)+'</span>':'')+'</div>';
+        h+=v76TablaHTML(d,di,A,filas);
+      }
+    }
+    h+='</div>';
+  });
+  body.innerHTML=h;
+  body.querySelectorAll(".as-dh").forEach(function(x){
+    var go=function(){ var kk=x.getAttribute("data-k"); APP.asisOpen[kk]=!APP.asisOpen[kk]; renderAsistencia(true); };
+    x.onclick=go; x.onkeydown=function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } };
+  });
+  var porComp=function(c){ return divs.filter(function(x){ return x.comp===c; })[0]; };
+  body.querySelectorAll(".v76-go").forEach(function(b){ b.onclick=function(){ var d=porComp(b.getAttribute("data-dk")); if(!d) return; APP.v76Edit[v76DK(d,di)]=true; APP.v76Ultimo=null; renderAsistencia(true); }; });
+  body.querySelectorAll(".v76-form").forEach(function(fm){
+    var d=porComp(fm.getAttribute("data-dk")); if(!d) return;
+    var k=v76DK(d,di), D=v76Borrador(d,di), A=v76Dia(d,di), cnt=fm.querySelector(".v76-cnt");
+    var pinta=function(row,x){ row.classList.toggle("ns",!!x.ns); row.classList.toggle("ok",parseInt(x.n,10)>0);
+      if(cnt){ var p=v76Pend(A,D); cnt.textContent=p?(plural(p,"pendiente","pendientes")+" por declarar · puedes guardar y completar después"):"Todo declarado ✓"; cnt.classList.toggle("ok",!p); } };
+    fm.querySelectorAll(".v76-r").forEach(function(row){
+      var u=row.getAttribute("data-u"), x=D[u]||(D[u]={ n:"", ns:"", tk:"" }), ni=row.querySelector("input[type=number]"), si=row.querySelector("select"), ti=row.querySelector("input.tk");
+      ni.oninput=function(){ var v=String(ni.value||"").replace(/[^0-9]/g,""); if(parseInt(v,10)>30){ v="30"; ni.value=v; } x.n=v; if(parseInt(v,10)>0){ x.ns=""; si.value=""; } pinta(row,x); };
+      si.onchange=function(){ x.ns=si.value; if(x.ns){ x.n=""; ni.value=""; } pinta(row,x); };
+      ti.oninput=function(){ x.tk=ti.value; };
+      row.querySelectorAll("[data-step]").forEach(function(b){ b.onclick=function(){
+        var n=(parseInt(x.n,10)||0)+(+b.getAttribute("data-step")); n=Math.max(0,Math.min(30,n));
+        x.n=n?String(n):""; ni.value=x.n; if(n){ x.ns=""; si.value=""; } pinta(row,x); }; });
+    });
+    var bs=fm.querySelector(".v76-save"), bc=fm.querySelector(".v76-cancel");
+    bs.onclick=function(){
+      bs.disabled=true; bc.disabled=true; bs.textContent="Guardando…";
+      v76Guardar(d,di,function(res){
+        if(res && res.ok){
+          delete APP.v76Edit[k]; delete APP.v76Draft[k]; APP.v76Ultimo={ k:k };
+          toast(res.guardadas?("Cierre guardado · "+plural(res.guardadas,"cambio","cambios")):"Sin cambios que guardar.", res.guardadas?"ok":"");
+          renderAsistencia(true); renderIdeal();
+        } else {
+          bs.disabled=false; bc.disabled=false; bs.textContent="Guardar cierre";
+          toast(v76ErrTxt(res),"bad");
+          if(res && res.error==="fuera_de_plazo"){ delete APP.v76Edit[k]; renderAsistencia(true); }
+        }
+      });
+    };
+    bc.onclick=function(){ delete APP.v76Edit[k]; delete APP.v76Draft[k]; renderAsistencia(true); };
+  });
+}
+/* ---- Mínimo con trabajos declarados (reemplaza a «Mínimo ideal» cuando el servidor lo tiene) ---- */
+function v76Periodo(d, de, ha){
+  var T={ ra:0, oa:0, rc:0, oc:0, ex:0, cer:0, sin:0, hoy:0, sus:0, trab:0, cub:0, falt:0, demas:0, rev:0, faltas:[], porU:{} };
+  var hoy=fechaISO(new Date()); if(ha>hoy) ha=hoy;
+  for(var t=parseISO(de), g=0; t && fechaISO(t)<=ha && g++<400; t.setDate(t.getDate()+1)){
+    if(!esDiaLaborable(t)) continue; var di=fechaISO(t);
+    v76Unidades(d,di).forEach(function(u){
+      var z=v76Eval(d,u.key,di,v76Items(d,u.key,di));
+      var U=T.porU[u.key]||(T.porU[u.key]={ label:u.label, ra:0, oa:0, rc:0, oc:0, cer:0, sin:0, trab:0, falt:0 });
+      if(z.excl){ T.sus++; if(z.rev) T.rev++; if(z.dec){ T.cer++; U.cer++; } return; }
+      if(z.sin && di===hoy){ T.hoy++; return; }                    // hoy, aún sin cierre: todavía no se exige
+      T.ex++; T.ra+=z.ra; T.oa+=z.oa; T.rc+=z.rc; T.oc+=z.oc; U.ra+=z.ra; U.oa+=z.oa; U.rc+=z.rc; U.oc+=z.oc;
+      if(z.sin){ T.sin++; U.sin++; return; }
+      T.cer++; U.cer++; T.trab+=z.ra; U.trab+=z.ra; T.cub+=z.oa; T.falt+=z.ra-z.oa; U.falt+=z.ra-z.oa; T.demas+=z.demas;
+      if(z.ra>z.oa || z.rc>z.oc) T.faltas.push({ di:di, u:u.label, txt:(z.ra>z.oa?(z.ra-z.oa)+" de "+z.ra+(z.ra>1?" trabajos":" trabajo")+" sin ATS":"")+(z.ra>z.oa&&z.rc>z.oc?" · ":"")+(z.rc>z.oc?"sin charla":"") });
+    });
+  }
+  var req=T.ra+T.rc; T.pct=req?Math.round((T.oa+T.oc)/req*100):null; T.cls=req?((T.oa<T.ra||T.oc<T.rc)?"r":"g"):"n";
+  T.cob=(T.cer+T.sin)?Math.round(T.cer/(T.cer+T.sin)*100):null;
+  return T;
+}
+// Proyección del próximo mes: promedio de trabajos por unidad-día cerrado (últimas 4 semanas,
+// los «no salió» cuentan como 0) × cuadrillas o personas × días hábiles (lun–sáb) del mes.
+// Se calcula con al menos 2 semanas (12 días hábiles) y 20 días-unidad cerrados.
+function v76Proyeccion(d){
+  var hoy=fechaISO(new Date()), ha=v75Habil(hoy,-1), de=v75Dia(ha,-27), cer=0, trab=0, campo=0, dc={};
+  for(var t=parseISO(de), g=0; t && fechaISO(t)<=ha && g++<40; t.setDate(t.getDate()+1)){
+    if(!esDiaLaborable(t)) continue; var di=fechaISO(t);
+    v76Unidades(d,di).forEach(function(u){ var r=v76De(d.comp,u.key,di); if(!r) return; cer++; dc[di]=1; if(r.n>0){ trab+=r.n; campo++; } });
+  }
+  var h=parseISO(hoy), m0=new Date(h.getFullYear(),h.getMonth()+1,1), m1=new Date(h.getFullYear(),h.getMonth()+2,0);
+  var dias=diasLaborables(fechaISO(m0),fechaISO(m1)), unid=(d.tipo==="persona")?v75PadronDia(d,hoy).length:(d.total||0), nd=Object.keys(dc).length;
+  var P={ cer:cer, trab:trab, campo:campo, nd:nd, dias:dias, unid:unid, mes:MES3[m0.getMonth()]+" "+m0.getFullYear(), ok:(cer>=20 && nd>=12), actual:unid*dias, persona:(d.tipo==="persona") };
+  if(P.ok){ P.prom=trab/cer; P.ats=Math.round(P.prom*unid*dias); P.ch=Math.round((campo/cer)*unid*dias); }
+  return P;
+}
+function renderIdeal(){
+  var on=v76Activo(); v76Titulos(on);
+  if(!on) return renderIdealV75();
+  var body=document.getElementById("idealBody"), sub=document.getElementById("idealSub"); if(!body) return;
+  var divs=APP._prodDivs||[]; APP.idealOpen=APP.idealOpen||"";
+  if(!divs.length){ body.innerHTML='<div class="load-note" style="justify-content:flex-start">El alcance seleccionado no tiene cuadrillas ni personas.</div>'; return; }
+  if(!v76Listo()){ if(sub) sub.textContent=""; body.innerHTML=v76Espera(); v76EsperaWire(body); return; }
+  var per=APP.prodPer||"semana", R=prodRango(per), i76=APP.v76Inicio||"", de=(i76 && R.desde<i76)?i76:R.desde;
+  if(i76 && R.hasta<i76){
+    if(sub) sub.textContent=prodRangoTxt(per,R);
+    body.innerHTML='<div class="v76-alc">El cierre del día empezó el <b>'+esc(v75FechaLarga(i76))+'</b>; el período elegido es anterior, así que no hay trabajos declarados que comparar.</div>';
+    return;
+  }
+  if(sub) sub.textContent=prodRangoTxt(per,R)+(de!==R.desde?" · se compara desde el "+v76FechaCorta(de)+", inicio del cierre del día":" · mismo período que el cumplimiento de arriba");
+  var K=["ra","oa","rc","oc","ex","cer","sin","sus","trab","cub","falt","demas","rev"], G={ a:0, c:0, ud:0 }, PG={ n:0, cer:0, trab:0, ats:0, ch:0, actual:0, mes:"", dias:0, persona:false };
+  K.forEach(function(k){ G[k]=0; });
+  var rows=divs.map(function(d){
+    var T=v76Periodo(d,de,R.hasta), x=prodSumar(d.idx,de,R.hasta), ud=udDiv(d,de,R.hasta), ev=prodEval(x.a,x.c,ud,1), P=v76Proyeccion(d);
+    PG.mes=P.mes; PG.dias=P.dias; if(P.ok){ PG.n++; PG.cer+=P.cer; PG.trab+=P.trab; PG.ats+=P.ats; PG.ch+=P.ch; PG.actual+=P.actual; if(P.persona) PG.persona=true; }
+    return { d:d, T:T, ev:ev, P:P, x:x, ud:ud };
+  }).sort(function(a,b){ return ((b.T.cer>0)-(a.T.cer>0)) || ((a.T.pct==null?1e9:a.T.pct)-(b.T.pct==null?1e9:b.T.pct)) || String(a.d.comp).localeCompare(String(b.d.comp)); });
+  var conC=rows.filter(function(Rw){ return Rw.T.cer>0; });             // los cuadros comparan solo divisiones con cierres
+  (conC.length?conC:rows).forEach(function(Rw){ K.forEach(function(k){ G[k]+=Rw.T[k]; }); G.a+=Rw.x.a; G.c+=Rw.x.c; G.ud+=Rw.ud; });
+  var evG=prodEval(G.a,G.c,G.ud,1), reqG=G.ra+G.rc, pG=reqG?Math.round((G.oa+G.oc)/reqG*100):null, cG=reqG?((G.oa<G.ra||G.oc<G.rc)?"r":"g"):"n", cob=(G.cer+G.sin)?Math.round(G.cer/(G.cer+G.sin)*100):null;
+  var uTxt=PG.persona?"cuadrilla o persona":"cuadrilla";
+  var h='<div class="v76-alc">'+(conC.length?('Comparación sobre <b>'+plural(conC.length,"división","divisiones")+' con cierres</b> en el período'+(conC.length<rows.length?' (de '+rows.length+'); las demás siguen con la regla actual, ver la tabla':'')):'Ninguna división tiene cierres en el período: la tabla muestra cada una con la regla actual.')+'</div>'+
+    '<div class="id-cmp">'+
+    '<div class="id-box"><div class="l">Hoy se mide así (estándar actual)</div><div class="v" style="color:'+PROD_COL[evG.cls]+'">'+(evG.pct==null?'—':evG.pct+'%')+'</div><div class="s">1 ATS + 1 charla por día; los documentos repetidos suman y puede pasar de 100 %<br>ATS '+G.a+' / '+evG.exp+' · charlas '+G.c+' / '+evG.exp+'</div></div>'+
+    '<div class="id-arrow">→</div>'+
+    '<div class="id-box ideal"><div class="l">Con los trabajos declarados</div><div class="v" style="color:'+PROD_COL[cG]+'">'+(pG==null?'—':pG+'%')+'</div><div class="s">1 ATS por trabajo declarado + 1 charla al día<br>ATS '+G.oa+' / '+G.ra+' · charlas '+G.oc+' / '+G.rc+'<br>Días cerrados: <b>'+(cob==null?'—':cob+' %')+'</b> ('+G.cer+' de '+(G.cer+G.sin)+'); el resto se mide con la regla actual</div></div>'+
+    '<div class="id-box"><div class="l">Lo que muestra el cierre</div><div class="v" style="font-size:22px">'+G.falt+' <span style="font-size:12px;font-weight:700;color:var(--muted)">trabajos declarados sin su ATS</span></div><div class="s">de '+G.trab+' trabajos declarados en el período<br>'+(G.demas?G.demas+' ATS de más (no compensan otros trabajos) · ':'')+G.sus+' días sin salida a campo, con motivo'+(G.rev?'<br><b style="color:#b1501a">'+G.rev+'</b> «no salió» con documentos · revisar':'')+'</div></div>'+
+    '<div class="id-box"><div class="l">Proyección · '+esc(PG.mes)+' ('+PG.dias+' días hábiles)</div>'+
+      (PG.n?'<div class="v" style="font-size:22px">'+v76Mil(PG.ats)+' <span style="font-size:12px;font-weight:700;color:var(--muted)">ATS + '+v76Mil(PG.ch)+' charlas</span></div><div class="s">Promedio declarado: <b>'+v76Num(PG.trab/PG.cer,2)+'</b> trabajos por '+uTxt+' al día (últimas 4 semanas)<br>La regla actual pediría '+v76Mil(PG.actual)+' ATS · '+plural(PG.n,"división","divisiones")+' con cierres suficientes</div>'
+           :'<div class="v" style="font-size:22px">—</div><div class="s">Con 2 semanas de cierres se proyecta el próximo mes.</div>')+'</div>'+
+  '</div>';
+  h+='<div class="v75-wrap" style="max-height:none"><table class="v75t"><thead><tr><th>División</th><th>Actual</th><th>Con trabajos</th><th>Días cerrados</th><th>Trabajos</th><th>Con su ATS</th><th>Sin ATS</th><th>Charlas</th><th>Proyección '+esc(PG.mes)+'</th></tr></thead><tbody>';
+  rows.forEach(function(Rw){
+    var d=Rw.d, T=Rw.T, P=Rw.P, on2=(APP.idealOpen===d.comp);
+    h+='<tr class="clk'+(on2?' sel':'')+'" data-c="'+esc(d.comp)+'"><td><span class="pt-chev">'+(on2?'▾':'▸')+'</span><b>'+esc(divName(d.comp))+'</b> <span style="color:var(--soft);font-size:11px">'+esc(parentArea(d.comp))+'</span></td>'+
+      '<td class="n"><span class="id-pct" style="color:'+PROD_COL[Rw.ev.cls]+'">'+(Rw.ev.pct==null?'—':Rw.ev.pct+'%')+'</span></td>'+
+      '<td class="n"><span class="id-pct" style="color:'+PROD_COL[T.cls]+'">'+(T.pct==null?'—':T.pct+'%')+'</span></td>'+
+      '<td class="n">'+(T.cob==null?'—':T.cob+' %')+'</td><td class="n">'+(T.trab||'—')+'</td><td class="n">'+(T.trab?T.cub:'—')+'</td>'+
+      '<td class="n"'+(T.falt?' style="color:#c8402f;font-weight:800"':'')+'>'+(T.trab?T.falt:'—')+'</td><td class="n">'+T.oc+' / '+T.rc+'</td>'+
+      '<td class="n">'+(P.ok?v76Mil(P.ats)+' ATS <span style="color:var(--soft)">('+v76Num(P.prom,2)+'/día)</span>':'<span style="color:var(--soft)">'+(P.cer?'faltan cierres':'sin cierres')+'</span>')+'</td></tr>';
+    if(on2){
+      var us=Object.keys(T.porU).map(function(k){ var U=T.porU[k], r=U.ra+U.rc; U.pct=r?Math.round((U.oa+U.oc)/r*100):null; U.cls=r?((U.oa<U.ra||U.oc<U.rc)?"r":"g"):"n"; return U; })
+        .sort(function(a,b){ return (a.pct==null?1e9:a.pct)-(b.pct==null?1e9:b.pct) || String(a.label).localeCompare(String(b.label),undefined,{numeric:true}); });
+      var ft=T.faltas.slice().sort(function(a,b){ return b.di.localeCompare(a.di); });
+      h+='<tr class="det"><td colspan="9"><div class="pan-cols">'+
+        '<div><h5 style="margin:0 0 6px;font-size:13px">Por '+(d.tipo==="persona"?'persona':'cuadrilla')+' <span style="font-weight:500;color:var(--soft);font-size:11.5px">peor primero</span></h5><table class="v75t"><thead><tr><th></th><th>%</th><th>Días cerrados</th><th>Trabajos</th><th>Sin ATS</th><th>Charlas</th></tr></thead><tbody>'+
+          us.map(function(U){ return '<tr><td>'+esc(U.label)+'</td><td class="n"><span class="id-pct" style="color:'+PROD_COL[U.cls]+'">'+(U.pct==null?'—':U.pct+'%')+'</span></td><td class="n">'+U.cer+(U.sin?' <span style="color:#b1501a">· '+U.sin+' sin cierre</span>':'')+'</td><td class="n">'+(U.trab||'—')+'</td><td class="n">'+(U.falt||'—')+'</td><td class="n">'+U.oc+'/'+U.rc+'</td></tr>'; }).join("")+'</tbody></table></div>'+
+        '<div><h5 style="margin:0 0 6px;font-size:13px">Trabajos sin ATS y días sin charla <span style="font-weight:500;color:var(--soft);font-size:11.5px">'+ft.length+' · más recientes primero · toca uno para ver ese día</span></h5>'+
+          (ft.length?'<div class="v75-wrap" style="max-height:320px"><table class="v75t"><tbody>'+ft.slice(0,150).map(function(z){ return '<tr class="v76-dl" data-c="'+esc(d.comp)+'" data-dia="'+esc(z.di)+'"><td class="n">'+esc(fechaCorta(z.di))+'</td><td style="white-space:nowrap">'+esc(z.u)+'</td><td><span class="as-st pa">falta</span> '+esc(z.txt)+'</td></tr>'; }).join("")+'</tbody></table></div>'
+                    :'<div style="font-size:12px;color:#23704a">'+(T.cer?'Todo cubierto en los días cerrados.':'Sin cierres en el período.')+'</div>')+
+          (P.ok?'<div class="id-note" style="margin:10px 0 0"><b>Proyección '+esc(P.mes)+'</b>: '+v76Num(P.prom,2)+' trabajos por '+(P.persona?'persona':'cuadrilla')+' al día × '+P.unid+' '+(P.persona?'personas':'cuadrillas')+' × '+P.dias+' días hábiles ≈ <b>'+v76Mil(P.ats)+' ATS</b> y '+v76Mil(P.ch)+' charlas (la regla actual pide '+v76Mil(P.actual)+' ATS). Base: '+P.cer+(P.persona?' días-persona':' días-cuadrilla')+' cerrados en las últimas 4 semanas.</div>':'')+
+        '</div></div></td></tr>';
+    }
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="id-note" style="margin-top:12px"><b>Cómo se cuenta</b><ul>'+
+    '<li>Cada día el coordinador (jefe de la división) declara en «Cierre del día» cuántos <b>trabajos</b> hizo cada cuadrilla o persona, o que <b>no salió</b> a campo, con su motivo. Queda su nombre y la hora; si corrige, se guarda el historial.</li>'+
+    '<li>Se exigen <b>tantos ATS como trabajos declarados</b> + <b>1 charla</b> al día. Los ATS de más no compensan trabajos sin ATS de otra cuadrilla ni de otro día.</li>'+
+    '<li>«No salió» y las marcas de vacaciones o destaque no se exigen; si ese día igual subió documentos, se marca para revisar.</li>'+
+    '<li>Un día <b>sin cierre</b> se mide con la regla actual (1 ATS + 1 charla) y queda «por cerrar». <b>Hoy</b> no se exige mientras no se cierre. Plazo para cerrar: <b>10:00 del día hábil siguiente</b>; después solo SSOMA corrige.</li>'+
+    '<li><b>Proyección</b>: promedio de trabajos por cuadrilla o persona al día en las últimas 4 semanas con cierre × cuadrillas o personas × días hábiles (lun–sáb) del próximo mes. Se calcula con al menos 2 semanas de cierres.</li>'+
+    (i76?'<li>El cierre del día empezó el <b>'+esc(v75FechaLarga(i76))+'</b>; los días anteriores se miden solo con la regla actual.</li>':'')+
+    '</ul></div>';
+  body.innerHTML=h;
+  body.querySelectorAll("tr.clk").forEach(function(tr){ tr.onclick=function(){ var c=tr.getAttribute("data-c"); APP.idealOpen=(APP.idealOpen===c)?"":c; renderIdeal(); }; });
+  body.querySelectorAll("tr.v76-dl").forEach(function(tr){ tr.onclick=function(e){ e.stopPropagation();
+    APP.asisDia=tr.getAttribute("data-dia"); APP.asisOpen=APP.asisOpen||{}; APP.asisOpen[tr.getAttribute("data-c")]=true; APP.v76Ultimo=null; renderAsistencia(true);
+    var c=document.getElementById("asisCard"); if(c && c.scrollIntoView) c.scrollIntoView({behavior:"smooth",block:"start"}); }; });
 }
 /* ---- V70 · Cola «Por revisar» (mismos aprobar/anular que la tabla de documentos) ---- */
 function renderAtsCola(scope){
