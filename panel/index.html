@@ -2537,7 +2537,7 @@ var CONFIG = {
 
 /* Versión del panel — SUBIR con cada modificación publicada (V17, V18, …).
    Se muestra al pie del menú lateral (id="verBadge"). */
-var PANEL_VERSION = "V77";
+var PANEL_VERSION = "V77.1";
 
 /* ===== Usuarios DEMO (ficticios — solo se usan sin endpoint; el acceso real
    se valida en el servidor contra la pestaña "Jefes" del Sheet) ===== */
@@ -5986,7 +5986,7 @@ function renderAsistencia(forzar){
 }
 /* ---- Mínimo con trabajos declarados (reemplaza a «Mínimo ideal» cuando el servidor lo tiene) ---- */
 function v76Periodo(d, de, ha){
-  var T={ ra:0, oa:0, rc:0, oc:0, ex:0, cer:0, sin:0, hoy:0, sus:0, trab:0, cub:0, falt:0, demas:0, rev:0, faltas:[], porU:{} };
+  var T={ ra:0, oa:0, rc:0, oc:0, ex:0, cer:0, sin:0, hoy:0, sus:0, susD:0, susN:0, trab:0, cub:0, falt:0, demas:0, rev:0, faltas:[], porU:{} };
   var hoy=fechaISO(new Date()); if(ha>hoy) ha=hoy;
   for(var t=parseISO(de), g=0; t && fechaISO(t)<=ha && g++<400; t.setDate(t.getDate()+1)){
     if(esDomingo(t)) continue; var di=fechaISO(t), fer=!esDiaLaborable(t);   // V77: en feriado solo lo declarado como trabajado
@@ -5994,7 +5994,7 @@ function v76Periodo(d, de, ha){
       var z=v76Eval(d,u.key,di,v76Items(d,u.key,di));
       if(fer && !(z.dec && z.dec.n>0)) return;
       var U=T.porU[u.key]||(T.porU[u.key]={ label:u.label, ra:0, oa:0, rc:0, oc:0, cer:0, sin:0, trab:0, falt:0 });
-      if(z.excl){ T.sus++; if(z.rev) T.rev++; if(z.dec){ T.cer++; U.cer++; } return; }
+      if(z.excl){ T.sus++; if(z.dec) T.susD++; else T.susN++; if(z.rev) T.rev++; if(z.dec){ T.cer++; U.cer++; } return; }   // V77.1: «no salió» del cierre ≠ novedad registrada
       if(z.sin && di===hoy){ T.hoy++; return; }                    // hoy, aún sin cierre: todavía no se exige
       T.ex++; T.ra+=z.ra; T.oa+=z.oa; T.rc+=z.rc; T.oc+=z.oc; U.ra+=z.ra; U.oa+=z.oa; U.rc+=z.rc; U.oc+=z.oc;
       if(z.sin){ T.sin++; U.sin++; return; }
@@ -6021,6 +6021,14 @@ function v76Proyeccion(d){
   if(P.ok){ P.prom=trab/cer; P.ats=Math.round(P.prom*unid*dias); P.ch=Math.round((campo/cer)*unid*dias); }
   return P;
 }
+// V77.1 · el «no salió» que declara el coordinador en el cierre y las novedades ya registradas en la hoja
+// Novedades (vacaciones, destaque o sin campo) se muestran por separado: antes se sumaban en una sola cifra.
+function v76SusTxt(G){
+  var p=[];
+  if(G.susD) p.push(plural(G.susD,"día","días")+' con «no salió» en el cierre');
+  if(G.susN) p.push(plural(G.susN,"día","días")+' con novedad registrada (vacaciones, destaque o sin campo)');
+  return p.length?p.join(' · '):'0 días sin salida a campo';
+}
 function renderIdeal(){
   var on=v76Activo(); v76Titulos(on);
   if(!on) return renderIdealV75();
@@ -6035,7 +6043,7 @@ function renderIdeal(){
     return;
   }
   if(sub) sub.textContent=prodRangoTxt(per,R)+(de!==R.desde?" · se compara desde el "+v76FechaCorta(de)+", inicio del cierre del día":" · mismo período que el cumplimiento de arriba");
-  var K=["ra","oa","rc","oc","ex","cer","sin","sus","trab","cub","falt","demas","rev"], G={ a:0, c:0, ud:0 }, PG={ n:0, cer:0, trab:0, ats:0, ch:0, actual:0, mes:"", dias:0, persona:false };
+  var K=["ra","oa","rc","oc","ex","cer","sin","sus","susD","susN","trab","cub","falt","demas","rev"], G={ a:0, c:0, ud:0 }, PG={ n:0, cer:0, trab:0, ats:0, ch:0, actual:0, mes:"", dias:0, persona:false };
   K.forEach(function(k){ G[k]=0; });
   var rows=divs.map(function(d){
     var T=v76Periodo(d,de,R.hasta), x=prodSumar(d.idx,de,R.hasta), ud=udDiv(d,de,R.hasta), ev=prodEval(x.a,x.c,ud,1), P=v76Proyeccion(d);
@@ -6043,6 +6051,11 @@ function renderIdeal(){
     return { d:d, T:T, ev:ev, P:P, x:x, ud:ud };
   }).sort(function(a,b){ return ((b.T.cer>0)-(a.T.cer>0)) || ((a.T.pct==null?1e9:a.T.pct)-(b.T.pct==null?1e9:b.T.pct)) || String(a.d.comp).localeCompare(String(b.d.comp)); });
   var conC=rows.filter(function(Rw){ return Rw.T.cer>0; });             // los cuadros comparan solo divisiones con cierres
+  if(!conC.length){                                                     // V77.1 · sin cierres en el período: una línea, sin cuadros ni tabla vacíos
+    var hoyI=fechaISO(new Date()), pzo=(esDiaLaborable(new Date()) && R.hasta>=hoyI && (!i76 || hoyI>=i76))?(' El plazo del coordinador para cerrar hoy: <b>'+esc(v76FechaCorta(v76Plazo(hoyI)))+', 10:00</b>.'):'';
+    body.innerHTML='<div class="v76-alc">No hay cierres del día en el período elegido, así que todavía no hay trabajos declarados que comparar. Cuando los coordinadores cierren su día, aquí verás cuántos trabajos quedaron sin su ATS, el cumplimiento con la regla nueva y, con 2 semanas de cierres, la proyección de <b>'+esc(PG.mes)+'</b>.'+pzo+'</div>';
+    return;
+  }
   (conC.length?conC:rows).forEach(function(Rw){ K.forEach(function(k){ G[k]+=Rw.T[k]; }); G.a+=Rw.x.a; G.c+=Rw.x.c; G.ud+=Rw.ud; });
   var evG=prodEval(G.a,G.c,G.ud,1), reqG=G.ra+G.rc, pG=reqG?Math.round((G.oa+G.oc)/reqG*100):null, cG=reqG?((G.oa<G.ra||G.oc<G.rc)?"r":"g"):"n", cob=(G.cer+G.sin)?Math.round(G.cer/(G.cer+G.sin)*100):null;
   var uTxt=PG.persona?"cuadrilla o persona":"cuadrilla";
@@ -6051,7 +6064,7 @@ function renderIdeal(){
     '<div class="id-box"><div class="l">Hoy se mide así (estándar actual)</div><div class="v" style="color:'+PROD_COL[evG.cls]+'">'+(evG.pct==null?'—':evG.pct+'%')+'</div><div class="s">1 ATS + 1 charla por día; los documentos repetidos suman y puede pasar de 100 %<br>ATS '+G.a+' / '+evG.exp+' · charlas '+G.c+' / '+evG.exp+'</div></div>'+
     '<div class="id-arrow">→</div>'+
     '<div class="id-box ideal"><div class="l">Con los trabajos declarados</div><div class="v" style="color:'+PROD_COL[cG]+'">'+(pG==null?'—':pG+'%')+'</div><div class="s">1 ATS por trabajo declarado + 1 charla al día<br>ATS '+G.oa+' / '+G.ra+' · charlas '+G.oc+' / '+G.rc+'<br>Días cerrados: <b>'+(cob==null?'—':cob+' %')+'</b> ('+G.cer+' de '+(G.cer+G.sin)+'); el resto se mide con la regla actual</div></div>'+
-    '<div class="id-box"><div class="l">Lo que muestra el cierre</div><div class="v" style="font-size:22px">'+G.falt+' <span style="font-size:12px;font-weight:700;color:var(--muted)">trabajos declarados sin su ATS</span></div><div class="s">de '+G.trab+' trabajos declarados en el período<br>'+(G.demas?G.demas+' ATS de más (no compensan otros trabajos) · ':'')+G.sus+' días sin salida a campo, con motivo'+(G.rev?'<br><b style="color:#b1501a">'+G.rev+'</b> «no salió» con documentos · revisar':'')+'</div></div>'+
+    '<div class="id-box"><div class="l">Lo que muestra el cierre</div><div class="v" style="font-size:22px">'+G.falt+' <span style="font-size:12px;font-weight:700;color:var(--muted)">trabajos declarados sin su ATS</span></div><div class="s">de '+G.trab+' trabajos declarados en el período<br>'+(G.demas?G.demas+' ATS de más (no compensan otros trabajos) · ':'')+v76SusTxt(G)+(G.rev?'<br><b style="color:#b1501a">'+G.rev+'</b> '+(G.rev===1?'día':'días')+' sin salida a campo pero con documentos · revisar':'')+'</div></div>'+
     '<div class="id-box"><div class="l">Proyección · '+esc(PG.mes)+' ('+PG.dias+' días hábiles)</div>'+
       (PG.n?'<div class="v" style="font-size:22px">'+v76Mil(PG.ats)+' <span style="font-size:12px;font-weight:700;color:var(--muted)">ATS + '+v76Mil(PG.ch)+' charlas</span></div><div class="s">Promedio declarado: <b>'+v76Num(PG.trab/PG.cer,2)+'</b> trabajos por '+uTxt+' al día (últimas 4 semanas)<br>La regla actual pediría '+v76Mil(PG.actual)+' ATS · '+plural(PG.n,"división","divisiones")+' con cierres suficientes</div>'
            :'<div class="v" style="font-size:22px">—</div><div class="s">Con 2 semanas de cierres se proyecta el próximo mes.</div>')+'</div>'+
@@ -6217,6 +6230,13 @@ function prodSerie(sumar, metaFn, R, dias){
   }
   return { serie:serie, largo:largo };
 }
+// V77.1 · el gerente pidió ver el análisis de un día específico: «Día [fecha]» junto a Hoy/Semana/Mes/Año.
+// Es el mismo período «📅 Fechas…» de la tarjeta de arriba con desde = hasta = el día elegido.
+function prodDiaPickHTML(R){
+  var uno=(APP.prodPer==="rango" && R.desde===R.hasta), hoy=fechaISO(new Date());
+  return '<span class="pan-dia" title="Ver un día específico" style="display:inline-flex;align-items:center;gap:5px;margin-left:4px;font-size:11.5px;font-weight:700;color:'+(uno?'#b1501a':'var(--soft)')+'">Día'+
+    '<input type="date" id="prodDiaPick" aria-label="Ver un día específico" min="'+esc(prodInicio()||"")+'" max="'+hoy+'" value="'+(uno?esc(R.desde):'')+'" style="padding:2px 6px;font-size:11.5px'+(uno?';border-color:#f47a1f;box-shadow:0 0 0 1px #f47a1f':'')+'"></span>';
+}
 // Columna derecha del análisis: gráfico de toda la división o, si se tocó una fila, de esa
 // cuadrilla/persona sola (con su resumen y hallazgos propios).
 function prodColGrafHTML(d, R, dias, key){
@@ -6229,7 +6249,7 @@ function prodColGrafHTML(d, R, dias, key){
   var h='<div class="pan-gh"><h5>'+(largo?"Semana a semana":"Día a día")+' · '+(u?'<span style="color:var(--brand2);font-weight:800;font-size:13px">'+esc(u.label)+'</span>':'toda la división')+
     ' <span>meta por tipo: '+(largo?unid+' × días hábiles':unid+' ATS + '+unid+' charla'+(unid===1?'':'s'))+'</span></h5>'+
     '<span class="pan-per" role="group" aria-label="Período del gráfico">'+PER.map(function(x){
-      return '<button type="button" class="chip-f'+(APP.prodPer===x[0]?' on':'')+'" data-pp="'+x[0]+'" aria-pressed="'+(APP.prodPer===x[0]?'true':'false')+'">'+x[1]+'</button>'; }).join("")+'</span></div>';
+      return '<button type="button" class="chip-f'+(APP.prodPer===x[0]?' on':'')+'" data-pp="'+x[0]+'" aria-pressed="'+(APP.prodPer===x[0]?'true':'false')+'">'+x[1]+'</button>'; }).join("")+prodDiaPickHTML(R)+'</span></div>';
   if(u){
     var ddU=udUnidad(d,u.key,R.desde,R.hasta), y=prodContar(d.idx[u.key],R.desde,R.hasta), e=prodEval(y.a,y.c,ddU,1), n=sv.length;
     var ok=sv.filter(function(p){ return p.a>=p.meta && p.c>=p.meta; }).length;
@@ -6273,6 +6293,12 @@ function wireProdUnidades(){
         var g=document.getElementById("prodColGraf"); if(g && g.scrollIntoView) g.scrollIntoView({block:"nearest"});
       };
     });
+    var dp=document.getElementById("prodDiaPick");                      // V77.1 · ver un día específico
+    if(dp) dp.onchange=function(){
+      var v=dp.value; if(!v || (dp.min && v<dp.min) || (dp.max && v>dp.max)) return;   // mientras se escribe el año no hace nada
+      APP.prodPer="rango"; APP.prodDesde=APP.prodHasta=v; renderProduccion(); renderIdeal();
+      var g=document.getElementById("prodColGraf"); if(g && g.scrollIntoView) g.scrollIntoView({block:"nearest"});
+    };
   };
   var elegir=function(key){
     var pre=ctx.d.comp+"|", nuevo=(key && APP.prodSelU!==pre+key)?pre+key:null;
