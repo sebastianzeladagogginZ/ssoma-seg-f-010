@@ -2606,7 +2606,6 @@ html.oscuro .detg .d{color:var(--ink2)}
 html.oscuro .detg .v.bad{color:#ff9580}
 html.oscuro .detg .v.mu{color:var(--soft)}
 html.oscuro .fz-an{background:none;border:0;color:var(--on-ink)}
-html.oscuro,html.oscuro body{background:#231f1b}
 html.oscuro [style^="background:#f47a1f"],html.oscuro [style*=";background:#f47a1f"],html.oscuro [style*="; background:#f47a1f"],html.oscuro [style^="background:#F47A1F"]{background:#f4832c!important}
 html.oscuro [style^="background-color:#f47a1f"],html.oscuro [style*=";background-color:#f47a1f"],html.oscuro [style*="; background-color:#f47a1f"],html.oscuro [style^="background-color:#F47A1F"]{background-color:#f4832c!important}
 html.oscuro [style^="color:#f47a1f"],html.oscuro [style*=";color:#f47a1f"],html.oscuro [style*="; color:#f47a1f"],html.oscuro [style^="color:#F47A1F"]{color:#f4832c!important}
@@ -3216,7 +3215,7 @@ function iniciarSesion(user){
     APP.pollTimer=setInterval(function(){                                   // auto-refresco cada 1 min
       if(document.hidden) return;
       cargarPadron(600000);                                                 // V77: el padrón, cada 10 min
-      alSondeo();                                                           // V78.1: ¿se activó u ocultó Alertas SSOMA?
+      try{ if(typeof alSondeo==="function") alSondeo(); }catch(e){}         // V78.1: ¿se activó u ocultó Alertas SSOMA? (si falla, el refresco sigue)
       var _v=(document.querySelector(".nav-item.active")||{dataset:{}}).dataset.view;
       if(_v==="ats"){                                                       // refresca ATS en segundo plano: solo cambia lo que cambió
         cargarAts(null, true); cargarNovedades(refrescarTrasNovedad); cargarTrabajos(180000);   // V76: cierres cada 3 min
@@ -3231,7 +3230,7 @@ function iniciarSesion(user){
   }
   cargarDatos();
   setTimeout(precalentarDatos, 250);   // V70: inspecciones, ATS, marcas y cuadrillas bajan ya, en paralelo
-  setTimeout(function(){ alCargar(false, true); }, 1500);   // V78: cuenta de alertas vigentes en el menú
+  setTimeout(function(){ if(typeof alCargar==="function") alCargar(false, true); }, 1500);   // V78: cuenta de alertas vigentes en el menú
 }
 // Cablea los selectores de Área (L1) y División (L2) y los rellena según el alcance del usuario.
 function configurarFiltrosArea(){
@@ -9098,7 +9097,7 @@ function alIframe(cont, titulo){
     f=document.createElement("iframe"); f.className="al-ifr"; f.setAttribute("title", titulo||"Alerta SSOMA");
     cont.innerHTML=""; cont.appendChild(f);
     var css=((document.getElementById("alr-css")||{}).textContent||"").replace(/^\s*@layer alr-lector\{/,"").replace(/\}\s*$/,""), d=f.contentDocument;
-    d.open(); d.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:#fff}'+css+'</style></head><body></body></html>'); d.close();
+    d.open(); d.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:#fff}'+css+'<\/style><\/head><body><\/body><\/html>'); d.close();   // <\/…: que ninguna herramienta confunda estas etiquetas con las de la página
   }
   return f.contentDocument;
 }
