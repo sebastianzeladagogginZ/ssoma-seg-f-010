@@ -312,6 +312,20 @@
 .alr-rd .a-done .a-recid{font:600 12px ui-monospace,Consolas,monospace;color:#57534e;background:#fff;border:1px solid #e7e1da;border-radius:10px;padding:8px 10px;margin:10px 0 14px;text-align:left;overflow-wrap:anywhere}
 .alr-rd .a-okya{margin:10px 0 12px;padding:10px 12px;border-radius:11px;background:#ecfdf3;border:1px solid #bbf7d0;color:#166534;font-size:13px;font-weight:700}
 .alr-rd .a-cola{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;margin:0 0 12px;text-align:left}
+/* V78.2 · selfie de cada técnico */
+.alr-rd .a-who .a-av.a-foto{width:46px;height:46px;padding:0;overflow:hidden;background:#d6d3d1;border:2px solid var(--a-ok)}
+.alr-rd .a-who .a-av.a-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.alr-rd .a-who .a-cam{width:42px;height:42px;border-radius:12px;background:var(--a-dark);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900;flex:none}
+.alr-rd .a-who .a-cam.on{background:var(--a-ok)}
+.alr-rd .a-who .a-cam.wait{background:#a8a29e}
+.alr-rd .a-sfs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.alr-rd .a-sfs figure{margin:0;width:82px}
+.alr-rd .a-sfs img{width:82px;height:102px;object-fit:cover;border-radius:12px;display:block;border:2px solid #bbf7d0}
+.alr-rd .a-sfs figcaption{font-size:10.5px;color:#57534e;margin-top:3px;line-height:1.2;overflow-wrap:anywhere}
+.alr-rd .a-fix{display:block;width:100%;border:0;background:none;color:#57534e;text-decoration:underline;font-size:13px;padding:14px 4px 2px;text-align:center}
+.alr-rd .a-top button[hidden]{display:none}
+.alr-rd .a-aviso{position:sticky;top:58px;z-index:6;margin:0 12px;padding:9px 12px;border-radius:12px;background:#1f1c1a;color:#fff;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.alr-rd .a-aviso[hidden]{display:none}
 .alr-rd .a-lb{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
 .alr-rd .a-lb.on{display:flex}
 .alr-rd .a-lb img{max-width:100%;max-height:100%}
@@ -1961,27 +1975,35 @@ function alrLectorCuerpo(a){
   return h.join("");
 }
 
-// Bloque del cargo. tecnicos=[{tipo,num,nombre,rol,ya}] · marcados={num:true} · listo: ya se firmó en este celular.
+// Bloque del cargo. tecnicos=[{tipo,num,nombre,rol,ya}] · marcados={num:true} (ya tiene su selfie) · listo: ya se firmó en este celular.
+// V78.2: cada técnico toca su nombre y se toma una SELFIE (sustento del cargo). op.selfies={num:"data:image/jpeg…"},
+// op.procesando=num (foto en proceso), op.corregir: ofrece volver a 1.6 si un dato está mal. op.fotos (comprobante)=[{url,nombre}].
 function alrCargoHtml(a, tecnicos, marcados, op){
   op=op||{};
+  var sf=op.selfies||{};
   if(op.listo){
+    var fotos=op.fotos||[];
     return '<div class="a-done"><div class="a-big">✓</div><h4>Cargo firmado</h4><p>'+alrEsc(op.resumen||"")+'</p>'+
-      (op.enCola?'<div class="a-cola">Sin señal: el cargo quedó guardado en este celular y se enviará solo cuando vuelva la conexión.</div>':'')+
+      (fotos.length?'<div class="a-sfs">'+fotos.map(function(f){ return '<figure><img src="'+alrEsc(f.url)+'" alt="Selfie de '+alrEsc(f.nombre)+'"><figcaption>'+alrEsc(f.nombre)+'</figcaption></figure>'; }).join("")+'</div>':'')+
+      (op.enCola?'<div class="a-cola">'+(op.sinGuardar?'Sin señal y sin espacio en el celular: <b>no cierres esta página</b> hasta que vuelva la conexión; el cargo se envía solo.':'Sin señal: el cargo y las selfies quedaron guardados en este celular y se enviarán solos cuando vuelva la conexión.')+'</div>':'')+
       '<div class="a-recid">'+(op.detalle||"")+'</div>'+
       '<button type="button" class="a-btn a-red" data-alr="volver">'+alrEsc(op.volverTxt||"Volver a la inspección")+'</button></div>';   // rojo, como el video
   }
   var pend=tecnicos.filter(function(t){ return !t.ya; }), n=pend.filter(function(t){ return marcados[t.num]; }).length, todos=!pend.length;
-  return '<h4>✍ Cargo de entrega</h4><div class="a-sub">'+alrEsc(todos?(op.subListo||"Ya firmaron:"):(op.sub||"Cada técnico toca su nombre:"))+'</div>'+
+  return '<h4>✍ Cargo de entrega con selfie</h4><div class="a-sub">'+alrEsc(todos?(op.subListo||"Ya firmaron:"):(op.sub||"Cada técnico toca su nombre y se toma una selfie:"))+'</div>'+
     tecnicos.map(function(t){
-      var on=t.ya||!!marcados[t.num];
+      var on=t.ya||!!marcados[t.num], foto=!t.ya && sf[t.num], esp=!t.ya && op.procesando===t.num;
       return '<button type="button" class="a-who'+(on?' on':'')+(t.ya?' a-ya':'')+'" data-alr-doc="'+alrEsc(t.num)+'"'+(t.ya?' disabled':'')+'>'+
-        '<div class="a-av">'+alrEsc(alrInicialesTec(t))+'</div><div class="a-nm"><b>'+alrEsc(alrNombreTec(t)||"(sin nombre)")+'</b><small>'+
-        alrEsc(alrDocCorto(t.tipo,t.num))+(t.ya?' · ya firmó esta alerta':'')+'</small></div><div class="a-ck">'+(on?'✓':'')+'</div></button>';
+        (foto?'<div class="a-av a-foto"><img src="'+alrEsc(foto)+'" alt=""></div>':'<div class="a-av">'+alrEsc(alrInicialesTec(t))+'</div>')+
+        '<div class="a-nm"><b>'+alrEsc(alrNombreTec(t)||"(sin nombre)")+'</b><small>'+alrEsc(alrDocCorto(t.tipo,t.num))+
+        (t.ya?' · ya firmó esta alerta':(esp?' · preparando la foto…':(on?' · selfie lista ✓ · toca para repetirla':' · toca aquí para tu selfie')))+'</small></div>'+
+        (t.ya?'<div class="a-ck">✓</div>':'<div class="a-cam'+(on?' on':'')+(esp?' wait':'')+'" aria-hidden="true">'+(esp?'…':(on?'✓':'📷'))+'</div>')+'</button>';
     }).join("")+
     (todos ? '<div class="a-okya">✓ '+(tecnicos.length?'Todos ya firmaron el cargo de esta alerta.':'El cargo de esta alerta ya está firmado.')+'</div>'+
       '<button type="button" class="a-btn a-dark" data-alr="volver">Volver a la inspección</button>' :
-    '<div class="a-decl">Al marcar, declaro que leí y entendí esta alerta y sus recomendaciones de SST.</div>'+
-    '<button type="button" class="a-btn a-green" data-alr="firmar"'+(n<pend.length||!pend.length?' disabled':'')+'>Firmar cargo ('+n+' de '+pend.length+')'+(n===pend.length&&pend.length?' ✓':'')+'</button>');
+    '<div class="a-decl">Con su selfie, cada técnico declara que leyó y entendió esta alerta y sus recomendaciones de SST. La foto se guarda solo como sustento del cargo para SSOMA.</div>'+
+    '<button type="button" class="a-btn a-green" data-alr="firmar"'+(n<pend.length||!pend.length?' disabled':'')+'>Firmar cargo ('+n+' de '+pend.length+' selfies)'+(n===pend.length&&pend.length?' ✓':'')+'</button>'+
+    (op.corregir?'<button type="button" class="a-fix" data-alr="corregir">¿Falta alguien o un dato de 1.6 está mal? Corregir la identificación</button>':''));
 }
 
 // Eventos internos del lector (relato, carrusel, foto ampliada). Se llama tras pintar.
@@ -2010,20 +2032,26 @@ function alrLectorEventos(root){
    Cada técnico toca su nombre y se registra el cargo de entrega (uno por técnico).
    · El cargo se guarda al firmar, aparte de la inspección.
    · Sin señal: el cargo queda en este celular y se reintenta solo.
-   · Alerta obligatoria: la inspección no se envía sin el cargo. Si la consulta falla
-     (sin señal, servidor ocupado), NO se bloquea la inspección.
+   · Si la consulta falla (sin señal, servidor ocupado), NO se bloquea la inspección.
    · V78.1: si el servidor dice que el módulo está OCULTO («activo:false»), no se muestra nada
      y nunca se bloquea el envío. Modo prueba (?alertas=prueba en la URL, para SSOMA): se ve
      todo, también las alertas de prueba, y lo firmado queda como prueba.
    · V78.1 (29-dic): la hoja inferior, la franja y el cargo siguen el video de la maqueta
      (título sobre la foto, «Para tu cuadrilla», franja verde «firmada» y comprobante).
+   · V78.2 (29-dic): EN ESE MISMO MOMENTO. Ya no hay «Más tarde»: la hoja no se cierra, el
+     lector no deja volver a la inspección hasta firmar, y tocar la inspección fuera de
+     «1. Datos generales» vuelve a abrir la alerta. Solo se puede corregir 1.1, 1.4 y 1.6.
+     Todas bloquean el envío. Cada técnico firma con una SELFIE (cámara frontal, con sello de
+     alerta, nombre, documento enmascarado y hora), que va al servidor con el cargo.
    Usa del formulario: ST, ROLES, ENDPOINT_URL, esIndividual, areaComposite, render (no),
    validar, setCloudStatus, mostrarIr, closeSheet, irA, VAL_SEL. Solo ES5.
    ===================================================================== */
 var ALR={ firma:"", firmaPedida:"", estado:"", consultando:false, seq:0, alertas:[], hechas:{}, vistas:{},
   actual:null, marcados:{}, listo:null, msg:"", firmando:false, abierto:false, hist:false, timer:null, reintento:null, reintentando:false,
-  activo:null };   // V78.1: true = el módulo funciona · false = oculto · null = aún no se sabe (no bloquea)
+  activo:null,     // V78.1: true = el módulo funciona · false = oculto · null = aún no se sabe (no bloquea)
+  sf:{}, camPara:"", procesando:"", colaMem:null, avisoT:null };   // V78.2: selfies por alerta, cámara y cola en memoria
 var ALR_COLA="seg010_alertas_cola", ALR_ACTIVO="seg010_alertas_activo", ALR_PRUEBA="seg010_alertas_prueba";
+var ALR_SF_LADO=480, ALR_SF_CAL=0.62, ALR_SF_MAX=190000, ALR_SF_VIEJA=20*60000;   // selfie: lado mayor, calidad, tope (texto) y antigüedad máxima
 (function(){
   var m=/[?&]alertas=(prueba|no)(?=&|#|$)/.exec(location.search);
   try{
@@ -2079,6 +2107,23 @@ function alrConPendientes(eq){ return ALR.alertas.filter(function(a){ return alr
 // URL segura dentro de url("…") en CSS (sin comillas, paréntesis ni barras invertidas).
 function alrUrlCss(u){ return String(u||"").replace(/["'()\\\s]/g, function(c){ return "%"+("0"+c.charCodeAt(0).toString(16)).slice(-2).toUpperCase(); }); }
 function alrAhoraSello(){ return new Date(Date.now()-5*3600000).toISOString().slice(0,19)+"-05:00"; }
+// V78.2 · ¿Hay una alerta que este equipo debe leer y firmar AHORA? (consulta al día y módulo activo)
+function alrHayPendiente(){
+  if(ALR.activo!==true || ALR.estado!=="ok") return false;
+  var eq=alrEquipo(); if(!eq || alrFirma(eq)!==ALR.firma) return false;
+  return alrConPendientes(eq).length>0;
+}
+// ¿El lector muestra una alerta que aún tiene firmas pendientes? (entonces no se sale)
+function alrLectorObliga(){
+  var a=ALR.actual, eq=alrEquipo();
+  if(!ALR.abierto || !a || ALR.listo || !eq || ALR.alertas.indexOf(a)<0 || ALR.activo!==true) return false;
+  return alrPendientes(a, eq).length>0;
+}
+// «1. Datos generales» (área, cuadrilla y técnicos) es la primera tarjeta del formulario.
+function alrEnDatosGenerales(el){
+  var c=el && el.closest ? el.closest("#app > .card") : null;
+  return !!c && c===document.querySelector("#app > .card");
+}
 
 /* ---------- servidor ---------- */
 function alrPost(body, ms){
@@ -2130,14 +2175,24 @@ function alrConsultar(eq, f){
 }
 
 /* ---------- cola de cargos sin señal (localStorage de este celular) ---------- */
-function alrColaLeer(){ try{ var c=JSON.parse(localStorage.getItem(ALR_COLA)||"[]"); return Array.isArray(c)?c:[]; }catch(e){ return []; } }
-function alrColaGuardar(c){ try{ if(c.length) localStorage.setItem(ALR_COLA, JSON.stringify(c.slice(-20))); else localStorage.removeItem(ALR_COLA); }catch(e){} }
-function alrEncolar(body){ var c=alrColaLeer(), it={ t:Date.now(), body:body }; c.push(it); alrColaGuardar(c); }
+// V78.2: con selfies cada cargo pesa más. Si el celular no tiene espacio, la cola sigue en memoria
+// (se envía mientras la página esté abierta) y el comprobante lo avisa.
+function alrColaLeer(){
+  if(ALR.colaMem) return ALR.colaMem.slice();
+  try{ var c=JSON.parse(localStorage.getItem(ALR_COLA)||"[]"); return Array.isArray(c)?c:[]; }catch(e){ return []; }
+}
+function alrColaGuardar(c){
+  c=c.slice(-12);
+  if(ALR.colaMem){ ALR.colaMem=c; return false; }
+  try{ if(c.length) localStorage.setItem(ALR_COLA, JSON.stringify(c)); else localStorage.removeItem(ALR_COLA); return true; }
+  catch(e){ ALR.colaMem=c; return false; }
+}
+function alrEncolar(body){ var c=alrColaLeer(); c.push({ t:Date.now(), body:body }); return alrColaGuardar(c); }
 function alrReintentar(){
   if(ALR.reintentando || navigator.onLine===false) return;
   var c=alrColaLeer(); if(!c.length) return;
   var it=c[0]; ALR.reintentando=true;
-  alrPost(it.body, 15000).then(function(r){
+  alrPost(it.body, 45000).then(function(r){
     ALR.reintentando=false;
     var temporal=!r || ["red","limite_temporal","ocupado","error_interno"].indexOf(r.error)>=0;
     if(r && r.ok) alrMarcar(it.body.alerta_id, (it.body.firmantes||[]).map(function(f){ return f.num; }), "ok");
@@ -2163,7 +2218,7 @@ function alrPintar(){
       var a=pend[0];
       strip.className="alr-strip";
       strip.innerHTML='<span class="alr-dot"></span><span class="alr-tx"><b>Alerta SSOMA'+(a.prueba?' DE PRUEBA':'')+(pend.length>1?' (1 de '+pend.length+')':'')+': '+alrEsc(a.titulo)+'</b>'+
-        (a.obligatoria?'Obligatoria: léanla y firmen el cargo antes de enviar.':'Léanla y firmen el cargo de entrega.')+'</span><button type="button">Leer</button>';
+        'Ahora: léanla y firmen el cargo con su selfie para seguir con la inspección.</span><button type="button">Leer</button>';
       strip.hidden=false;
     } else if(ok && ALR.alertas.length){              // ya firmaron todo lo vigente: franja verde con «Ver»
       var va=ALR.alertas.length>1;
@@ -2182,15 +2237,16 @@ function alrPintar(){
         var enCola=eq.personas.some(function(x){ return cola[a.id+"|"+x.num]; });
         var st=p.length ? '<span class="alr-st pend">Cargo '+(tot-p.length)+' de '+tot+'</span><button type="button" data-alr-abrir="'+alrEsc(a.id)+'">Leer y firmar</button>'
           : (enCola?'<span class="alr-st cola">Firmado · se enviará al haber señal</span>':'<span class="alr-st ok">✓ Cargo firmado</span>');
-        return '<div class="alr-it"><div class="alr-t"><b>'+(a.prueba?'PRUEBA · ':'')+(a.numero?'N.° '+alrEsc(a.numero)+' · ':'')+alrEsc(a.titulo)+'</b><span>'+alrEsc(a.tipo)+(a.obligatoria?' · obligatoria':' · informativa')+'</span></div>'+st+'</div>';
+        return '<div class="alr-it"><div class="alr-t"><b>'+(a.prueba?'PRUEBA · ':'')+(a.numero?'N.° '+alrEsc(a.numero)+' · ':'')+alrEsc(a.titulo)+'</b><span>'+alrEsc(a.tipo)+' · lectura y cargo con selfie</span></div>'+st+'</div>';
       }).join("")+
-      (pend.some(function(a){ return a.obligatoria; })?'<div class="alr-nota">La inspección no se puede enviar sin el cargo de las alertas obligatorias.</div>':'')+'</div>';
+      (pend.length?'<div class="alr-nota">La inspección sigue cuando cada técnico la lea y firme el cargo con su selfie.</div>':'')+'</div>';
   }
 }
 // «la cuadrilla 7» / «el técnico» / «los técnicos» (inspección individual)
 function alrQuien(eq){ return esIndividual() ? ((eq && eq.personas.length===1)?"el técnico":"los técnicos") : "la cuadrilla "+(eq?eq.cuadrilla:""); }
 function alrDivision(eq){ var d=String((eq&&eq.area)||"").split("▸"); return (d[1]||d[0]||"").trim(); }
 // Hoja inferior: aparece recién cuando 1.1, 1.4 y 1.6 están completos, ya con los datos de la cuadrilla.
+// V78.2: sin «Más tarde» y sin cerrarse tocando afuera; solo «Leer alerta» o corregir 1.6.
 function alrHoja(i){
   var eq=alrEquipo(), pend=eq?alrConPendientes(eq):[], a=pend[i||0]; if(!a) return;
   var ov=document.getElementById("alrOv"), img=alrUrlCss((a.fotos&&a.fotos[0])||a.lamina||"");
@@ -2207,81 +2263,166 @@ function alrHoja(i){
     (a.resumen?'<p class="alr-les">'+alrEsc(a.resumen)+'</p>':'')+
     '<div class="alr-crew"><div class="alr-ct">'+(esIndividual()?'Para esta inspección':'Para tu cuadrilla')+'</div>'+
       '<div class="alr-cr">'+(esIndividual()?'':'<b>Cuadrilla '+alrEsc(eq.cuadrilla)+'</b> · ')+alrEsc(eq.area)+'</div>'+
-      '<div class="alr-av">'+av+'<span>'+p.length+(p.length===1?' técnico firmará el cargo':' técnicos firmarán el cargo')+'</span></div>'+
+      '<div class="alr-av">'+av+'<span>'+p.length+(p.length===1?' técnico firmará el cargo con su selfie':' técnicos firmarán el cargo con su selfie')+'</span></div>'+
       '<div class="alr-src">✓ Datos tomados de tu inspección (1.1, 1.4 y 1.6)</div></div>'+
-    '<button type="button" class="alr-b red" data-alr-leer="'+alrEsc(a.id)+'">Leer alerta · 1 min</button>'+
-    '<button type="button" class="alr-b ghost" data-alr-luego="1">Más tarde</button>'+
-    '<small>'+(a.obligatoria?'Deben firmarla antes de enviar la inspección.':'Es informativa: pueden enviar la inspección aunque no la firmen.')+'</small></div></div>';
+    '<button type="button" class="alr-b red" data-alr-leer="'+alrEsc(a.id)+'">Leer alerta ahora · 1 min</button>'+
+    '<small>Es obligatoria: la inspección sigue cuando cada técnico la lea y firme el cargo con su selfie.</small>'+
+    '<button type="button" class="alr-b ghost" data-alr-corregir="1">¿Falta alguien o un dato de 1.6 está mal? Corregir</button></div></div>';
   ov.classList.add("on");
 }
 function alrCerrarHoja(){ var ov=document.getElementById("alrOv"); if(ov){ ov.classList.remove("on"); ov.innerHTML=""; } }
+// V78.2: lleva a «1. Datos generales» para corregir. La alerta vuelve al tocar el resto de la inspección.
+function alrCorregir(){
+  alrCerrarHoja();
+  if(ALR.abierto){ ALR.abierto=false; var rd=document.getElementById("alrRd"); rd.classList.remove("on"); document.body.style.overflow="";
+    if(ALR.hist){ ALR.hist=false; ALR.saliendo=true; try{ history.back(); }catch(e){ ALR.saliendo=false; } } }
+  alrPintar();
+  var c=document.querySelector("#app > .card");
+  if(c && c.scrollIntoView){ try{ c.scrollIntoView({ behavior:"smooth", block:"start" }); }catch(e){ c.scrollIntoView(true); } }
+}
 
 /* ---------- lector y cargo ---------- */
 function alrAbrirLector(id){
   var a=ALR.alertas.filter(function(x){ return x.id===id; })[0]; if(!a) return;
   alrCerrarHoja();
-  ALR.actual=a; ALR.marcados={}; ALR.listo=null; ALR.msg="";
+  ALR.actual=a; ALR.listo=null; ALR.msg="";
+  var sf=ALR.sf[a.id]||{}; ALR.marcados={}; for(var k in sf){ if(sf[k]) ALR.marcados[k]=true; }   // selfies ya tomadas (si volvió de corregir)
   var rd=document.getElementById("alrRd");
   rd.innerHTML='<div class="a-top"><button type="button" data-alr="cerrar" aria-label="Volver a la inspección">←</button><div class="a-t"><b>Alerta SSOMA'+(a.numero?' N.° '+alrEsc(a.numero):'')+(a.prueba?' · PRUEBA':'')+'</b>'+
     '<span>Vigente hasta el '+alrEsc(alrDiaCorto(a.vig_hasta))+' · lectura 1 min</span></div><div class="a-prog" id="alrProg"></div></div>'+
+    '<div class="a-aviso" id="alrAviso" role="status" hidden></div>'+
     '<div class="a-in">'+alrLectorCuerpo(a)+'<div class="a-cargo" id="alrCargo"></div></div>';
   alrLectorEventos(rd);
-  alrPintarCargo();
   rd.scrollTop=0;
   if(!ALR.abierto){
     ALR.abierto=true; rd.classList.add("on"); document.body.style.overflow="hidden";
     try{ history.pushState({ alrLector:1 }, ""); ALR.hist=true; }catch(e){ ALR.hist=false; }
   }
+  alrPintarCargo();
 }
 function alrCerrarLector(desdeAtras){
   if(!ALR.abierto) return;
   var rd=document.getElementById("alrRd");
   ALR.abierto=false; rd.classList.remove("on"); document.body.style.overflow="";
-  if(!desdeAtras && ALR.hist){ ALR.hist=false; try{ history.back(); }catch(e){} } else ALR.hist=false;
+  if(!desdeAtras && ALR.hist){ ALR.hist=false; ALR.saliendo=true; try{ history.back(); }catch(e){ ALR.saliendo=false; } } else ALR.hist=false;
   alrPintar(); alrRefrescarResumen();
+}
+// V78.2: aviso breve arriba del lector (p. ej. al intentar salir sin firmar).
+function alrAviso(txt){
+  var el=document.getElementById("alrAviso"); if(!el) return;
+  el.textContent=txt; el.hidden=false;
+  clearTimeout(ALR.avisoT); ALR.avisoT=setTimeout(function(){ el.hidden=true; }, 4000);
 }
 function alrPintarCargo(){
   var box=document.getElementById("alrCargo"), a=ALR.actual; if(!box || !a) return;
+  var bk=document.querySelector('#alrRd .a-top [data-alr="cerrar"]');
+  if(bk) bk.hidden=alrLectorObliga();                // V78.2: sin «←» hasta que firmen
   var eq=alrEquipo();
-  if(!eq){ box.innerHTML='<div class="a-msg">Completa los datos de los técnicos en 1.6 (documento y nombres) para firmar el cargo.</div>'; return; }
+  if(!eq){ box.innerHTML='<div class="a-msg">Completa los datos de los técnicos en 1.6 (documento y nombres) para firmar el cargo.</div><button type="button" class="a-btn a-dark" data-alr="corregir">Ir a 1.6</button>'; if(bk) bk.hidden=false; return; }
   if(ALR.alertas.indexOf(a)<0){ box.innerHTML='<div class="a-msg">'+alrEsc(ALR.msg||"Esta alerta ya no está vigente.")+'</div><button type="button" class="a-btn a-dark" data-alr="volver">Volver a la inspección</button>';
-    var sub=document.querySelector("#alrRd .a-top .a-t span"); if(sub) sub.textContent="Ya no está vigente"; return; }
+    var sub=document.querySelector("#alrRd .a-top .a-t span"); if(sub) sub.textContent="Ya no está vigente"; if(bk) bk.hidden=false; return; }
   var tecnicos=eq.personas.filter(function(p){ return (a.faltan||[]).indexOf(p.num)>=0 || alrHecha(a.id, p.num); }).map(function(p){
     return { tipo:p.tipo, num:p.num, nombre:p.nombre, ape:p.ape, nom:p.nom, rol:p.rol, ya:alrHecha(a.id, p.num) };
   });
   if(ALR.listo){
     var sig=alrConPendientes(eq), L=ALR.listo, tot=tecnicos.length;
-    box.innerHTML=alrCargoHtml(a, tecnicos, ALR.marcados, { listo:true, enCola:L.enCola,
-      resumen:tot+' de '+tot+(tot===1?' técnico':' técnicos')+(esIndividual()?' de esta inspección':' de la cuadrilla '+eq.cuadrilla),
+    box.innerHTML=alrCargoHtml(a, tecnicos, ALR.marcados, { listo:true, enCola:L.enCola, sinGuardar:L.sinGuardar, fotos:L.fotos,
+      resumen:tot+' de '+tot+(tot===1?' técnico':' técnicos')+(esIndividual()?' de esta inspección':' de la cuadrilla '+eq.cuadrilla)+' · con selfie',
       detalle:alrEsc('Alerta '+(a.numero?a.numero+' · ':'')+(L.sello||L.hora))+'<br>'+alrEsc(eq.area+(eq.cuadrilla?' · CU '+eq.cuadrilla:''))+'<br>'+alrEsc(L.docs||L.nombres.join(", ")),
       volverTxt:sig.length?'Siguiente alerta ('+sig.length+' pendiente'+(sig.length>1?'s':'')+') →':'Volver a la inspección', siguiente:sig.length>0 });
     return;
   }
-  var sub=(esIndividual()?'':'Cuadrilla '+eq.cuadrilla+' · ')+alrDivision(eq)+'. Datos de tu inspección (1.6), no escribes nada. Cada técnico toca su nombre:';
-  box.innerHTML=(ALR.msg?'<div class="a-msg">'+alrEsc(ALR.msg)+'</div>':'')+alrCargoHtml(a, tecnicos, ALR.marcados, { sub:sub,
+  var sf=ALR.sf[a.id]||{}, urls={};
+  for(var k in sf){ if(sf[k]) urls[k]=sf[k].url; }
+  var sub2=(esIndividual()?'':'Cuadrilla '+eq.cuadrilla+' · ')+alrDivision(eq)+'. Datos de tu inspección (1.6), no escribes nada. Cada técnico toca su nombre y se toma una selfie:';
+  box.innerHTML=(ALR.msg?'<div class="a-msg">'+alrEsc(ALR.msg)+'</div>':'')+alrCargoHtml(a, tecnicos, ALR.marcados, { sub:sub2, selfies:urls, procesando:ALR.procesando, corregir:true,
     subListo:(esIndividual()?'':'Cuadrilla '+eq.cuadrilla+' · ')+alrDivision(eq)+'. Ya firmaron:' });
-  if(ALR.firmando){ var b=box.querySelector('[data-alr="firmar"]'); if(b){ b.disabled=true; b.textContent="Firmando…"; } }
+  if(ALR.firmando){ var b=box.querySelector('[data-alr="firmar"]'); if(b){ b.disabled=true; b.textContent="Firmando y subiendo las selfies…"; } }
 }
+
+/* ---------- selfie de cada técnico (V78.2) ---------- */
+function alrPedirSelfie(num){
+  var a=ALR.actual; if(!a || ALR.firmando || ALR.procesando) return;
+  var inp=document.getElementById("alrCam"); if(!inp) return;
+  ALR.camPara=num; ALR.msg="";
+  try{ inp.value=""; }catch(e){}
+  inp.click();
+}
+function alrSelfieElegida(file){
+  var a=ALR.actual, num=ALR.camPara, eq=alrEquipo(); ALR.camPara="";
+  if(!file || !a || !num || !eq) return;
+  var p=eq.personas.filter(function(x){ return x.num===num; })[0]; if(!p) return;
+  if(file.type && !/^image\//i.test(file.type)){ ALR.msg="Eso no es una foto. Toca tu nombre y tómate la selfie con la cámara."; alrPintarCargo(); return; }
+  if(file.lastModified && Date.now()-file.lastModified>ALR_SF_VIEJA){ ALR.msg="Esa foto no es de este momento: la selfie se toma ahora, con la cámara."; alrPintarCargo(); return; }
+  var fp=[file.name||"", file.size||0, file.lastModified||0].join("|"), sf=ALR.sf[a.id]=ALR.sf[a.id]||{};
+  for(var k in sf){ if(k!==num && sf[k] && sf[k].fp===fp){ ALR.msg="Esa foto ya es la selfie de otro técnico: cada uno se toma la suya."; alrPintarCargo(); return; } }
+  ALR.procesando=num; alrPintarCargo();
+  alrComprimirSelfie(file, a, p, function(url){
+    ALR.procesando="";
+    if(!url){ ALR.msg="No se pudo usar esa foto. Toca tu nombre e inténtalo de nuevo."; alrPintarCargo(); return; }
+    var s=ALR.sf[a.id]=ALR.sf[a.id]||{};
+    s[num]={ url:url, b64:url.slice(url.indexOf(",")+1), fp:fp };
+    if(ALR.actual===a){ ALR.marcados[num]=true; ALR.msg=""; }
+    alrPintarCargo();
+  });
+}
+// Reduce la foto (lado mayor 480 px) y le pone el sello: alerta, técnico, documento enmascarado y hora.
+function alrComprimirSelfie(file, a, p, fin){
+  var U=window.URL||window.webkitURL, src="", img=new Image(), hecho=false;
+  function listo(u){ if(hecho) return; hecho=true; try{ if(src) U.revokeObjectURL(src); }catch(e){} fin(u); }
+  img.onload=function(){
+    try{
+      var w=img.naturalWidth||img.width, h=img.naturalHeight||img.height; if(!w || !h){ listo(""); return; }
+      var k=Math.min(1, ALR_SF_LADO/Math.max(w,h)), c=document.createElement("canvas");
+      c.width=Math.max(1, Math.round(w*k)); c.height=Math.max(1, Math.round(h*k));
+      var g=c.getContext("2d"); g.drawImage(img, 0, 0, c.width, c.height);
+      alrSelloSelfie(g, c.width, c.height, a, p);
+      var u=c.toDataURL("image/jpeg", ALR_SF_CAL);
+      if(u.length>ALR_SF_MAX) u=c.toDataURL("image/jpeg", 0.45);
+      listo(/^data:image\/jpeg;base64,/.test(u) && u.length<=ALR_SF_MAX*1.3 ? u : "");
+    }catch(e){ listo(""); }
+  };
+  img.onerror=function(){ listo(""); };
+  try{ src=U.createObjectURL(file); img.src=src; }catch(e){ listo(""); }
+  setTimeout(function(){ listo(""); }, 25000);       // un celular muy lento no deja la pantalla colgada
+}
+function alrSelloSelfie(g, w, h, a, p){
+  var fs=Math.max(11, Math.round(w/30)), pad=Math.round(fs*0.6), alto=fs*2+pad*3, t=alrAhoraSello();
+  var cuando=t.slice(8,10)+"/"+t.slice(5,7)+"/"+t.slice(0,4)+" "+t.slice(11,16), fam="px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif";
+  g.fillStyle="rgba(0,0,0,.62)"; g.fillRect(0, h-alto, w, alto);
+  g.fillStyle="#fff"; g.textBaseline="top";
+  g.font="bold "+fs+fam;
+  g.fillText(alrCortar(g, "Alerta SSOMA"+(a.numero?" N.° "+a.numero:"")+(a.prueba?" · PRUEBA":"")+" · cargo con selfie", w-pad*2), pad, h-alto+pad);
+  g.font=fs+fam;
+  g.fillText(alrCortar(g, alrNombreTec(p)+" · "+alrDocCorto(p.tipo,p.num)+" · "+cuando, w-pad*2), pad, h-alto+pad*2+fs);
+}
+function alrCortar(g, s, max){ if(g.measureText(s).width<=max) return s; while(s.length>3 && g.measureText(s+"…").width>max) s=s.slice(0,-1); return s+"…"; }
+
 function alrFirmar(){
-  var a=ALR.actual, eq=alrEquipo(); if(!a || !eq || ALR.firmando) return;
-  var pend=alrPendientes(a, eq), fir=pend.filter(function(p){ return ALR.marcados[p.num]; });
+  var a=ALR.actual, eq=alrEquipo(); if(!a || !eq || ALR.firmando || ALR.procesando) return;
+  var sf=ALR.sf[a.id]||{}, pend=alrPendientes(a, eq), fir=pend.filter(function(p){ return ALR.marcados[p.num] && sf[p.num]; });
   if(!fir.length || fir.length<pend.length) return;
   ALR.firmando=true; ALR.msg=""; alrPintarCargo();
   var body={ action:"alerta_cargo", alerta_id:a.id, area:eq.area, cuadrilla:eq.cuadrilla, firmado_en:alrAhoraSello(),
-    firmantes:fir.map(function(p){ return { tipo:p.tipo, num:p.num, nombre:p.nombre }; }) };
+    firmantes:fir.map(function(p){ return { tipo:p.tipo, num:p.num, nombre:p.nombre, selfie:sf[p.num].b64 }; }) };
   if(a.prueba || alrEnPrueba()) body.prueba=true;     // V78.1: cargo de una alerta de prueba
   var hora=body.firmado_en.slice(11,16), nums=fir.map(function(p){ return p.num; }), nombres=fir.map(function(p){ return (p.rol?p.rol+' · ':'')+p.nombre; });
   var fe=body.firmado_en, sello=fe.slice(8,10)+"/"+fe.slice(5,7)+"/"+fe.slice(0,4)+" "+hora;     // comprobante: 16/12/2026 10:42
   var dd=fir.map(function(p){ return { t:p.tipo==="CE"?"CE":"DNI", n:String(p.num).slice(-4) }; });
   var docs=dd.every(function(d){ return d.t==="DNI"; }) ? "DNI "+dd.map(function(d){ return d.n; }).join(" · ") : dd.map(function(d){ return d.t+" "+d.n; }).join(" · ");
-  alrPost(body, 15000).then(function(r){
+  var fotos=fir.map(function(p){ return { url:sf[p.num].url, nombre:alrNombreTec(p) }; });
+  alrPost(body, 45000).then(function(r){
     ALR.firmando=false;
-    if(r && r.ok){ alrMarcar(a.id, nums, "ok"); ALR.listo={ n:fir.length, hora:hora, nombres:nombres, sello:sello, docs:docs }; }
+    if(r && r.ok){ alrMarcar(a.id, nums, "ok"); ALR.listo={ n:fir.length, hora:hora, nombres:nombres, sello:sello, docs:docs, fotos:fotos }; delete ALR.sf[a.id]; }
     else if(!r || ["red","limite_temporal","ocupado","error_interno"].indexOf(r.error)>=0){
-      alrEncolar(body); alrMarcar(a.id, nums, "cola"); ALR.listo={ n:fir.length, hora:hora, nombres:nombres, sello:sello, docs:docs, enCola:true };
+      var guardado=alrEncolar(body); alrMarcar(a.id, nums, "cola");
+      ALR.listo={ n:fir.length, hora:hora, nombres:nombres, sello:sello, docs:docs, fotos:fotos, enCola:true, sinGuardar:!guardado }; delete ALR.sf[a.id];
     } else if(["alerta_retirada","alerta_vencida","alerta_inexistente","area_no_corresponde"].indexOf(r.error)>=0){
       ALR.alertas=ALR.alertas.filter(function(x){ return x.id!==a.id; });
       ALR.msg="Esta alerta ya no está vigente para esta área: no hace falta el cargo. Pueden volver a la inspección.";
+    } else if(r.error==="selfie_invalida" && fir[r.indice]){
+      var q=fir[r.indice]; delete sf[q.num]; delete ALR.marcados[q.num];
+      ALR.msg="La selfie de "+alrNombreTec(q)+" no se pudo guardar: toca su nombre y tómala de nuevo.";
     } else ALR.msg="No se pudo registrar el cargo: revisa los documentos y nombres de 1.6 e inténtalo de nuevo.";
     alrPintarCargo(); alrPintar();
   });
@@ -2290,6 +2431,7 @@ function alrFirmar(){
 /* ---------- validación de la inspección (la llama validar()) ---------- */
 // Texto del bloqueo o "" si se puede enviar. Si la consulta falló, NO bloquea.
 // V78.1: con el módulo oculto (o si aún no se sabe) tampoco bloquea ni hace esperar.
+// V78.2: TODAS las alertas pendientes bloquean (ya no hay informativas).
 function alrBloqueo(){
   if(ALR.activo!==true) return "";
   var eq=alrEquipo(); if(!eq) return "";
@@ -2299,9 +2441,9 @@ function alrBloqueo(){
     return "Un momento: se está revisando si hay alertas SSOMA para "+(esIndividual()?"esta inspección":"esta cuadrilla")+". Intenta de nuevo en unos segundos.";
   }
   if(ALR.estado!=="ok") return "";
-  var a=alrConPendientes(eq).filter(function(x){ return x.obligatoria; })[0];
+  var a=alrConPendientes(eq)[0];
   if(!a) return "";
-  return "Falta el cargo de la Alerta SSOMA"+(a.numero?" N.° "+a.numero:"")+" (obligatoria): cada técnico debe leerla y firmar.";
+  return "Falta el cargo de la Alerta SSOMA"+(a.numero?" N.° "+a.numero:"")+": cada técnico debe leerla y firmar con su selfie.";
 }
 
 /* ---------- arranque ---------- */
@@ -2311,6 +2453,11 @@ function alrBloqueo(){
   alrColaLeer().forEach(function(it){ if(it && it.body) alrMarcar(it.body.alerta_id, (it.body.firmantes||[]).map(function(f){ return f.num; }), "cola"); });
   var ov=document.createElement("div"); ov.className="alr-ov"; ov.id="alrOv"; document.body.appendChild(ov);
   var rd=document.createElement("div"); rd.className="alr-rd alr-fijo"; rd.id="alrRd"; rd.setAttribute("role","dialog"); rd.setAttribute("aria-modal","true"); document.body.appendChild(rd);
+  // V78.2: cámara frontal para la selfie (input oculto: lo abre el toque en el nombre del técnico)
+  var cam=document.createElement("input"); cam.type="file"; cam.accept="image/*"; cam.setAttribute("capture","user"); cam.id="alrCam";
+  cam.style.display="none"; cam.setAttribute("aria-hidden","true"); cam.tabIndex=-1;
+  cam.addEventListener("change", function(){ var f=cam.files && cam.files[0]; alrSelfieElegida(f); });
+  document.body.appendChild(cam);
   var app=document.getElementById("app");
   app.addEventListener("input", alrProgramar);
   app.addEventListener("change", alrProgramar);
@@ -2325,21 +2472,46 @@ function alrBloqueo(){
   strip.addEventListener("click", alrDesdeFranja);
   strip.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); alrDesdeFranja(); } });
   document.getElementById("alrCard").addEventListener("click", function(e){ var b=e.target.closest("[data-alr-abrir]"); if(b) alrAbrirLector(b.getAttribute("data-alr-abrir")); });
-  ov.addEventListener("click", function(e){
+  ov.addEventListener("click", function(e){            // V78.2: tocar afuera ya no la cierra
     var t=e.target;
-    if(t===ov || (t.closest && t.closest("[data-alr-luego]"))){ alrCerrarHoja(); return; }
+    if(t.closest && t.closest("[data-alr-corregir]")){ alrCorregir(); return; }
     var l=t.closest && t.closest("[data-alr-leer]"); if(l) alrAbrirLector(l.getAttribute("data-alr-leer"));
   });
   rd.addEventListener("click", function(e){
     var t=e.target.closest ? e.target.closest("[data-alr],[data-alr-doc]") : null; if(!t) return;
-    if(t.hasAttribute("data-alr-doc")){ if(t.disabled || ALR.firmando) return; var n=t.getAttribute("data-alr-doc"); ALR.marcados[n]=!ALR.marcados[n]; alrPintarCargo(); return; }
+    if(t.hasAttribute("data-alr-doc")){ if(t.disabled || ALR.firmando || ALR.procesando) return; alrPedirSelfie(t.getAttribute("data-alr-doc")); return; }
     var act=t.getAttribute("data-alr");
-    if(act==="cerrar") alrCerrarLector(false);
+    if(act==="cerrar"){ if(alrLectorObliga()) alrAviso("Primero lean la alerta y firmen el cargo con su selfie."); else alrCerrarLector(false); }
     else if(act==="firmar") alrFirmar();
+    else if(act==="corregir") alrCorregir();
     else if(act==="volver"){ var eq=alrEquipo(), sig=eq?alrConPendientes(eq):[]; if(sig.length) alrAbrirLector(sig[0].id); else alrCerrarLector(false); }
   });
   rd.addEventListener("scroll", function(){ var p=document.getElementById("alrProg"); if(p) p.style.width=Math.min(100, Math.round(rd.scrollTop*100/Math.max(1, rd.scrollHeight-rd.clientHeight)))+"%"; });
-  window.addEventListener("popstate", function(){ if(ALR.abierto) alrCerrarLector(true); });
+  window.addEventListener("popstate", function(){
+    if(ALR.saliendo){ ALR.saliendo=false; return; }    // el «atrás» lo pidió el propio lector al cerrarse
+    if(!ALR.abierto) return;
+    if(alrLectorObliga()){                             // V78.2: el «atrás» del celular no saca de la alerta sin firmar
+      try{ history.pushState({ alrLector:1 }, ""); ALR.hist=true; }catch(e){}
+      alrAviso("Primero lean la alerta y firmen el cargo con su selfie. Si un dato de 1.6 está mal, usa «Corregir» al final.");
+      return;
+    }
+    alrCerrarLector(true);
+  });
+  // V78.2: con una alerta pendiente, tocar la inspección fuera de «1. Datos generales» (o el pie
+  // con «Guardar») vuelve a abrir la alerta en vez de seguir. Corregir 1.1, 1.4 y 1.6 sí se puede.
+  function alrInterceptar(e){
+    if(ALR.abierto || !alrHayPendiente()) return;
+    var t=e.target; if(!t || !t.closest) return;
+    if(t.closest("#alrOv,#alrRd,#alrStrip,#alrCard,#alrCam")) return;
+    if(!t.closest("#app") && !t.closest("footer")) return;
+    if(alrEnDatosGenerales(t)) return;
+    e.preventDefault(); e.stopPropagation();
+    if(t.blur) try{ t.blur(); }catch(x){}
+    var ovx=document.getElementById("alrOv");
+    if(!(ovx && ovx.classList.contains("on"))) alrHoja(0);
+  }
+  document.addEventListener("click", alrInterceptar, true);
+  document.addEventListener("focusin", alrInterceptar, true);
   window.addEventListener("online", function(){ setTimeout(alrReintentar, 1500); if(ALR.estado==="error") alrRevisar(true); });
   setInterval(alrReintentar, 60000);
   setTimeout(alrReintentar, 4000);

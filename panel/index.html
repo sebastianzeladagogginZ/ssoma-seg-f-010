@@ -1324,6 +1324,19 @@
   .nav-item[data-view="alertas"]{position:relative}
   .nav-item .al-nav-c{position:absolute;top:3px;right:7px;margin:0;font-size:10px;padding:0 5px}
 }
+/* V78.2 · selfies del cargo */
+#view-alertas .al-sinsf{font-style:normal;color:var(--bad);font-weight:700}
+#view-alertas .al-sfs{display:flex;flex-wrap:wrap;gap:10px;padding:2px 0 12px;border-bottom:1px solid var(--al-line2)}
+#view-alertas .al-sf{margin:0;width:88px;font-size:11.5px;line-height:1.25}
+#view-alertas .al-sf img{width:88px;height:110px;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in;border:1px solid var(--line)}
+#view-alertas .al-sf .al-sfx{display:grid;place-items:center;width:88px;height:110px;border-radius:10px;background:#f5f3f0;color:var(--muted);font-size:11.5px;text-align:center;border:1px dashed var(--line)}
+#view-alertas .al-sf.no .al-sfx{background:#fef2f2;color:var(--bad);border-color:#fecaca}
+#view-alertas .al-sf figcaption{margin-top:4px;overflow-wrap:anywhere}
+#alSfLb{position:fixed;inset:0;z-index:190;background:rgba(10,8,6,.88);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#alSfLb.on{display:flex}
+#alSfLb figure{margin:0;text-align:center}
+#alSfLb img{max-width:min(92vw,520px);max-height:80vh;border-radius:14px;display:block;margin:0 auto}
+#alSfLb figcaption{color:#fff;font-size:14px;margin-top:10px;font-weight:600}
 #alModal{position:fixed;inset:0;z-index:180;background:rgba(20,16,13,.62);display:none;align-items:center;justify-content:center;padding:16px}
 #alModal.on{display:flex}
 #alModal .al-mbox{display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -1426,6 +1439,20 @@
 .alr-rd .a-done .a-recid{font:600 12px ui-monospace,Consolas,monospace;color:#57534e;background:#fff;border:1px solid #e7e1da;border-radius:10px;padding:8px 10px;margin:10px 0 14px;text-align:left;overflow-wrap:anywhere}
 .alr-rd .a-okya{margin:10px 0 12px;padding:10px 12px;border-radius:11px;background:#ecfdf3;border:1px solid #bbf7d0;color:#166534;font-size:13px;font-weight:700}
 .alr-rd .a-cola{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;margin:0 0 12px;text-align:left}
+/* V78.2 · selfie de cada técnico */
+.alr-rd .a-who .a-av.a-foto{width:46px;height:46px;padding:0;overflow:hidden;background:#d6d3d1;border:2px solid var(--a-ok)}
+.alr-rd .a-who .a-av.a-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.alr-rd .a-who .a-cam{width:42px;height:42px;border-radius:12px;background:var(--a-dark);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900;flex:none}
+.alr-rd .a-who .a-cam.on{background:var(--a-ok)}
+.alr-rd .a-who .a-cam.wait{background:#a8a29e}
+.alr-rd .a-sfs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.alr-rd .a-sfs figure{margin:0;width:82px}
+.alr-rd .a-sfs img{width:82px;height:102px;object-fit:cover;border-radius:12px;display:block;border:2px solid #bbf7d0}
+.alr-rd .a-sfs figcaption{font-size:10.5px;color:#57534e;margin-top:3px;line-height:1.2;overflow-wrap:anywhere}
+.alr-rd .a-fix{display:block;width:100%;border:0;background:none;color:#57534e;text-decoration:underline;font-size:13px;padding:14px 4px 2px;text-align:center}
+.alr-rd .a-top button[hidden]{display:none}
+.alr-rd .a-aviso{position:sticky;top:58px;z-index:6;margin:0 12px;padding:9px 12px;border-radius:12px;background:#1f1c1a;color:#fff;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.alr-rd .a-aviso[hidden]{display:none}
 .alr-rd .a-lb{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
 .alr-rd .a-lb.on{display:flex}
 .alr-rd .a-lb img{max-width:100%;max-height:100%}
@@ -2397,6 +2424,13 @@ html.oscuro #view-alertas .al-okc{color:var(--ok)}
 html.oscuro #view-alertas table.al-tdiv td{border:0}
 }
 html.oscuro .nav-item .al-nav-c{background:#ff877a;color:#231f1b}
+html.oscuro #view-alertas .al-sinsf{color:var(--bad)}
+html.oscuro #view-alertas .al-sfs{border-bottom:1px solid var(--al-line2)}
+html.oscuro #view-alertas .al-sf img{border:1px solid var(--line)}
+html.oscuro #view-alertas .al-sf .al-sfx{background:#0e0c0a;color:var(--muted);border:1px dashed var(--line)}
+html.oscuro #view-alertas .al-sf.no .al-sfx{background:#282121;color:var(--bad);border-color:#3e1f20}
+html.oscuro #alSfLb{background:rgba(241,238,234,.88)}
+html.oscuro #alSfLb figcaption{color:#231f1b}
 html.oscuro #alModal{background:rgba(243,237,233,.62)}
 html.oscuro #alModal .al-phone{background:#eeeae7;box-shadow:0 18px 40px rgba(0,0,0,0.60)}
 html.oscuro #alModal .al-scr{background:#231f1b}
@@ -2927,7 +2961,7 @@ var CONFIG = {
 
 /* Versión del panel — SUBIR con cada modificación publicada (V17, V18, …).
    Se muestra al pie del menú lateral (id="verBadge"). */
-var PANEL_VERSION = "V78.1";
+var PANEL_VERSION = "V78.2";
 
 /* ===== Usuarios DEMO (ficticios — solo se usan sin endpoint; el acceso real
    se valida en el servidor contra la pestaña "Jefes" del Sheet) ===== */
@@ -8196,27 +8230,35 @@ function alrLectorCuerpo(a){
   return h.join("");
 }
 
-// Bloque del cargo. tecnicos=[{tipo,num,nombre,rol,ya}] · marcados={num:true} · listo: ya se firmó en este celular.
+// Bloque del cargo. tecnicos=[{tipo,num,nombre,rol,ya}] · marcados={num:true} (ya tiene su selfie) · listo: ya se firmó en este celular.
+// V78.2: cada técnico toca su nombre y se toma una SELFIE (sustento del cargo). op.selfies={num:"data:image/jpeg…"},
+// op.procesando=num (foto en proceso), op.corregir: ofrece volver a 1.6 si un dato está mal. op.fotos (comprobante)=[{url,nombre}].
 function alrCargoHtml(a, tecnicos, marcados, op){
   op=op||{};
+  var sf=op.selfies||{};
   if(op.listo){
+    var fotos=op.fotos||[];
     return '<div class="a-done"><div class="a-big">✓</div><h4>Cargo firmado</h4><p>'+alrEsc(op.resumen||"")+'</p>'+
-      (op.enCola?'<div class="a-cola">Sin señal: el cargo quedó guardado en este celular y se enviará solo cuando vuelva la conexión.</div>':'')+
+      (fotos.length?'<div class="a-sfs">'+fotos.map(function(f){ return '<figure><img src="'+alrEsc(f.url)+'" alt="Selfie de '+alrEsc(f.nombre)+'"><figcaption>'+alrEsc(f.nombre)+'</figcaption></figure>'; }).join("")+'</div>':'')+
+      (op.enCola?'<div class="a-cola">'+(op.sinGuardar?'Sin señal y sin espacio en el celular: <b>no cierres esta página</b> hasta que vuelva la conexión; el cargo se envía solo.':'Sin señal: el cargo y las selfies quedaron guardados en este celular y se enviarán solos cuando vuelva la conexión.')+'</div>':'')+
       '<div class="a-recid">'+(op.detalle||"")+'</div>'+
       '<button type="button" class="a-btn a-red" data-alr="volver">'+alrEsc(op.volverTxt||"Volver a la inspección")+'</button></div>';   // rojo, como el video
   }
   var pend=tecnicos.filter(function(t){ return !t.ya; }), n=pend.filter(function(t){ return marcados[t.num]; }).length, todos=!pend.length;
-  return '<h4>✍ Cargo de entrega</h4><div class="a-sub">'+alrEsc(todos?(op.subListo||"Ya firmaron:"):(op.sub||"Cada técnico toca su nombre:"))+'</div>'+
+  return '<h4>✍ Cargo de entrega con selfie</h4><div class="a-sub">'+alrEsc(todos?(op.subListo||"Ya firmaron:"):(op.sub||"Cada técnico toca su nombre y se toma una selfie:"))+'</div>'+
     tecnicos.map(function(t){
-      var on=t.ya||!!marcados[t.num];
+      var on=t.ya||!!marcados[t.num], foto=!t.ya && sf[t.num], esp=!t.ya && op.procesando===t.num;
       return '<button type="button" class="a-who'+(on?' on':'')+(t.ya?' a-ya':'')+'" data-alr-doc="'+alrEsc(t.num)+'"'+(t.ya?' disabled':'')+'>'+
-        '<div class="a-av">'+alrEsc(alrInicialesTec(t))+'</div><div class="a-nm"><b>'+alrEsc(alrNombreTec(t)||"(sin nombre)")+'</b><small>'+
-        alrEsc(alrDocCorto(t.tipo,t.num))+(t.ya?' · ya firmó esta alerta':'')+'</small></div><div class="a-ck">'+(on?'✓':'')+'</div></button>';
+        (foto?'<div class="a-av a-foto"><img src="'+alrEsc(foto)+'" alt=""></div>':'<div class="a-av">'+alrEsc(alrInicialesTec(t))+'</div>')+
+        '<div class="a-nm"><b>'+alrEsc(alrNombreTec(t)||"(sin nombre)")+'</b><small>'+alrEsc(alrDocCorto(t.tipo,t.num))+
+        (t.ya?' · ya firmó esta alerta':(esp?' · preparando la foto…':(on?' · selfie lista ✓ · toca para repetirla':' · toca aquí para tu selfie')))+'</small></div>'+
+        (t.ya?'<div class="a-ck">✓</div>':'<div class="a-cam'+(on?' on':'')+(esp?' wait':'')+'" aria-hidden="true">'+(esp?'…':(on?'✓':'📷'))+'</div>')+'</button>';
     }).join("")+
     (todos ? '<div class="a-okya">✓ '+(tecnicos.length?'Todos ya firmaron el cargo de esta alerta.':'El cargo de esta alerta ya está firmado.')+'</div>'+
       '<button type="button" class="a-btn a-dark" data-alr="volver">Volver a la inspección</button>' :
-    '<div class="a-decl">Al marcar, declaro que leí y entendí esta alerta y sus recomendaciones de SST.</div>'+
-    '<button type="button" class="a-btn a-green" data-alr="firmar"'+(n<pend.length||!pend.length?' disabled':'')+'>Firmar cargo ('+n+' de '+pend.length+')'+(n===pend.length&&pend.length?' ✓':'')+'</button>');
+    '<div class="a-decl">Con su selfie, cada técnico declara que leyó y entendió esta alerta y sus recomendaciones de SST. La foto se guarda solo como sustento del cargo para SSOMA.</div>'+
+    '<button type="button" class="a-btn a-green" data-alr="firmar"'+(n<pend.length||!pend.length?' disabled':'')+'>Firmar cargo ('+n+' de '+pend.length+' selfies)'+(n===pend.length&&pend.length?' ✓':'')+'</button>'+
+    (op.corregir?'<button type="button" class="a-fix" data-alr="corregir">¿Falta alguien o un dato de 1.6 está mal? Corregir la identificación</button>':''));
 }
 
 // Eventos internos del lector (relato, carrusel, foto ampliada). Se llama tras pintar.
@@ -8621,12 +8663,16 @@ function alrLeerReporte(file, avance){
    · Historial: todas las alertas del alcance del usuario.
    · V78.1: la pestaña nace OCULTA. Aparece solo si el servidor dice que el módulo está
      activo, o para SSOMA en modo prueba (?alertas=prueba). SSOMA lo activa u oculta aquí.
+   · V78.2: todas las alertas son obligatorias y cada técnico firma con su SELFIE. Las selfies
+     son privadas: se piden al servidor con la sesión (alertas&selfies=…) y se ven aquí, en
+     «Últimos cargos firmados». El CSV indica si cada cargo tiene selfie.
    Usa del panel: APP, CONFIG, apiPost, tieneEndpoint, sesionExpirada, toast, esc, norm,
    fechaISO, SEP, AREAS_DIV, parentArea, divName, metaCuadrillas, cargarMetasCuadrillas,
    esDivRotativa, cuadRetiradaEn, numCuadrilla, porNumero, unidadesIndividualesEnAlcance,
    padronVigente, padDni, esAreaPersona, divEnAlcanceCob, areaIndividualEnAlcance, colorPct.
    ===================================================================== */
-var AL={ datos:null, cargando:false, t:0, escena:"", sel:"", bor:null, conf:"", ext:"", init:false, prevT:null, publicando:false, cambiando:false, sondeo:0 };
+var AL={ datos:null, cargando:false, t:0, escena:"", sel:"", bor:null, conf:"", ext:"", init:false, prevT:null, publicando:false, cambiando:false, sondeo:0,
+  sf:{}, sfPed:{}, sfVer:"", feedN:8 };   // V78.2: selfies ya traídas (id → foto; "" = no se pudo), pedidas, grupo abierto y cuántos grupos se ven
 var AL_TIPOS=["Incidente","Incidente peligroso","Accidente de trabajo","Accidente incapacitante","Accidente mortal"];
 var AL_AREAS=["INSPECCIÓN Y DISEÑO","MANTENIMIENTO","NETWORKING","PLANTA EXTERNA"];
 var AL_AREA_TXT={"INSPECCIÓN Y DISEÑO":"Inspección y Diseño","MANTENIMIENTO":"Mantenimiento","NETWORKING":"Networking","PLANTA EXTERNA":"Planta Externa"};
@@ -8723,7 +8769,7 @@ function alPintarModulo(){
   var h;
   if(AL.conf==="mod-activar"){
     var reales=((AL.datos && AL.datos.alertas) || []).filter(function(a){ return !a.prueba && alEstado(a)==="vigente"; }).length;
-    h='<div class="al-mtx"><b>¿Activar Alertas SSOMA para todos?</b> Los jefes verán esta pestaña y el link de inspección mostrará a los técnicos las alertas vigentes de su área para que firmen el cargo (las obligatorias no dejan enviar la inspección sin el cargo). '+
+    h='<div class="al-mtx"><b>¿Activar Alertas SSOMA para todos?</b> Los jefes verán esta pestaña y el link de inspección mostrará a los técnicos las alertas vigentes de su área para que la lean en ese momento y cada técnico firme el cargo con su selfie (sin eso no pueden seguir con la inspección). '+
       (reales?'<b>Hay '+reales+(reales===1?' alerta real vigente':' alertas reales vigentes')+'</b>: saldrán de inmediato.':'Hoy no hay alertas reales vigentes: los técnicos no verán nada hasta que publiques una.')+
       ' Las alertas de prueba siguen siendo de prueba.</div><button type="button" class="al-btn on" data-al-act="mod-activar-ok"'+dis+'>'+(AL.cambiando?'Activando…':'Sí, activar')+'</button><button type="button" class="al-btn" data-al-act="cancelar"'+dis+'>Cancelar</button>';
   } else if(AL.conf==="mod-ocultar"){
@@ -8868,7 +8914,7 @@ function alPintarSeg(){
     return '<button type="button" class="al-chip'+(x.id===a.id?' sel dk':'')+'" data-al-sel="'+esc(x.id)+'">'+(x.prueba?'PRUEBA · ':'')+'N.° '+esc(x.numero||"—")+' · '+esc(String(x.titulo).slice(0,38))+(x.titulo.length>38?'…':'')+'</button>'; }).join("")+'</div>');
   var est=alEstado(a), cob=alCobertura(a), puede=alPuedePublicar();
   h.push('<div class="al-card"><div class="al-ahead">'+(a.lamina?'<img src="'+esc(a.lamina)+'" alt="Lámina del reporte" data-al-act="ver" data-id="'+esc(a.id)+'" title="Ver la alerta como la ve el técnico">':'')+
-    '<div style="flex:1;min-width:0">'+alTipoTag(a.tipo)+' '+alEstadoTag(a)+(a.obligatoria?' <span class="al-tag r">Obligatoria</span>':' <span class="al-tag n">Informativa</span>')+alPruebaTag(a)+
+    '<div style="flex:1;min-width:0">'+alTipoTag(a.tipo)+' '+alEstadoTag(a)+' <span class="al-tag r" title="Se lee y se firma en ese momento, con la selfie de cada técnico">Obligatoria · con selfie</span>'+alPruebaTag(a)+
     '<h2>N.° '+esc(a.numero||"—")+' · '+esc(a.titulo)+'</h2>'+
     '<div class="al-muted">Publicada el '+esc(alrSelloCorto(a.creada_en))+(a.creada_por?' por '+esc(a.creada_por):'')+' · en el link de inspección del '+esc(alrDiaCorto(a.vig_desde))+' al '+esc(alrDiaCorto(a.vig_hasta))+
     ' · Para: '+esc(alAreasTxt(a.areas))+(a.actualizada_en?' · cambiada el '+esc(alrSelloCorto(a.actualizada_en))+(a.actualizada_por?' por '+esc(a.actualizada_por):''):'')+'</div></div>'+
@@ -8878,11 +8924,11 @@ function alPintarSeg(){
     (puede?(est==="retirada"?'<button type="button" class="al-btn" data-al-act="reactivar" data-id="'+esc(a.id)+'">↺ Reactivar</button>'
       :'<button type="button" class="al-btn" data-al-act="extender" data-id="'+esc(a.id)+'">📅 Cambiar vigencia</button><button type="button" class="al-btn bad" data-al-act="retirar" data-id="'+esc(a.id)+'">Retirar</button>'):'')+
     '</div></div>'+alInline(a)+'</div>');
-  var kpct=cob.pct==null?'—':cob.pct+'%';
+  var kpct=cob.pct==null?'—':cob.pct+'%', sinSf=alCargosDe(a).filter(function(c){ return !c.selfie_id; }).length;
   h.push('<div class="al-kp">'+
     '<div class="al-card"><b style="color:'+(cob.pct==null?'var(--muted)':colorPct(cob.pct))+'">'+kpct+'</b><span>avance del cargo'+(cob.perN?' (cuadrillas y personas)':'')+'</span></div>'+
     '<div class="al-card"><b>'+cob.cuX+' <small>/ '+cob.cuN+'</small></b><span>cuadrillas firmaron'+(cob.perN?' · personas '+cob.perX+' / '+cob.perN:'')+'</span></div>'+
-    '<div class="al-card"><b>'+cob.tecnicos+'</b><span>técnicos con cargo (DNI)</span></div>'+
+    '<div class="al-card"><b>'+cob.tecnicos+'</b><span>técnicos con cargo (DNI)'+(sinSf?' · <em class="al-sinsf">'+sinSf+' sin selfie</em>':'')+'</span></div>'+
     '<div class="al-card"><b style="color:'+(cob.pendientes?'var(--bad)':'var(--ok)')+'">'+cob.pendientes+'</b><span>'+(cob.perN?'cuadrillas y personas pendientes':'cuadrillas pendientes')+'</span></div></div>');
   var filas=cob.filas.map(function(f){
     var pct=f.n?Math.round(Math.min(f.x,f.n)*100/f.n):null;
@@ -8905,8 +8951,12 @@ function alPintarSeg(){
       :'<div class="al-muted">Ninguna división de tu alcance recibe esta alerta.</div>')+
     '<div class="al-muted" style="font-size:12px;margin-top:10px">Una cuadrilla cuenta cuando al menos uno de sus técnicos firmó. El control es por DNI: quien ya firmó no vuelve a ver la alerta, aunque cambie de cuadrilla.</div></div>'+
     '<div class="al-card al-feed"><h3>Últimos cargos firmados</h3>'+(feed.length?feed.map(function(g){
+      var sf=g.items.filter(function(c){ return c.selfie_id; }).length, ab=AL.sfVer===g.k;
       return '<div class="al-hrow"><span class="al-tm">'+esc(alHora(g.t))+'</span><span style="flex:1;min-width:0"><b>'+(g.cu?'CU '+esc(g.cu):'Individual')+'</b> · '+esc(divName(g.area)||g.area)+
-        '<br><span class="al-muted">'+g.n+(g.n===1?' técnico':' técnicos')+'</span></span></div>'; }).join("")
+        '<br><span class="al-muted">'+g.n+(g.n===1?' técnico':' técnicos')+(sf<g.n?' · <em class="al-sinsf">'+(g.n-sf)+' sin selfie</em>':'')+'</span></span>'+
+        (sf?'<button type="button" class="al-btn sm'+(ab?' on':'')+'" data-al-act="selfies" data-k="'+esc(g.k)+'" aria-expanded="'+ab+'">'+(ab?'Ocultar':'📷 Selfies ('+sf+')')+'</button>':'')+'</div>'+
+        (ab?alSelfiesHtml(g.items):''); }).join("")+
+      (feed.hay>feed.length?'<button type="button" class="al-btn sm" data-al-act="feed-mas" style="margin-top:8px">Ver más ('+(feed.hay-feed.length)+')</button>':'')
       :'<div class="al-muted">Aún nadie firmó esta alerta.</div>')+'</div></div>');
   el.innerHTML=h.join("");
 }
@@ -8926,10 +8976,50 @@ function alFeed(a){
   var gr={}, orden=[];
   alCargosDe(a).slice().sort(function(x,y){ return String(y.registrado_en).localeCompare(String(x.registrado_en)); }).forEach(function(c){
     var k=c.area+"|"+c.cuadrilla+"|"+String(c.firmado_en||c.registrado_en).slice(0,16);
-    if(!gr[k]){ gr[k]={ t:c.firmado_en||c.registrado_en, area:c.area, cu:numCuadrilla(c.cuadrilla), n:0 }; orden.push(gr[k]); }
-    gr[k].n++;
+    if(!gr[k]){ gr[k]={ k:k, t:c.firmado_en||c.registrado_en, area:c.area, cu:numCuadrilla(c.cuadrilla), n:0, items:[] }; orden.push(gr[k]); }
+    gr[k].n++; gr[k].items.push(c);
   });
-  return orden.slice(0,8);
+  var ver=orden.slice(0, AL.feedN||8); ver.hay=orden.length;
+  return ver;
+}
+/* ---------- selfies del cargo (V78.2): privadas, se piden con la sesión ---------- */
+function alSelfiesHtml(items){
+  var falta=[];
+  var h=items.map(function(c){
+    var u=c.selfie_id?AL.sf[c.selfie_id]:"";
+    if(c.selfie_id && u==null) falta.push(c.selfie_id);
+    var foto=!c.selfie_id?'<span class="al-sfx">Sin selfie</span>'
+      :(u?'<img src="'+esc(u)+'" alt="Selfie de '+esc(c.nombre)+'" data-al-act="sf-ver" data-sf="'+esc(c.selfie_id)+'" data-nm="'+esc(c.nombre)+'" title="Ver en grande">'
+      :'<span class="al-sfx">'+(u===""?'No se pudo cargar':'Cargando…')+'</span>');
+    return '<figure class="al-sf'+(c.selfie_id?'':' no')+'">'+foto+'<figcaption>'+esc(c.nombre||"")+'<br><span class="al-muted">'+esc(c.doc_tipo||"DNI")+' ••••'+esc(String(c.doc_num||"").slice(-4))+' · '+esc(alHora(c.firmado_en||c.registrado_en))+'</span></figcaption></figure>';
+  }).join("");
+  if(falta.length) setTimeout(function(){ alPedirSelfies(falta); }, 0);
+  return '<div class="al-sfs">'+h+'</div>';
+}
+function alPedirSelfies(ids){
+  ids=ids.filter(function(id){ return !AL.sfPed[id] && AL.sf[id]==null; }).slice(0,12);
+  if(!ids.length || !tieneEndpoint() || !APP.token) return;
+  ids.forEach(function(id){ AL.sfPed[id]=1; });
+  var tok=APP.token, fin=function(s){
+    ids.forEach(function(id){ AL.sf[id]=(s && s[id])||""; delete AL.sfPed[id]; });
+    if(vistaActual()==="alertas" && AL.escena==="seg") alPintarSeg();
+  };
+  fetch(CONFIG.ENDPOINT_URL+(CONFIG.ENDPOINT_URL.indexOf("?")>=0?"&":"?")+"action=alertas&token="+encodeURIComponent(tok)+"&selfies="+ids.join(",")+(alModoPrueba()?"&prueba=1":""))
+    .then(function(r){ return r.json(); }).then(function(j){
+      if(tok!==APP.token) return;
+      if(j && j.error==="sesion_invalida"){ sesionExpirada(); return; }
+      fin(j && j.ok ? j.selfies : null);
+    }).catch(function(){ fin(null); });
+}
+function alVerSelfie(id, nombre){
+  var u=AL.sf[id]; if(!u) return;
+  var m=document.getElementById("alSfLb");
+  if(!m){ m=document.createElement("div"); m.id="alSfLb"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); document.body.appendChild(m);
+    var cerrar=function(){ m.classList.remove("on"); m.innerHTML=""; };
+    m.addEventListener("click", cerrar);
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape" && m.classList.contains("on")) cerrar(); }); }
+  m.innerHTML='<figure><img src="'+esc(u)+'" alt="Selfie de '+esc(nombre)+'"><figcaption>'+esc(nombre)+' · toca para cerrar</figcaption></figure>';
+  m.classList.add("on");
 }
 function alPintarHist(){
   var el=document.getElementById("al-hist"); if(!el || alSinDatos(el)) return;
@@ -9055,14 +9145,14 @@ function alPintarRevision(el){
     '<div class="al-opt"><span class="al-k">Vigencia</span><div><div class="al-vig"><input type="date" class="al-in" data-al-vig="desde" value="'+esc(b.vig_desde)+'" min="'+alHoy()+'"> → <input type="date" class="al-in" data-al-vig="hasta" value="'+esc(b.vig_hasta)+'" min="'+esc(b.vig_desde)+'">'+
       '<span class="al-tag '+(nd>0&&nd<=61?'g':'r')+'">'+(nd>0?nd+(nd===1?' día':' días'):'revisa las fechas')+'</span></div>'+
       '<div class="al-chips" style="margin-top:6px">'+[7,15,30].map(function(d){ return '<button type="button" class="al-chip'+(nd===d?' sel dk':'')+'" data-al-dias="'+d+'">'+d+' días</button>'; }).join("")+'</div></div></div>'+
-    '<div class="al-opt"><button type="button" class="al-tg'+(b.obligatoria?' on':'')+'" data-al-tg="obligatoria" aria-label="Obligatoria"></button><div><b>Obligatoria para enviar la inspección</b><small>El formulario no se envía hasta que todos los técnicos de 1.6 firmen. Si no hay señal para consultar, no se bloquea.</small></div></div>'+
+    '<div class="al-opt"><span class="al-k">Cargo</span><div><b>Obligatorio, en ese momento y con selfie</b><small>Al completar 1.1, 1.4 y 1.6 la alerta se abre sola: la leen ahí mismo y cada técnico firma con su selfie. Sin eso no pueden seguir con la inspección (si no hay señal para consultar, no se bloquea). Las selfies quedan privadas: solo las ven SSOMA y el jefe del área.</small></div></div>'+
     '<div class="al-opt"><button type="button" class="al-tg'+(b.publicarPdf?' on':'')+'" data-al-tg="publicarPdf" aria-label="PDF original"'+(b.pdf?'':' disabled')+'></button><div><b>Mostrar «Ver el PDF original»</b><small>'+(b.pdf?'Enlace al PDF tal cual y su miniatura. Apágalo si el PDF trae nombres o datos personales.':'No hay PDF: se publica solo la alerta.')+'</small></div></div>'+
     '<div class="al-opt"><span class="al-k">Para</span><div><div class="al-chips">'+
       '<button type="button" class="al-chip'+(b.areas.indexOf("*")>=0?' sel dk':'')+'" data-al-area="*">Todas las áreas</button>'+
       AL_AREAS.map(function(g){ return '<button type="button" class="al-chip'+(b.areas.indexOf(g)>=0?' sel dk':'')+'" data-al-area="'+esc(g)+'">'+esc(AL_AREA_TXT[g])+'</button>'; }).join("")+
     '</div><small style="display:block;color:var(--muted);font-size:12.5px;margin-top:6px">Aparece en el link de inspección cuando la cuadrilla completa 1.1, 1.4 y 1.6. El control es por DNI: quien ya firmó no la vuelve a ver, aunque cambie de cuadrilla.</small></div></div></div>');
   var err=alValidarBorrador();
-  h.push('<div class="al-acts">'+(AL.conf==="publicar" && !err?'<span class="al-conf">Se publicará '+(alPublicaPrueba()?'<b>DE PRUEBA</b> · ':'')+'<b>'+esc(alAreasTxt(b.areas.indexOf("*")>=0?"*":b.areas.join("|")))+'</b> del '+esc(alrDiaCorto(b.vig_desde))+' al '+esc(alrDiaCorto(b.vig_hasta))+(b.obligatoria?', obligatoria':'')+'. ¿Confirmas?</span>'+
+  h.push('<div class="al-acts">'+(AL.conf==="publicar" && !err?'<span class="al-conf">Se publicará '+(alPublicaPrueba()?'<b>DE PRUEBA</b> · ':'')+'<b>'+esc(alAreasTxt(b.areas.indexOf("*")>=0?"*":b.areas.join("|")))+'</b> del '+esc(alrDiaCorto(b.vig_desde))+' al '+esc(alrDiaCorto(b.vig_hasta))+', con lectura y cargo con selfie obligatorios. ¿Confirmas?</span>'+
       '<button type="button" class="al-btn" data-al-act="cancelar">Volver</button><button type="button" class="al-btn on" data-al-act="publicar-ok"'+(AL.publicando?' disabled':'')+'>'+(AL.publicando?'Publicando…':'Confirmar y publicar')+'</button>'
     :(err?'<span class="al-conf al-muted" id="alErrPub">Falta: '+esc(err)+'</span>':'<span class="al-conf al-muted" id="alErrPub"></span>')+'<button type="button" class="al-btn" data-al-act="descartar">Descartar</button><button type="button" class="al-btn on" data-al-act="publicar"'+(err?' disabled':'')+'>Publicar alerta</button>')+'</div>');
   el.innerHTML=h.join("");
@@ -9085,7 +9175,7 @@ function alAlertaDeBorrador(){
   for(var k in c) a[k]=String(c[k]==null?"":c[k]).trim();
   a.descripcion=String(c.descripcion||"");
   a.recomendaciones=b.recs.filter(function(r){ return String(r.x).trim().length>=5; }).map(function(r){ return { t:String(r.t||"").trim(), x:String(r.x).trim() }; });
-  a.vig_desde=b.vig_desde; a.vig_hasta=b.vig_hasta; a.obligatoria=!!b.obligatoria;
+  a.vig_desde=b.vig_desde; a.vig_hasta=b.vig_hasta; a.obligatoria=true;   // V78.2: todas obligatorias
   a.areas=b.areas.indexOf("*")>=0?["*"]:b.areas.slice();
   return a;
 }
@@ -9110,7 +9200,7 @@ function alPreview(){
   var ej=[{ tipo:"DNI", num:"00000000", nombre:"Técnico 1 de la cuadrilla" },{ tipo:"DNI", num:"00000000", nombre:"Técnico 2 de la cuadrilla" }];
   var doc=alIframe(box, "Vista previa de la alerta");
   doc.body.innerHTML='<div class="alr-rd"><div class="a-top"><button type="button" tabindex="-1">←</button><div class="a-t"><b>Alerta SSOMA N.° '+esc(a.numero||"—")+'</b><span>Vigente hasta el '+esc(alrDiaCorto(a.vig_hasta))+' · lectura 1 min</span></div></div>'+
-    '<div class="a-in">'+alrLectorCuerpo(a)+'<div class="a-cargo">'+alrCargoHtml(a, ej, {}, { sub:"Ejemplo: cada técnico de la cuadrilla toca su nombre y firma." })+'</div></div></div>';
+    '<div class="a-in">'+alrLectorCuerpo(a)+'<div class="a-cargo">'+alrCargoHtml(a, ej, {}, { sub:"Ejemplo: cada técnico de la cuadrilla toca su nombre y se toma una selfie." })+'</div></div></div>';
   alrLectorEventos(doc.body);
   var bt=doc.querySelectorAll(".a-cargo button, .a-top button"); for(var i=0;i<bt.length;i++) bt[i].disabled=true;
 }
@@ -9161,8 +9251,8 @@ function alActualizar(id, cambios, ok){
 function alCsv(a){
   var cs=alCargosDe(a).slice().sort(function(x,y){ return String(x.area).localeCompare(String(y.area)) || (+x.cuadrilla||0)-(+y.cuadrilla||0) || String(x.nombre).localeCompare(String(y.nombre)); });
   var q=function(s){ s=String(s==null?"":s); if(/^[=+\-@]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
-  var filas=[["N° alerta","Título","Área","División","Cuadrilla","Documento","Número","Apellidos y nombres","Firmado en","Registrado en"]].concat(cs.map(function(c){
-    return [a.numero, a.titulo, parentArea(c.area), divName(c.area), c.cuadrilla?("CU "+c.cuadrilla):"Individual", c.doc_tipo, c.doc_num, c.nombre, String(c.firmado_en).replace("T"," ").slice(0,16), String(c.registrado_en).replace("T"," ").slice(0,16)];
+  var filas=[["N° alerta","Título","Área","División","Cuadrilla","Documento","Número","Apellidos y nombres","Firmado en","Registrado en","Selfie","Selfie (enlace privado en Drive)"]].concat(cs.map(function(c){
+    return [a.numero, a.titulo, parentArea(c.area), divName(c.area), c.cuadrilla?("CU "+c.cuadrilla):"Individual", c.doc_tipo, c.doc_num, c.nombre, String(c.firmado_en).replace("T"," ").slice(0,16), String(c.registrado_en).replace("T"," ").slice(0,16), c.selfie_id?"Sí":"No", c.selfie_id?"https://drive.google.com/file/d/"+c.selfie_id+"/view":""];
   }));
   var txt="\uFEFF"+filas.map(function(f){ return f.map(q).join(";"); }).join("\r\n");
   var url=URL.createObjectURL(new Blob([txt],{ type:"text/csv;charset=utf-8" })), l=document.createElement("a");
@@ -9179,7 +9269,7 @@ function alRecordatorio(a){
   });
   var txt=(a.prueba?"[PRUEBA] ":"")+"*Alerta SSOMA N.° "+(a.numero||"—")+"* · "+a.titulo+"\n"+
     "Vigente hasta el "+alrDiaCorto(a.vig_hasta)+". Aún falta el cargo de entrega de:\n"+lin.join("\n")+"\n\n"+
-    "La alerta aparece en el link de inspección SEG-F-010 al completar 1.1, 1.4 y 1.6: cada técnico la lee y firma su cargo en el celular.";
+    "La alerta aparece en el link de inspección SEG-F-010 al completar 1.1, 1.4 y 1.6: la leen en ese momento y cada técnico firma el cargo con su selfie en el celular.";
   alCopiar(txt, "Recordatorio copiado: pégalo en el grupo de WhatsApp.");
 }
 function alCopiar(txt, ok){
@@ -9268,6 +9358,9 @@ function alInit(){
     else if(act==="cancelar"){ AL.conf=""; AL.ext=""; alPintar(); }
     else if(act==="ver" && a) alVerAlerta(a);
     else if(act==="csv" && a) alCsv(a);
+    else if(act==="selfies"){ var gk=t.getAttribute("data-k"); AL.sfVer=AL.sfVer===gk?"":gk; Object.keys(AL.sf).forEach(function(x){ if(AL.sf[x]==="") delete AL.sf[x]; }); alPintarSeg(); }
+    else if(act==="sf-ver") alVerSelfie(t.getAttribute("data-sf"), t.getAttribute("data-nm")||"");
+    else if(act==="feed-mas"){ AL.feedN=(AL.feedN||8)+10; alPintarSeg(); }
     else if(act==="recordar" && a) alRecordatorio(a);
     else if(act==="retirar" && a){ AL.conf="retirar:"+a.id; AL.ext=""; alPintar(); }
     else if(act==="retirar-ok" && a) alActualizar(a.id, { estado:"retirada" }, "Alerta retirada: ya no sale en el link de inspección.");
