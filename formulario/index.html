@@ -155,6 +155,168 @@
   .flash{animation:flash 1.8s ease}
   @keyframes flash{0%,45%{box-shadow:0 0 0 4px #fbbf24}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}
 </style>
+<style id="v78-alertas-css">
+  /* ===== V78 · Alertas SSOMA en el formulario (franja, hoja inferior y tarjeta del cargo) ===== */
+  .alr-strip{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 10px 9px 12px;border-radius:12px;background:#1f1c1a;color:#fff;font-size:12.5px;line-height:1.3;cursor:pointer}
+  .alr-strip[hidden]{display:none}
+  .alr-strip .alr-dot{width:10px;height:10px;border-radius:50%;background:#e31b23;flex:none;box-shadow:0 0 0 0 rgba(227,27,35,.6);animation:alrPulso 1.6s infinite}
+  .alr-strip .alr-tx{flex:1;min-width:0}
+  .alr-strip .alr-tx b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .alr-strip button{border:0;border-radius:9px;background:#ffc20e;color:#1f1c1a;font-weight:800;font-size:12.5px;padding:8px 12px;cursor:pointer;flex:none}
+  .alr-strip.ok,.alr-strip.busca{background:#ecfdf3;color:#166534;border:1px solid #bbf7d0}   /* V78.1: como el video */
+  .alr-strip.ok .alr-dot,.alr-strip.busca .alr-dot{background:#16a34a;animation:none;box-shadow:none}
+  .alr-strip.ok button{background:#fff;color:#166534;border:1px solid #bbf7d0;border-radius:999px;padding:6px 14px}
+  .alr-strip.busca{cursor:default}
+  .alr-strip.busca .alr-tx b,.alr-strip.ok .alr-tx b{white-space:normal}
+  .alr-strip.busca .alr-tx b{font-weight:700}
+  @keyframes alrPulso{0%{box-shadow:0 0 0 0 rgba(227,27,35,.6)}70%{box-shadow:0 0 0 9px rgba(227,27,35,0)}100%{box-shadow:0 0 0 0 rgba(227,27,35,0)}}
+  .alr-ov{position:fixed;inset:0;z-index:100;background:rgba(15,12,10,.62);display:none;align-items:flex-end;justify-content:center}
+  .alr-ov.on{display:flex}
+  .alr-sh{background:#fff;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;animation:alrSube .3s cubic-bezier(.2,.8,.2,1)}
+  @keyframes alrSube{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .alr-sh .alr-ph{height:200px;background:#1f1c1a 50% 35%/cover no-repeat;position:relative}
+  .alr-sh .alr-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.78))}
+  .alr-sh .alr-ph.sin{height:170px}
+  .alr-sh .alr-ph.sin::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(135deg,#ffc20e 0 12px,#111 12px 24px)}
+  .alr-sh .alr-grab{width:40px;height:4px;border-radius:9px;background:rgba(255,255,255,.7);position:absolute;left:50%;top:7px;transform:translateX(-50%);z-index:2}
+  .alr-sh .alr-lbl{position:absolute;left:14px;right:14px;top:16px;z-index:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .alr-sh .alr-lbl .alr-pill{padding:5px 10px;letter-spacing:.04em;text-transform:uppercase}
+  .alr-sh .alr-ph h3{position:absolute;left:16px;right:16px;bottom:12px;z-index:1;margin:0;color:#fff;font-size:21px;line-height:1.15;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .alr-pill{display:inline-block;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;background:#fff;color:#1f1c1a;position:relative}
+  .alr-pill.r{background:#e31b23;color:#fff}
+  .alr-pill.a{background:#ffc20e;color:#1f1c1a}
+  .alr-pill.n{background:rgba(0,0,0,.6);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .alr-pill.pr{background:#efe9fb;color:#5b3fb3}   /* V78.1: alerta de prueba */
+  .alr-sh .alr-bd{padding:14px 16px 18px}
+  .alr-sh .alr-meta{font-size:12.5px;color:#64748b;display:flex;flex-wrap:wrap;gap:4px 12px}
+  .alr-sh .alr-les{margin:12px 0 14px;font-size:15.5px;line-height:1.4;color:#1e293b}
+  .alr-sh .alr-crew{margin:10px 0 12px;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;background:#f8fafc}
+  .alr-sh .alr-ct{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+  .alr-sh .alr-cr{font-size:14px;margin:3px 0 8px;color:#1e293b}
+  .alr-sh .alr-cr b{font-size:15px}
+  .alr-sh .alr-av{display:flex;align-items:center}
+  .alr-sh .alr-av i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#e0f2fe;color:#0c4a6e;border:2px solid #fff;display:grid;place-items:center;font-size:11px;font-weight:800;margin-right:-6px}
+  .alr-sh .alr-av span{margin-left:14px;font-size:12.5px;color:#334155;font-weight:600}
+  .alr-sh .alr-src{font-size:11px;color:#16a34a;font-weight:700;margin-top:6px}
+  .alr-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;cursor:pointer}
+  .alr-b.red{background:#e31b23;color:#fff;box-shadow:0 6px 18px rgba(227,27,35,.28)}
+  .alr-b.ghost{background:transparent;color:#64748b;font-weight:600;font-size:14px;padding:12px}
+  .alr-sh small{display:block;text-align:center;color:#64748b;font-size:11.5px;margin-top:2px;line-height:1.35}
+  #alrCard{margin:14px 0}
+  #alrCard:empty{display:none}
+  .alr-card{background:#fff;border:1px solid var(--line);border-left:5px solid #e31b23;border-radius:16px;box-shadow:var(--shadow);padding:14px 16px}
+  .alr-card.ok{border-left-color:var(--ok)}
+  .alr-card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .alr-card .alr-it{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+  .alr-card .alr-it:first-of-type{border-top:0}
+  .alr-card .alr-it .alr-t{flex:1;min-width:0}
+  .alr-card .alr-it .alr-t b{display:block;font-size:13.5px}
+  .alr-card .alr-it .alr-t span{color:var(--muted);font-size:12px}
+  .alr-card .alr-st{font-weight:800;font-size:12px;white-space:nowrap}
+  .alr-card .alr-st.pend{color:var(--bad)}
+  .alr-card .alr-st.ok{color:var(--ok)}
+  .alr-card .alr-st.cola{color:var(--warn)}
+  .alr-card button{border:0;border-radius:10px;background:#e31b23;color:#fff;font-weight:800;font-size:12.5px;padding:9px 12px;cursor:pointer;flex:none}
+  .alr-card .alr-nota{font-size:12px;color:var(--muted);margin-top:8px}
+  .alr-rd .a-msg{font-size:13px;border-radius:10px;padding:9px 11px;margin:0 0 10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+  /* V78.1 · modo prueba (?alertas=prueba): aviso fijo arriba */
+  .alr-prueba{margin:10px 0 0;padding:7px 10px;border-radius:10px;border:1px dashed #a58be0;background:#f6f2fe;color:#4b3394;font-size:12px;font-weight:700;line-height:1.35}
+/* ===== V78 · LECTOR DE LA ALERTA SSOMA (mismo diseño en el formulario y en la vista previa del panel) =====
+   Todo cuelga de .alr-rd y las clases internas empiezan con «a-» para no chocar con los estilos de la página. */
+.alr-rd{--a-dark:#1f1c1a;--a-red:#e31b23;--a-yellow:#ffc20e;--a-gray:#4b4f54;--a-green:#1f7a3a;--a-blue:#4a86c8;--a-ok:#16a34a;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c1917;background:#fff;text-align:left;line-height:normal;letter-spacing:normal}
+.alr-rd *{box-sizing:border-box}
+.alr-rd button{font:inherit;cursor:pointer}
+.alr-rd.alr-fijo{position:fixed;top:0;right:0;bottom:0;left:0;z-index:120;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s}
+.alr-rd.alr-fijo.on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.alr-rd .a-top{position:sticky;top:0;z-index:5;background:var(--a-dark);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.alr-rd .a-top button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:10px;width:38px;height:38px;display:grid;place-items:center;flex:none;font-size:18px}
+.alr-rd .a-top .a-t{flex:1;min-width:0}
+.alr-rd .a-top .a-t b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alr-rd .a-top .a-t span{font-size:11px;color:#cfc8c1}
+.alr-rd .a-prog{position:absolute;left:0;bottom:0;height:3px;background:var(--a-yellow);width:0;transition:width .1s}
+.alr-rd .a-in{max-width:480px;margin:0 auto}
+.alr-rd .a-caution{height:10px;background:repeating-linear-gradient(135deg,var(--a-yellow) 0 14px,#111 14px 28px)}
+.alr-rd .a-hero{background:var(--a-dark);color:#fff;padding:16px 16px 18px}
+.alr-rd .a-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.alr-rd .a-brand i{flex:none;display:block;width:50px;height:34px;border-radius:8px;background:#fff url(data:image/png;base64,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) center/100% 100% no-repeat}
+.alr-rd .a-brand span{font-size:11px;color:#cfc8c1;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.alr-rd .a-k{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--a-yellow);text-transform:uppercase}
+.alr-rd .a-hero h2{margin:6px 0 10px;font-size:24px;line-height:1.14;font-weight:800;color:#fff}
+.alr-rd .a-slog{font-size:13px;color:#e5e0da}
+.alr-rd .a-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px;background:#f4f2ef}
+.alr-rd .a-kpis div{border-radius:10px;padding:8px 4px;text-align:center;color:#fff;background:var(--a-gray)}
+.alr-rd .a-kpis div b{display:block;font-size:22px;line-height:1;font-weight:800}
+.alr-rd .a-kpis div span{display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-top:3px;opacity:.95}
+.alr-rd .a-kpis .a-y{background:var(--a-yellow);color:#1f1c1a}
+.alr-rd .a-kpis .a-r{background:var(--a-red)}
+.alr-rd .a-sec{padding:18px 16px 4px}
+.alr-rd .a-sec h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#57534e}
+.alr-rd .a-sec h4 i{font-style:normal;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:12px}
+.alr-rd .a-sec h4 i.a-i1{background:#f4a51c}.alr-rd .a-sec h4 i.a-i2{background:#6b8e23}.alr-rd .a-sec h4 i.a-i3{background:#4a86c8}.alr-rd .a-sec h4 i.a-i4{background:#b3332e}
+.alr-rd .a-ficha{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.alr-rd .a-ficha div{border:1px solid #ece7e1;border-radius:12px;padding:10px 11px;background:#fffdfb;min-width:0}
+.alr-rd .a-ficha .a-w{grid-column:1/-1}
+.alr-rd .a-ficha small{display:block;font-size:11px;color:#8a817a;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.alr-rd .a-ficha b{display:block;font-size:15px;margin-top:3px;line-height:1.25;overflow-wrap:anywhere}
+.alr-rd .a-ficha .a-dx{background:#fff4f4;border-color:#fecaca}
+.alr-rd .a-ficha .a-dx b{color:#b91c1c}
+.alr-rd .a-car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;margin:0 -16px}
+.alr-rd .a-car::-webkit-scrollbar{display:none}
+.alr-rd .a-car figure{margin:0;flex:0 0 86%;scroll-snap-align:center;position:relative;border-radius:14px;overflow:hidden;background:#ddd;aspect-ratio:4/3.3}
+.alr-rd .a-car.a-uno figure{flex-basis:100%}
+.alr-rd .a-car img{width:100%;height:100%;object-fit:cover;display:block}
+.alr-rd .a-car figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
+.alr-rd .a-zoom{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:4px 8px;border-radius:999px}
+.alr-rd .a-dots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
+.alr-rd .a-dots i{width:7px;height:7px;border-radius:50%;background:#d6d0c9}
+.alr-rd .a-dots i.on{background:#1f1c1a;width:18px;border-radius:9px}
+.alr-rd .a-ref{font-size:11px;color:#8a817a;text-align:right;margin-top:4px}
+.alr-rd .a-res{font-size:17px;line-height:1.42;font-weight:650;color:#1c1917;margin:0 0 10px;padding:12px 14px;background:#eef4fb;border-left:4px solid var(--a-blue);border-radius:0 12px 12px 0}
+.alr-rd .a-rel p{font-size:15.5px;line-height:1.55;color:#33302d;margin:0 0 10px}
+.alr-rd .a-rel.a-cut p:nth-child(n+2){display:none}
+.alr-rd .a-more{border:0;background:none;color:#1d4ed8;font-weight:700;font-size:14px;padding:4px 0 8px}
+.alr-rd .a-rec{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid #ece7e1;border-radius:14px;margin-bottom:8px;background:#fffdfb}
+.alr-rd .a-rec .a-ic{width:38px;height:38px;border-radius:11px;background:#fde8e8;color:#b91c1c;display:grid;place-items:center;font-size:19px;flex:none}
+.alr-rd .a-rec p{margin:0;font-size:15.5px;line-height:1.4}
+.alr-rd .a-rec p b{display:block;font-size:12px;color:#8a817a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.alr-rd .a-rec.a-rep{background:#fff8e1;border-color:#fde68a}
+.alr-rd .a-rec.a-rep .a-ic{background:var(--a-yellow);color:#1f1c1a}
+.alr-rd .a-slogan{margin:14px 16px 0;padding:18px 16px;border-radius:16px;background:var(--a-green);color:#fff;font-size:21px;font-weight:800;line-height:1.15;text-align:center;
+  background-image:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.14),transparent 60%)}
+.alr-rd .a-orig{display:flex;align-items:center;gap:10px;margin:14px 16px 0;padding:12px 14px;border:1px dashed #cfc7bf;border-radius:14px;color:#44403c;text-decoration:none;font-size:14px}
+.alr-rd .a-orig b{flex:1}
+.alr-rd .a-cargo{margin:18px 0 0;padding:18px 16px calc(26px + env(safe-area-inset-bottom,0px));background:#f7f5f2;border-top:1px solid #ece7e1}
+.alr-rd .a-cargo h4{margin:0 0 4px;font-size:17px}
+.alr-rd .a-cargo .a-sub{font-size:13px;color:#6b635c;margin-bottom:12px}
+.alr-rd .a-who{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e7e1da;border-radius:14px;padding:12px;margin-bottom:8px;width:100%;text-align:left;color:#1c1917}
+.alr-rd .a-who .a-av{width:36px;height:36px;border-radius:50%;background:#efe9e3;color:#57534e;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.alr-rd .a-who .a-nm{flex:1;min-width:0}
+.alr-rd .a-who .a-nm b{display:block;font-size:14.5px;overflow-wrap:anywhere}
+.alr-rd .a-who .a-nm small{color:#8a817a;font-size:12px}
+.alr-rd .a-who .a-ck{width:30px;height:30px;border-radius:9px;border:2px solid #cfc7bf;display:grid;place-items:center;color:#fff;font-weight:900;flex:none}
+.alr-rd .a-who.on{border-color:#86efac;background:#f0fdf4}
+.alr-rd .a-who.on .a-ck{background:var(--a-ok);border-color:var(--a-ok)}
+.alr-rd .a-who.a-ya{opacity:.75;cursor:default}
+.alr-rd .a-who.a-ya .a-ck{background:#a8a29e;border-color:#a8a29e}
+.alr-rd .a-decl{font-size:12.5px;color:#6b635c;margin:10px 2px 12px;line-height:1.4}
+.alr-rd .a-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800}
+.alr-rd .a-btn.a-green{background:var(--a-ok);color:#fff}
+.alr-rd .a-btn.a-green[disabled]{background:#d6d3d1;color:#78716c}
+.alr-rd .a-btn.a-dark{background:var(--a-dark);color:#fff}
+.alr-rd .a-btn.a-red{background:var(--a-red);color:#fff;box-shadow:0 6px 18px rgba(227,27,35,.28)}
+.alr-rd .a-done{text-align:center;padding:8px 6px 4px}
+.alr-rd .a-done .a-big{width:66px;height:66px;border-radius:50%;background:var(--a-ok);color:#fff;display:grid;place-items:center;font-size:34px;margin:6px auto 10px;box-shadow:0 0 0 8px #dcfce7}
+.alr-rd .a-done h4{font-size:19px;margin:0 0 4px}
+.alr-rd .a-done p{margin:0 0 4px;color:#57534e;font-size:13.5px}
+.alr-rd .a-done .a-recid{font:600 12px ui-monospace,Consolas,monospace;color:#57534e;background:#fff;border:1px solid #e7e1da;border-radius:10px;padding:8px 10px;margin:10px 0 14px;text-align:left;overflow-wrap:anywhere}
+.alr-rd .a-okya{margin:10px 0 12px;padding:10px 12px;border-radius:11px;background:#ecfdf3;border:1px solid #bbf7d0;color:#166534;font-size:13px;font-weight:700}
+.alr-rd .a-cola{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;margin:0 0 12px;text-align:left}
+.alr-rd .a-lb{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+.alr-rd .a-lb.on{display:flex}
+.alr-rd .a-lb img{max-width:100%;max-height:100%}
+.alr-rd .a-lb button{position:absolute;top:12px;right:12px;border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:8px 12px}
+</style>
 </head>
 <body>
 <header>
@@ -165,6 +327,7 @@
     </div>
     <div class="gauge"><b id="gpct">—</b><span>conformidad</span></div>
   </div>
+  <div class="alr-strip" id="alrStrip" hidden role="button" tabindex="0" aria-live="polite"></div>
 </header>
 
 <div class="wrap">
@@ -173,6 +336,7 @@
     solo lo que falla. Los campos con <span class="req">*</span> son obligatorios.<span id="counter"></span>
   </div>
   <div id="app"></div>
+  <div id="alrCard" aria-live="polite"></div>
 </div>
 
 <footer class="bar">
@@ -1481,6 +1645,7 @@ function validar(){
       : _f("Completa los datos de T1: es el responsable de la autoinspección.",".roles");
   }
   if(!ST.firma) return _f("Falta la firma del responsable (10.7).","#sigCanvas");
+  if(typeof alrBloqueo==="function"){ var _alr=alrBloqueo(); if(_alr) return _f(_alr,"#alrCard"); }   // V78 · Alertas SSOMA
   return "";
 }
 /* Cierra el resumen y lleva al campo pendiente, resaltándolo. */
@@ -1677,6 +1842,515 @@ document.getElementById("expFind").onclick=exportFindings;
 document.getElementById("expSum").onclick=exportSummary;
 ST.fecha=hoyISO(); ST.hora=nowHM();   // fecha y hora de hoy por defecto (editables)
 render();
+</script>
+<script id="v78-alertas">
+/* ═════ V78 · ALERTAS SSOMA ═════ */
+/* =====================================================================
+   V78 · LECTOR DE LA ALERTA SSOMA (compartido: formulario SEG-F-010 y vista previa del panel)
+   alrLectorCuerpo(a)  → HTML de la alerta (portada, totales, ficha, fotos, relato, recomendaciones)
+   alrCargoHtml(...)   → bloque «Cargo de entrega» (cada técnico toca su nombre)
+   alrLectorEventos(r) → relato plegable, carrusel y foto ampliada
+   Solo ES5 (corre en celulares antiguos del personal de campo).
+   ===================================================================== */
+function alrEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function alrNormTxt(s){ s=String(s||"").toLowerCase(); return (s.normalize?s.normalize("NFD"):s).replace(/[\u0300-\u036f]/g,""); }
+var ALR_MES3=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+var ALR_DIA3=["dom","lun","mar","mié","jue","vie","sáb"];
+// "2027-01-02" → "sáb 2 ene"
+function alrDiaCorto(iso){
+  var p=String(iso||"").split("-"); if(p.length!==3) return String(iso||"");
+  var d=new Date(+p[0],+p[1]-1,+p[2]);
+  return ALR_DIA3[d.getDay()]+" "+(+p[2])+" "+ALR_MES3[+p[1]-1];
+}
+// "12/11/2026" → "12 nov 2026"
+function alrFechaLarga(dmy){
+  var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(dmy||""));
+  return m?(+m[1])+" "+ALR_MES3[+m[2]-1]+" "+m[3]:String(dmy||"");
+}
+// Sello "2026-12-27T08:05:00-05:00" → "27 dic 2026"
+function alrSelloCorto(s){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||"")); return m?(+m[3])+" "+ALR_MES3[+m[2]-1]+" "+m[1]:""; }
+function alrEsIncidente(tipo){ return /incidente/i.test(String(tipo||"")); }
+function alrIconoRec(x){
+  var s=alrNormTxt(x);
+  if(/notific|report|comunic|avis/.test(s)) return "📣";
+  if(/escaler/.test(s)) return "🪜";
+  if(/zapato|pasador|calzado/.test(s)) return "👟";                                  // V78.1: más íconos (como el video)
+  if(/cabeza|craneo|golpe/.test(s)) return "⛑️";
+  if(/herida|antisept|botiqu|auxilio|oxigenada|ojos?\b/.test(s)) return "🩹";
+  if(/herramient|material/.test(s)) return "🧰";
+  if(/identific|desnivel|bache|rompemuelle|obstacul/.test(s)) return "👀";
+  if(/peaton|senaliz|transit|via publica/.test(s)) return "🚧";
+  if(/segundo tecnico|pareja|apoyo|companer/.test(s)) return "👥";
+  if(/epp|guante|casco|lente|chaleco|calzado|barbiquejo/.test(s)) return "🦺";
+  if(/vehicul|conduc|manej|unidad/.test(s)) return "🚐";
+  if(/electr|energ|tension|voltaje/.test(s)) return "⚡";
+  if(/altura|arnes|linea de vida/.test(s)) return "🧗";
+  if(/brusc|esfuerzo|postura|carga|levant/.test(s)) return "💪";
+  return "✅";
+}
+function alrRecEsReporte(x){ return /notific|report/.test(alrNormTxt(x)); }
+function alrIniciales(nombre){
+  var w=String(nombre||"").replace(/[^A-Za-zÁÉÍÓÚÑÜáéíóúñü ]/g," ").split(" ").filter(Boolean);
+  return ((w[0]||"·").charAt(0)+(w[1]||"").charAt(0)).toUpperCase();
+}
+// V78.1 (como el video): «HUAMÁN TORRES, Jorge Luis» e iniciales nombre + apellido («JH»).
+// Sin apellidos/nombres por separado (vista previa del panel) se usa el nombre tal cual.
+var ALR_PARTICULAS={ de:1, del:1, la:1, las:1, los:1, y:1, e:1 };
+function alrNombrePropio(s){
+  return String(s||"").toLowerCase().split(/\s+/).filter(Boolean).map(function(w,i){
+    return (i && ALR_PARTICULAS[w]) ? w : w.charAt(0).toUpperCase()+w.slice(1);
+  }).join(" ");
+}
+function alrNombreTec(t){
+  t=t||{}; var ap=String(t.ape||"").trim(), no=String(t.nom||"").trim();
+  return (ap && no) ? ap.toUpperCase()+", "+alrNombrePropio(no) : String(t.nombre||"");
+}
+function alrInicialesTec(t){
+  t=t||{}; var ap=String(t.ape||"").trim(), no=String(t.nom||"").trim();
+  if(!(ap && no)) return alrIniciales(t.nombre);
+  var w=ap.split(/\s+/), k=0; while(k<w.length-1 && ALR_PARTICULAS[w[k].toLowerCase()]) k++;   // «DE LA CRUZ» → C
+  return alrIniciales(no.split(/\s+/)[0]+" "+w[k]);
+}
+function alrDocCorto(tipo, num){ var s=String(num||""); return (tipo==="CE"?"CE":"DNI")+" •••• "+s.slice(-4); }
+
+// Cuerpo del lector. a = alerta (como la devuelve el servidor).
+function alrLectorCuerpo(a){
+  a=a||{};
+  var h=[], tipo=a.tipo||"Accidente de trabajo";
+  h.push('<div class="a-caution"></div>');
+  h.push('<div class="a-hero"><div class="a-brand"><i class="a-logo" role="img" aria-label="ON Infraestructura"></i><span>Reporte de '+alrEsc(String(tipo).toLowerCase())+'</span></div>'+
+    '<div class="a-k">● '+alrEsc(tipo)+'</div><h2>'+alrEsc(a.titulo||"(sin título)")+'</h2>'+
+    '<div class="a-slog">Difusión interna SSOMA'+(a.publicada?' · publicada el '+alrEsc(alrSelloCorto(a.publicada)):'')+'</div></div>');
+  if(a.anio||a.incidentes||a.accidentes||a.total_eventos){
+    h.push('<div class="a-kpis"><div class="a-y"><b>'+alrEsc(a.anio||"—")+'</b><span>Año</span></div>'+
+      '<div><b>'+alrEsc(a.incidentes||"—")+'</b><span>Incidentes</span></div>'+
+      '<div><b>'+alrEsc(a.accidentes||"—")+'</b><span>Accidentes</span></div>'+
+      '<div class="a-r"><b>'+alrEsc(a.total_eventos||"—")+'</b><span>Total eventos</span></div></div>');
+  }
+  var f=[];
+  if(a.diagnostico) f.push('<div class="a-w a-dx"><small>Diagnóstico</small><b>'+alrEsc(a.diagnostico)+'</b></div>');
+  if(a.fecha_evento) f.push('<div><small>Fecha</small><b>'+alrEsc(a.fecha_evento)+'</b></div>');
+  if(a.hora_evento) f.push('<div><small>Hora</small><b>'+alrEsc(a.hora_evento)+'</b></div>');
+  if(a.lugar) f.push('<div class="a-w"><small>Dirección</small><b>'+alrEsc(a.lugar)+'</b></div>');
+  if(a.zona) f.push('<div class="a-w"><small>Área</small><b>'+alrEsc(a.zona)+'</b></div>');
+  if(f.length) h.push('<div class="a-sec"><h4><i class="a-i1">i</i>Información básica</h4><div class="a-ficha">'+f.join("")+'</div></div>');
+  var fotos=a.fotos||[];
+  if(fotos.length){
+    h.push('<div class="a-sec"><h4><i class="a-i2">📷</i>Evidencias fotográficas</h4><div class="a-car'+(fotos.length===1?' a-uno':'')+'">'+
+      fotos.map(function(u,i){ return '<figure data-src="'+alrEsc(u)+'"><img src="'+alrEsc(u)+'" alt="Foto referencial '+(i+1)+'" loading="lazy"><span class="a-zoom">⤢ Ampliar</span><figcaption>'+(i+1)+' / '+fotos.length+'</figcaption></figure>'; }).join("")+
+      '</div>'+(fotos.length>1?'<div class="a-dots">'+fotos.map(function(u,i){ return '<i'+(i?'':' class="on"')+'></i>'; }).join("")+'</div>':'')+
+      '<div class="a-ref">Fotos referenciales</div></div>');
+  }
+  var parr=String(a.descripcion||"").split(/\n\s*\n/).map(function(p){ return p.trim(); }).filter(Boolean);
+  if(a.resumen || parr.length){
+    h.push('<div class="a-sec"><h4><i class="a-i3">?</i>¿Qué pasó?</h4>'+
+      (a.resumen?'<p class="a-res">'+alrEsc(a.resumen)+'</p>':'')+
+      (parr.length?'<div class="a-rel'+(parr.length>1?' a-cut':'')+'">'+parr.map(function(p){ return '<p>'+alrEsc(p)+'</p>'; }).join("")+'</div>'+
+        (parr.length>1?'<button type="button" class="a-more">Ver relato completo ▾</button>':''):'')+'</div>');
+  }
+  var recs=a.recomendaciones||[];
+  if(recs.length){
+    h.push('<div class="a-sec"><h4><i class="a-i4">✓</i>Recomendaciones de SST</h4>'+recs.map(function(r){
+      var x=typeof r==="string"?r:(r.x||""), t=typeof r==="string"?"":(r.t||"");
+      return '<div class="a-rec'+(alrRecEsReporte(x)?' a-rep':'')+'"><div class="a-ic">'+alrIconoRec(x)+'</div><p>'+(t?'<b>'+alrEsc(t)+'</b>':'')+alrEsc(x)+'</p></div>';
+    }).join("")+'</div>');
+  }
+  if(a.frase) h.push('<div class="a-slogan">'+alrEsc(a.frase)+'</div>');
+  if(a.pdf) h.push('<a class="a-orig" href="'+alrEsc(a.pdf)+'" target="_blank" rel="noopener"><span>📄</span><b>Ver el PDF original</b><span>›</span></a>');
+  h.push('<div class="a-lb"><img alt=""><button type="button" class="a-lbx">Cerrar ✕</button></div>');
+  return h.join("");
+}
+
+// Bloque del cargo. tecnicos=[{tipo,num,nombre,rol,ya}] · marcados={num:true} · listo: ya se firmó en este celular.
+function alrCargoHtml(a, tecnicos, marcados, op){
+  op=op||{};
+  if(op.listo){
+    return '<div class="a-done"><div class="a-big">✓</div><h4>Cargo firmado</h4><p>'+alrEsc(op.resumen||"")+'</p>'+
+      (op.enCola?'<div class="a-cola">Sin señal: el cargo quedó guardado en este celular y se enviará solo cuando vuelva la conexión.</div>':'')+
+      '<div class="a-recid">'+(op.detalle||"")+'</div>'+
+      '<button type="button" class="a-btn a-red" data-alr="volver">'+alrEsc(op.volverTxt||"Volver a la inspección")+'</button></div>';   // rojo, como el video
+  }
+  var pend=tecnicos.filter(function(t){ return !t.ya; }), n=pend.filter(function(t){ return marcados[t.num]; }).length, todos=!pend.length;
+  return '<h4>✍ Cargo de entrega</h4><div class="a-sub">'+alrEsc(todos?(op.subListo||"Ya firmaron:"):(op.sub||"Cada técnico toca su nombre:"))+'</div>'+
+    tecnicos.map(function(t){
+      var on=t.ya||!!marcados[t.num];
+      return '<button type="button" class="a-who'+(on?' on':'')+(t.ya?' a-ya':'')+'" data-alr-doc="'+alrEsc(t.num)+'"'+(t.ya?' disabled':'')+'>'+
+        '<div class="a-av">'+alrEsc(alrInicialesTec(t))+'</div><div class="a-nm"><b>'+alrEsc(alrNombreTec(t)||"(sin nombre)")+'</b><small>'+
+        alrEsc(alrDocCorto(t.tipo,t.num))+(t.ya?' · ya firmó esta alerta':'')+'</small></div><div class="a-ck">'+(on?'✓':'')+'</div></button>';
+    }).join("")+
+    (todos ? '<div class="a-okya">✓ '+(tecnicos.length?'Todos ya firmaron el cargo de esta alerta.':'El cargo de esta alerta ya está firmado.')+'</div>'+
+      '<button type="button" class="a-btn a-dark" data-alr="volver">Volver a la inspección</button>' :
+    '<div class="a-decl">Al marcar, declaro que leí y entendí esta alerta y sus recomendaciones de SST.</div>'+
+    '<button type="button" class="a-btn a-green" data-alr="firmar"'+(n<pend.length||!pend.length?' disabled':'')+'>Firmar cargo ('+n+' de '+pend.length+')'+(n===pend.length&&pend.length?' ✓':'')+'</button>');
+}
+
+// Eventos internos del lector (relato, carrusel, foto ampliada). Se llama tras pintar.
+function alrLectorEventos(root){
+  if(!root) return;
+  var more=root.querySelector(".a-more"), rel=root.querySelector(".a-rel");
+  if(more && rel) more.onclick=function(){ var c=rel.classList.toggle("a-cut"); more.textContent=c?"Ver relato completo ▾":"Ver menos ▴"; };
+  var car=root.querySelector(".a-car"), dots=root.querySelector(".a-dots");
+  if(car && dots) car.addEventListener("scroll",function(){
+    var i=Math.round(car.scrollLeft/((car.scrollWidth-car.clientWidth)||1)*(dots.children.length-1));
+    for(var k=0;k<dots.children.length;k++) dots.children[k].className=(k===i?"on":"");
+  });
+  var lb=root.querySelector(".a-lb");
+  if(lb){
+    var figs=root.querySelectorAll(".a-car figure");
+    for(var j=0;j<figs.length;j++) figs[j].onclick=function(){ lb.querySelector("img").src=this.getAttribute("data-src"); lb.classList.add("on"); };
+    lb.querySelector(".a-lbx").onclick=function(){ lb.classList.remove("on"); };
+    lb.onclick=function(e){ if(e.target===lb) lb.classList.remove("on"); };
+  }
+}
+/* =====================================================================
+   V78 · ALERTAS SSOMA EN EL FORMULARIO SEG-F-010
+   Cuando 1.1 (área y división), 1.4 (cuadrilla o personas) y 1.6 (técnicos con documento y
+   nombres) están completos, pregunta al servidor si hay alertas vigentes para esa área que
+   alguno de esos técnicos aún no firmó. Si las hay: franja arriba, hoja inferior y lector.
+   Cada técnico toca su nombre y se registra el cargo de entrega (uno por técnico).
+   · El cargo se guarda al firmar, aparte de la inspección.
+   · Sin señal: el cargo queda en este celular y se reintenta solo.
+   · Alerta obligatoria: la inspección no se envía sin el cargo. Si la consulta falla
+     (sin señal, servidor ocupado), NO se bloquea la inspección.
+   · V78.1: si el servidor dice que el módulo está OCULTO («activo:false»), no se muestra nada
+     y nunca se bloquea el envío. Modo prueba (?alertas=prueba en la URL, para SSOMA): se ve
+     todo, también las alertas de prueba, y lo firmado queda como prueba.
+   · V78.1 (29-dic): la hoja inferior, la franja y el cargo siguen el video de la maqueta
+     (título sobre la foto, «Para tu cuadrilla», franja verde «firmada» y comprobante).
+   Usa del formulario: ST, ROLES, ENDPOINT_URL, esIndividual, areaComposite, render (no),
+   validar, setCloudStatus, mostrarIr, closeSheet, irA, VAL_SEL. Solo ES5.
+   ===================================================================== */
+var ALR={ firma:"", firmaPedida:"", estado:"", consultando:false, seq:0, alertas:[], hechas:{}, vistas:{},
+  actual:null, marcados:{}, listo:null, msg:"", firmando:false, abierto:false, hist:false, timer:null, reintento:null, reintentando:false,
+  activo:null };   // V78.1: true = el módulo funciona · false = oculto · null = aún no se sabe (no bloquea)
+var ALR_COLA="seg010_alertas_cola", ALR_ACTIVO="seg010_alertas_activo", ALR_PRUEBA="seg010_alertas_prueba";
+(function(){
+  var m=/[?&]alertas=(prueba|no)(?=&|#|$)/.exec(location.search);
+  try{
+    if(m && m[1]==="prueba") sessionStorage.setItem(ALR_PRUEBA,"1");
+    else if(m) sessionStorage.removeItem(ALR_PRUEBA);
+  }catch(e){}
+  try{ var v=localStorage.getItem(ALR_ACTIVO); ALR.activo=v==="1"?true:(v==="0"?false:null); }catch(e){}
+  if(alrEnPrueba()) ALR.activo=true;
+})();
+function alrEnPrueba(){ try{ return sessionStorage.getItem(ALR_PRUEBA)==="1"; }catch(e){ return false; } }
+function alrFijarActivo(v){
+  if(alrEnPrueba()) v=true;
+  else { try{ localStorage.setItem(ALR_ACTIVO, v?"1":"0"); }catch(e){} }
+  ALR.activo=v;
+}
+
+function alrDocValido(tipo, num){ num=String(num||"").trim(); return tipo==="CE" ? /^[A-Za-z0-9]{9,12}$/.test(num) : /^[0-9]{8}$/.test(num); }
+// Técnicos de la inspección con documento y nombres completos. null si 1.1/1.4/1.6 aún no están completos.
+function alrEquipo(){
+  if(!ST.area || !ST.division) return null;
+  var lista=[], i, x;
+  if(esIndividual()){
+    var ps=(ST.personas||[]).filter(function(p){ return ((p.ape||"")+(p.nom||"")+(p.num||"")).trim(); });
+    if(!ps.length) return null;
+    for(i=0;i<ps.length;i++){
+      x=ps[i];
+      if(!alrDocValido(x.tipo, x.num) || !String(x.ape||"").trim() || !String(x.nom||"").trim()) return null;
+      lista.push({ tipo:x.tipo==="CE"?"CE":"DNI", num:String(x.num).trim().toUpperCase(), nombre:(String(x.ape).trim()+" "+String(x.nom).trim()), ape:String(x.ape).trim(), nom:String(x.nom).trim(), rol:"" });
+    }
+  } else {
+    if(!String(ST.cuadrilla==null?"":ST.cuadrilla).trim()) return null;
+    var pr=ROLES.filter(function(r){ return ST.presence[r.id]; });
+    if(!pr.length) return null;
+    for(i=0;i<pr.length;i++){
+      x=ST.docs[pr[i].id]||{};
+      if(!alrDocValido(x.tipo, x.num) || !String(x.ape||"").trim() || !String(x.nom||"").trim()) return null;
+      lista.push({ tipo:x.tipo==="CE"?"CE":"DNI", num:String(x.num).trim().toUpperCase(), nombre:(String(x.ape).trim()+" "+String(x.nom).trim()), ape:String(x.ape).trim(), nom:String(x.nom).trim(), rol:pr[i].id });
+    }
+  }
+  var vistos={};
+  lista=lista.filter(function(p){ if(vistos[p.num]) return false; vistos[p.num]=1; return true; });
+  return { area:areaComposite(), cuadrilla:esIndividual()?"":String(ST.cuadrilla).trim().replace(/^0+(?=\d)/,""), personas:lista };
+}
+function alrFirma(eq){ return eq ? eq.area+"|"+eq.personas.map(function(p){ return p.tipo+":"+p.num; }).sort().join(",") : ""; }
+function alrHecha(id, num){ return !!(ALR.hechas[id] && ALR.hechas[id][num]); }
+function alrMarcar(id, nums, como){ var h=ALR.hechas[id]=ALR.hechas[id]||{}; nums.forEach(function(n){ if(h[n]!=="ok") h[n]=como; }); }
+// Técnicos de la inspección que aún deben firmar la alerta a.
+function alrPendientes(a, eq){
+  if(!a || !eq) return [];
+  return eq.personas.filter(function(p){ return (a.faltan||[]).indexOf(p.num)>=0 && !alrHecha(a.id, p.num); });
+}
+function alrConPendientes(eq){ return ALR.alertas.filter(function(a){ return alrPendientes(a, eq).length>0; }); }
+// URL segura dentro de url("…") en CSS (sin comillas, paréntesis ni barras invertidas).
+function alrUrlCss(u){ return String(u||"").replace(/["'()\\\s]/g, function(c){ return "%"+("0"+c.charCodeAt(0).toString(16)).slice(-2).toUpperCase(); }); }
+function alrAhoraSello(){ return new Date(Date.now()-5*3600000).toISOString().slice(0,19)+"-05:00"; }
+
+/* ---------- servidor ---------- */
+function alrPost(body, ms){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var to=ctrl?setTimeout(function(){ ctrl.abort(); }, ms||12000):null;
+  return fetch(ENDPOINT_URL,{ method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body), signal:ctrl?ctrl.signal:undefined })
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if(to) clearTimeout(to); return j||{ ok:false, error:"red" }; },
+          function(){ if(to) clearTimeout(to); return { ok:false, error:"red" }; });
+}
+function alrProgramar(){ clearTimeout(ALR.timer); ALR.timer=setTimeout(function(){ alrRevisar(false); }, 900); }
+function alrRevisar(forzar){
+  var eq=alrEquipo();
+  if(!eq){ alrPintar(); return; }
+  var f=alrFirma(eq);
+  if(!forzar && f===ALR.firma && ALR.estado==="ok"){ alrPintar(); return; }
+  if(ALR.consultando && f===ALR.firmaPedida) return;
+  alrConsultar(eq, f);
+}
+function alrConsultar(eq, f){
+  ALR.consultando=true; ALR.firmaPedida=f; var mia=++ALR.seq;
+  clearTimeout(ALR.reintento);
+  var pedido={ action:"alertas_form", area:eq.area, docs:eq.personas.map(function(p){ return { tipo:p.tipo, num:p.num }; }) };
+  if(alrEnPrueba()) pedido.prueba=true;
+  var st=document.getElementById("alrStrip");          // como en el video: «Identificación completa · buscando alertas…»
+  if(st && ALR.activo===true){
+    st.className="alr-strip busca"; st.hidden=false;
+    st.innerHTML='<span class="alr-dot"></span><span class="alr-tx"><b>✓ Identificación completa · buscando alertas SSOMA para '+(esIndividual()?'esta inspección':'tu área')+'…</b></span>';
+  }
+  alrPost(pedido, 12000).then(function(r){
+    if(mia!==ALR.seq) return;                         // llegó tarde: ya se pidió otra
+    ALR.consultando=false; ALR.firma=f;
+    if(r && r.ok){
+      ALR.estado="ok";
+      alrFijarActivo(r.activo===true);                // V78.1: oculto (o servidor sin interruptor) → no se muestra nada
+      // Las que ya están en la lista conservan lo firmado aquí; las nuevas entran en el orden del servidor.
+      ALR.alertas=ALR.activo ? (r.alertas||[]).filter(function(a){ return a && a.id; }) : [];
+    } else {
+      ALR.estado="error"; ALR.alertas=[];
+      ALR.reintento=setTimeout(function(){ alrRevisar(true); }, 90000);   // vuelve a intentar en 1,5 min (no bloquea)
+    }
+    alrPintar(); alrRefrescarResumen();
+    var eq2=alrEquipo();
+    if(ALR.estado==="ok" && eq2 && alrFirma(eq2)===f && alrConPendientes(eq2).length && !ALR.vistas[f] && !ALR.abierto && !alrResumenAbierto()){
+      ALR.vistas[f]=1; alrHoja(0);
+    }
+    alrReintentar();
+  });
+}
+
+/* ---------- cola de cargos sin señal (localStorage de este celular) ---------- */
+function alrColaLeer(){ try{ var c=JSON.parse(localStorage.getItem(ALR_COLA)||"[]"); return Array.isArray(c)?c:[]; }catch(e){ return []; } }
+function alrColaGuardar(c){ try{ if(c.length) localStorage.setItem(ALR_COLA, JSON.stringify(c.slice(-20))); else localStorage.removeItem(ALR_COLA); }catch(e){} }
+function alrEncolar(body){ var c=alrColaLeer(), it={ t:Date.now(), body:body }; c.push(it); alrColaGuardar(c); }
+function alrReintentar(){
+  if(ALR.reintentando || navigator.onLine===false) return;
+  var c=alrColaLeer(); if(!c.length) return;
+  var it=c[0]; ALR.reintentando=true;
+  alrPost(it.body, 15000).then(function(r){
+    ALR.reintentando=false;
+    var temporal=!r || ["red","limite_temporal","ocupado","error_interno"].indexOf(r.error)>=0;
+    if(r && r.ok) alrMarcar(it.body.alerta_id, (it.body.firmantes||[]).map(function(f){ return f.num; }), "ok");
+    if(!temporal || (Date.now()-(it.t||0))>7*86400000){
+      alrColaGuardar(alrColaLeer().filter(function(x){ return x.t!==it.t; }));
+      alrPintar();
+      if(alrColaLeer().length) setTimeout(alrReintentar, 800);
+    }
+  });
+}
+
+/* ---------- pintar: franja, tarjeta y hoja ---------- */
+function alrResumenAbierto(){ var s=document.getElementById("scrim"); return !!(s && s.classList.contains("open")); }
+function alrRefrescarResumen(){
+  if(!alrResumenAbierto() || ST.enviado) return;
+  var err=validar(); setCloudStatus(err?"Antes de guardar: "+err:"",!!err); mostrarIr(err?VAL_SEL:"");
+}
+function alrPintar(){
+  var eq=alrEquipo(), ok=eq && alrFirma(eq)===ALR.firma && ALR.estado==="ok";
+  var pend=ok?alrConPendientes(eq):[], strip=document.getElementById("alrStrip"), card=document.getElementById("alrCard");
+  if(strip){
+    if(pend.length){
+      var a=pend[0];
+      strip.className="alr-strip";
+      strip.innerHTML='<span class="alr-dot"></span><span class="alr-tx"><b>Alerta SSOMA'+(a.prueba?' DE PRUEBA':'')+(pend.length>1?' (1 de '+pend.length+')':'')+': '+alrEsc(a.titulo)+'</b>'+
+        (a.obligatoria?'Obligatoria: léanla y firmen el cargo antes de enviar.':'Léanla y firmen el cargo de entrega.')+'</span><button type="button">Leer</button>';
+      strip.hidden=false;
+    } else if(ok && ALR.alertas.length){              // ya firmaron todo lo vigente: franja verde con «Ver»
+      var va=ALR.alertas.length>1;
+      strip.className="alr-strip ok";
+      strip.innerHTML='<span class="alr-dot"></span><span class="alr-tx"><b>Alerta'+(va?'s':'')+' SSOMA firmada'+(va?'s':'')+' por '+alrEsc(alrQuien(eq))+' ✓</b></span><button type="button">Ver</button>';
+      strip.hidden=false;
+    } else if(!(eq && ALR.consultando && ALR.activo===true)){ strip.className="alr-strip"; strip.hidden=true; strip.innerHTML=""; }
+  }
+  if(card){
+    if(!ok || !ALR.alertas.length){ card.innerHTML=""; return; }
+    var cola={}; alrColaLeer().forEach(function(it){ (it.body.firmantes||[]).forEach(function(f){ cola[it.body.alerta_id+"|"+f.num]=1; }); });
+    var todo=!pend.length;
+    card.innerHTML='<div class="alr-card'+(todo?' ok':'')+'"><h3>'+(todo?'✓':'⚠')+' Alertas SSOMA para '+(esIndividual()?'esta inspección':'esta cuadrilla')+(alrEnPrueba()?' · modo prueba':'')+'</h3>'+
+      ALR.alertas.map(function(a){
+        var p=alrPendientes(a, eq), tot=eq.personas.filter(function(x){ return (a.faltan||[]).indexOf(x.num)>=0; }).length;
+        var enCola=eq.personas.some(function(x){ return cola[a.id+"|"+x.num]; });
+        var st=p.length ? '<span class="alr-st pend">Cargo '+(tot-p.length)+' de '+tot+'</span><button type="button" data-alr-abrir="'+alrEsc(a.id)+'">Leer y firmar</button>'
+          : (enCola?'<span class="alr-st cola">Firmado · se enviará al haber señal</span>':'<span class="alr-st ok">✓ Cargo firmado</span>');
+        return '<div class="alr-it"><div class="alr-t"><b>'+(a.prueba?'PRUEBA · ':'')+(a.numero?'N.° '+alrEsc(a.numero)+' · ':'')+alrEsc(a.titulo)+'</b><span>'+alrEsc(a.tipo)+(a.obligatoria?' · obligatoria':' · informativa')+'</span></div>'+st+'</div>';
+      }).join("")+
+      (pend.some(function(a){ return a.obligatoria; })?'<div class="alr-nota">La inspección no se puede enviar sin el cargo de las alertas obligatorias.</div>':'')+'</div>';
+  }
+}
+// «la cuadrilla 7» / «el técnico» / «los técnicos» (inspección individual)
+function alrQuien(eq){ return esIndividual() ? ((eq && eq.personas.length===1)?"el técnico":"los técnicos") : "la cuadrilla "+(eq?eq.cuadrilla:""); }
+function alrDivision(eq){ var d=String((eq&&eq.area)||"").split("▸"); return (d[1]||d[0]||"").trim(); }
+// Hoja inferior: aparece recién cuando 1.1, 1.4 y 1.6 están completos, ya con los datos de la cuadrilla.
+function alrHoja(i){
+  var eq=alrEquipo(), pend=eq?alrConPendientes(eq):[], a=pend[i||0]; if(!a) return;
+  var ov=document.getElementById("alrOv"), img=alrUrlCss((a.fotos&&a.fotos[0])||a.lamina||"");
+  var p=alrPendientes(a, eq);
+  var fh=[alrFechaLarga(a.fecha_evento), a.hora_evento].filter(Boolean).join(" · "), lug=a.lugar||a.zona||"";
+  var meta=(fh?'<span>📅 '+alrEsc(fh)+'</span>':'')+(lug?'<span>📍 '+alrEsc(lug)+'</span>':'')+(a.diagnostico?'<span>🩹 '+alrEsc(a.diagnostico)+'</span>':'');
+  var av=p.slice(0,5).map(function(x){ return '<i title="'+alrEsc(alrNombreTec(x))+'">'+alrEsc(alrInicialesTec(x))+'</i>'; }).join("")+(p.length>5?'<i>+'+(p.length-5)+'</i>':'');
+  ov.innerHTML='<div class="alr-sh" role="dialog" aria-modal="true" aria-labelledby="alrShT">'+
+    '<div class="alr-ph'+(img?'':' sin')+'"'+(img?' style="background-image:url(&quot;'+alrEsc(img)+'&quot;)"':'')+'><div class="alr-grab"></div>'+
+      '<div class="alr-lbl"><span class="alr-pill '+(alrEsIncidente(a.tipo)?'a':'r')+'">● '+alrEsc(a.tipo)+'</span>'+
+        (a.prueba?'<span class="alr-pill pr">Prueba</span>':'<span class="alr-pill n">Nueva</span>')+(pend.length>1?'<span class="alr-pill n">1 de '+pend.length+'</span>':'')+'</div>'+
+      '<h3 id="alrShT">'+alrEsc(a.titulo)+'</h3></div>'+
+    '<div class="alr-bd">'+(meta?'<div class="alr-meta">'+meta+'</div>':'')+
+    (a.resumen?'<p class="alr-les">'+alrEsc(a.resumen)+'</p>':'')+
+    '<div class="alr-crew"><div class="alr-ct">'+(esIndividual()?'Para esta inspección':'Para tu cuadrilla')+'</div>'+
+      '<div class="alr-cr">'+(esIndividual()?'':'<b>Cuadrilla '+alrEsc(eq.cuadrilla)+'</b> · ')+alrEsc(eq.area)+'</div>'+
+      '<div class="alr-av">'+av+'<span>'+p.length+(p.length===1?' técnico firmará el cargo':' técnicos firmarán el cargo')+'</span></div>'+
+      '<div class="alr-src">✓ Datos tomados de tu inspección (1.1, 1.4 y 1.6)</div></div>'+
+    '<button type="button" class="alr-b red" data-alr-leer="'+alrEsc(a.id)+'">Leer alerta · 1 min</button>'+
+    '<button type="button" class="alr-b ghost" data-alr-luego="1">Más tarde</button>'+
+    '<small>'+(a.obligatoria?'Deben firmarla antes de enviar la inspección.':'Es informativa: pueden enviar la inspección aunque no la firmen.')+'</small></div></div>';
+  ov.classList.add("on");
+}
+function alrCerrarHoja(){ var ov=document.getElementById("alrOv"); if(ov){ ov.classList.remove("on"); ov.innerHTML=""; } }
+
+/* ---------- lector y cargo ---------- */
+function alrAbrirLector(id){
+  var a=ALR.alertas.filter(function(x){ return x.id===id; })[0]; if(!a) return;
+  alrCerrarHoja();
+  ALR.actual=a; ALR.marcados={}; ALR.listo=null; ALR.msg="";
+  var rd=document.getElementById("alrRd");
+  rd.innerHTML='<div class="a-top"><button type="button" data-alr="cerrar" aria-label="Volver a la inspección">←</button><div class="a-t"><b>Alerta SSOMA'+(a.numero?' N.° '+alrEsc(a.numero):'')+(a.prueba?' · PRUEBA':'')+'</b>'+
+    '<span>Vigente hasta el '+alrEsc(alrDiaCorto(a.vig_hasta))+' · lectura 1 min</span></div><div class="a-prog" id="alrProg"></div></div>'+
+    '<div class="a-in">'+alrLectorCuerpo(a)+'<div class="a-cargo" id="alrCargo"></div></div>';
+  alrLectorEventos(rd);
+  alrPintarCargo();
+  rd.scrollTop=0;
+  if(!ALR.abierto){
+    ALR.abierto=true; rd.classList.add("on"); document.body.style.overflow="hidden";
+    try{ history.pushState({ alrLector:1 }, ""); ALR.hist=true; }catch(e){ ALR.hist=false; }
+  }
+}
+function alrCerrarLector(desdeAtras){
+  if(!ALR.abierto) return;
+  var rd=document.getElementById("alrRd");
+  ALR.abierto=false; rd.classList.remove("on"); document.body.style.overflow="";
+  if(!desdeAtras && ALR.hist){ ALR.hist=false; try{ history.back(); }catch(e){} } else ALR.hist=false;
+  alrPintar(); alrRefrescarResumen();
+}
+function alrPintarCargo(){
+  var box=document.getElementById("alrCargo"), a=ALR.actual; if(!box || !a) return;
+  var eq=alrEquipo();
+  if(!eq){ box.innerHTML='<div class="a-msg">Completa los datos de los técnicos en 1.6 (documento y nombres) para firmar el cargo.</div>'; return; }
+  if(ALR.alertas.indexOf(a)<0){ box.innerHTML='<div class="a-msg">'+alrEsc(ALR.msg||"Esta alerta ya no está vigente.")+'</div><button type="button" class="a-btn a-dark" data-alr="volver">Volver a la inspección</button>';
+    var sub=document.querySelector("#alrRd .a-top .a-t span"); if(sub) sub.textContent="Ya no está vigente"; return; }
+  var tecnicos=eq.personas.filter(function(p){ return (a.faltan||[]).indexOf(p.num)>=0 || alrHecha(a.id, p.num); }).map(function(p){
+    return { tipo:p.tipo, num:p.num, nombre:p.nombre, ape:p.ape, nom:p.nom, rol:p.rol, ya:alrHecha(a.id, p.num) };
+  });
+  if(ALR.listo){
+    var sig=alrConPendientes(eq), L=ALR.listo, tot=tecnicos.length;
+    box.innerHTML=alrCargoHtml(a, tecnicos, ALR.marcados, { listo:true, enCola:L.enCola,
+      resumen:tot+' de '+tot+(tot===1?' técnico':' técnicos')+(esIndividual()?' de esta inspección':' de la cuadrilla '+eq.cuadrilla),
+      detalle:alrEsc('Alerta '+(a.numero?a.numero+' · ':'')+(L.sello||L.hora))+'<br>'+alrEsc(eq.area+(eq.cuadrilla?' · CU '+eq.cuadrilla:''))+'<br>'+alrEsc(L.docs||L.nombres.join(", ")),
+      volverTxt:sig.length?'Siguiente alerta ('+sig.length+' pendiente'+(sig.length>1?'s':'')+') →':'Volver a la inspección', siguiente:sig.length>0 });
+    return;
+  }
+  var sub=(esIndividual()?'':'Cuadrilla '+eq.cuadrilla+' · ')+alrDivision(eq)+'. Datos de tu inspección (1.6), no escribes nada. Cada técnico toca su nombre:';
+  box.innerHTML=(ALR.msg?'<div class="a-msg">'+alrEsc(ALR.msg)+'</div>':'')+alrCargoHtml(a, tecnicos, ALR.marcados, { sub:sub,
+    subListo:(esIndividual()?'':'Cuadrilla '+eq.cuadrilla+' · ')+alrDivision(eq)+'. Ya firmaron:' });
+  if(ALR.firmando){ var b=box.querySelector('[data-alr="firmar"]'); if(b){ b.disabled=true; b.textContent="Firmando…"; } }
+}
+function alrFirmar(){
+  var a=ALR.actual, eq=alrEquipo(); if(!a || !eq || ALR.firmando) return;
+  var pend=alrPendientes(a, eq), fir=pend.filter(function(p){ return ALR.marcados[p.num]; });
+  if(!fir.length || fir.length<pend.length) return;
+  ALR.firmando=true; ALR.msg=""; alrPintarCargo();
+  var body={ action:"alerta_cargo", alerta_id:a.id, area:eq.area, cuadrilla:eq.cuadrilla, firmado_en:alrAhoraSello(),
+    firmantes:fir.map(function(p){ return { tipo:p.tipo, num:p.num, nombre:p.nombre }; }) };
+  if(a.prueba || alrEnPrueba()) body.prueba=true;     // V78.1: cargo de una alerta de prueba
+  var hora=body.firmado_en.slice(11,16), nums=fir.map(function(p){ return p.num; }), nombres=fir.map(function(p){ return (p.rol?p.rol+' · ':'')+p.nombre; });
+  var fe=body.firmado_en, sello=fe.slice(8,10)+"/"+fe.slice(5,7)+"/"+fe.slice(0,4)+" "+hora;     // comprobante: 16/12/2026 10:42
+  var dd=fir.map(function(p){ return { t:p.tipo==="CE"?"CE":"DNI", n:String(p.num).slice(-4) }; });
+  var docs=dd.every(function(d){ return d.t==="DNI"; }) ? "DNI "+dd.map(function(d){ return d.n; }).join(" · ") : dd.map(function(d){ return d.t+" "+d.n; }).join(" · ");
+  alrPost(body, 15000).then(function(r){
+    ALR.firmando=false;
+    if(r && r.ok){ alrMarcar(a.id, nums, "ok"); ALR.listo={ n:fir.length, hora:hora, nombres:nombres, sello:sello, docs:docs }; }
+    else if(!r || ["red","limite_temporal","ocupado","error_interno"].indexOf(r.error)>=0){
+      alrEncolar(body); alrMarcar(a.id, nums, "cola"); ALR.listo={ n:fir.length, hora:hora, nombres:nombres, sello:sello, docs:docs, enCola:true };
+    } else if(["alerta_retirada","alerta_vencida","alerta_inexistente","area_no_corresponde"].indexOf(r.error)>=0){
+      ALR.alertas=ALR.alertas.filter(function(x){ return x.id!==a.id; });
+      ALR.msg="Esta alerta ya no está vigente para esta área: no hace falta el cargo. Pueden volver a la inspección.";
+    } else ALR.msg="No se pudo registrar el cargo: revisa los documentos y nombres de 1.6 e inténtalo de nuevo.";
+    alrPintarCargo(); alrPintar();
+  });
+}
+
+/* ---------- validación de la inspección (la llama validar()) ---------- */
+// Texto del bloqueo o "" si se puede enviar. Si la consulta falló, NO bloquea.
+// V78.1: con el módulo oculto (o si aún no se sabe) tampoco bloquea ni hace esperar.
+function alrBloqueo(){
+  if(ALR.activo!==true) return "";
+  var eq=alrEquipo(); if(!eq) return "";
+  var f=alrFirma(eq);
+  if(f!==ALR.firma || ALR.consultando){
+    if(!ALR.consultando || ALR.firmaPedida!==f) alrRevisar(true);
+    return "Un momento: se está revisando si hay alertas SSOMA para "+(esIndividual()?"esta inspección":"esta cuadrilla")+". Intenta de nuevo en unos segundos.";
+  }
+  if(ALR.estado!=="ok") return "";
+  var a=alrConPendientes(eq).filter(function(x){ return x.obligatoria; })[0];
+  if(!a) return "";
+  return "Falta el cargo de la Alerta SSOMA"+(a.numero?" N.° "+a.numero:"")+" (obligatoria): cada técnico debe leerla y firmar.";
+}
+
+/* ---------- arranque ---------- */
+(function alrInit(){
+  if(!document.getElementById("alrStrip") || !document.getElementById("alrCard")) return;
+  // lo que quedó en la cola de este celular cuenta como firmado (se enviará solo)
+  alrColaLeer().forEach(function(it){ if(it && it.body) alrMarcar(it.body.alerta_id, (it.body.firmantes||[]).map(function(f){ return f.num; }), "cola"); });
+  var ov=document.createElement("div"); ov.className="alr-ov"; ov.id="alrOv"; document.body.appendChild(ov);
+  var rd=document.createElement("div"); rd.className="alr-rd alr-fijo"; rd.id="alrRd"; rd.setAttribute("role","dialog"); rd.setAttribute("aria-modal","true"); document.body.appendChild(rd);
+  var app=document.getElementById("app");
+  app.addEventListener("input", alrProgramar);
+  app.addEventListener("change", alrProgramar);
+  app.addEventListener("click", function(e){ if(e.target.closest && e.target.closest('[data-act="role"],[data-act="repetir"],[data-act="addpersona"],[data-act="delpersona"]')) alrProgramar(); });
+  var strip=document.getElementById("alrStrip");
+  if(alrEnPrueba()){                                   // V78.1: que se note que es una prueba
+    var pp=document.createElement("div"); pp.className="alr-prueba"; pp.setAttribute("role","note");
+    pp.textContent="🧪 Alertas SSOMA en modo prueba: ves también las alertas de prueba y lo que firmes aquí queda como prueba.";
+    strip.parentNode.insertBefore(pp, strip);
+  }
+  function alrDesdeFranja(){ var eq=alrEquipo(), p=eq?alrConPendientes(eq):[]; if(p.length) alrAbrirLector(p[0].id); else if(eq && ALR.alertas.length && strip.classList.contains("ok")) alrAbrirLector(ALR.alertas[0].id); }
+  strip.addEventListener("click", alrDesdeFranja);
+  strip.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); alrDesdeFranja(); } });
+  document.getElementById("alrCard").addEventListener("click", function(e){ var b=e.target.closest("[data-alr-abrir]"); if(b) alrAbrirLector(b.getAttribute("data-alr-abrir")); });
+  ov.addEventListener("click", function(e){
+    var t=e.target;
+    if(t===ov || (t.closest && t.closest("[data-alr-luego]"))){ alrCerrarHoja(); return; }
+    var l=t.closest && t.closest("[data-alr-leer]"); if(l) alrAbrirLector(l.getAttribute("data-alr-leer"));
+  });
+  rd.addEventListener("click", function(e){
+    var t=e.target.closest ? e.target.closest("[data-alr],[data-alr-doc]") : null; if(!t) return;
+    if(t.hasAttribute("data-alr-doc")){ if(t.disabled || ALR.firmando) return; var n=t.getAttribute("data-alr-doc"); ALR.marcados[n]=!ALR.marcados[n]; alrPintarCargo(); return; }
+    var act=t.getAttribute("data-alr");
+    if(act==="cerrar") alrCerrarLector(false);
+    else if(act==="firmar") alrFirmar();
+    else if(act==="volver"){ var eq=alrEquipo(), sig=eq?alrConPendientes(eq):[]; if(sig.length) alrAbrirLector(sig[0].id); else alrCerrarLector(false); }
+  });
+  rd.addEventListener("scroll", function(){ var p=document.getElementById("alrProg"); if(p) p.style.width=Math.min(100, Math.round(rd.scrollTop*100/Math.max(1, rd.scrollHeight-rd.clientHeight)))+"%"; });
+  window.addEventListener("popstate", function(){ if(ALR.abierto) alrCerrarLector(true); });
+  window.addEventListener("online", function(){ setTimeout(alrReintentar, 1500); if(ALR.estado==="error") alrRevisar(true); });
+  setInterval(alrReintentar, 60000);
+  setTimeout(alrReintentar, 4000);
+  // «Ir a completar» del resumen: si lo que falta es el cargo, abre directo la alerta.
+  var irA0=irA;
+  irA=function(sel){
+    if(sel==="#alrCard"){ var eq=alrEquipo(), p=eq?alrConPendientes(eq):[]; if(p.length){ closeSheet(); alrAbrirLector(p[0].id); return; } }
+    return irA0(sel);
+  };
+  alrProgramar();
+})();
 </script>
 </body>
 </html>
