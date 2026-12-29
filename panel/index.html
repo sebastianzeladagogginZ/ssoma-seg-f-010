@@ -2961,7 +2961,7 @@ var CONFIG = {
 
 /* Versión del panel — SUBIR con cada modificación publicada (V17, V18, …).
    Se muestra al pie del menú lateral (id="verBadge"). */
-var PANEL_VERSION = "V78.2";
+var PANEL_VERSION = "V78.3";
 
 /* ===== Usuarios DEMO (ficticios — solo se usan sin endpoint; el acceso real
    se valida en el servidor contra la pestaña "Jefes" del Sheet) ===== */
@@ -8232,7 +8232,7 @@ function alrLectorCuerpo(a){
 
 // Bloque del cargo. tecnicos=[{tipo,num,nombre,rol,ya}] · marcados={num:true} (ya tiene su selfie) · listo: ya se firmó en este celular.
 // V78.2: cada técnico toca su nombre y se toma una SELFIE (sustento del cargo). op.selfies={num:"data:image/jpeg…"},
-// op.procesando=num (foto en proceso), op.corregir: ofrece volver a 1.6 si un dato está mal. op.fotos (comprobante)=[{url,nombre}].
+// op.procesando=num (foto en proceso), op.corregir: ofrece volver a la identificación si un dato está mal (true o el ítem: "1.6" en cuadrilla, "1.4" en áreas individuales). op.fotos (comprobante)=[{url,nombre}].
 function alrCargoHtml(a, tecnicos, marcados, op){
   op=op||{};
   var sf=op.selfies||{};
@@ -8258,7 +8258,7 @@ function alrCargoHtml(a, tecnicos, marcados, op){
       '<button type="button" class="a-btn a-dark" data-alr="volver">Volver a la inspección</button>' :
     '<div class="a-decl">Con su selfie, cada técnico declara que leyó y entendió esta alerta y sus recomendaciones de SST. La foto se guarda solo como sustento del cargo para SSOMA.</div>'+
     '<button type="button" class="a-btn a-green" data-alr="firmar"'+(n<pend.length||!pend.length?' disabled':'')+'>Firmar cargo ('+n+' de '+pend.length+' selfies)'+(n===pend.length&&pend.length?' ✓':'')+'</button>'+
-    (op.corregir?'<button type="button" class="a-fix" data-alr="corregir">¿Falta alguien o un dato de 1.6 está mal? Corregir la identificación</button>':''));
+    (op.corregir?'<button type="button" class="a-fix" data-alr="corregir">¿Falta alguien o un dato de '+(op.corregir==="1.4"?"1.4":"1.6")+' está mal? Corregir la identificación</button>':''));
 }
 
 // Eventos internos del lector (relato, carrusel, foto ampliada). Se llama tras pintar.
@@ -9145,12 +9145,12 @@ function alPintarRevision(el){
     '<div class="al-opt"><span class="al-k">Vigencia</span><div><div class="al-vig"><input type="date" class="al-in" data-al-vig="desde" value="'+esc(b.vig_desde)+'" min="'+alHoy()+'"> → <input type="date" class="al-in" data-al-vig="hasta" value="'+esc(b.vig_hasta)+'" min="'+esc(b.vig_desde)+'">'+
       '<span class="al-tag '+(nd>0&&nd<=61?'g':'r')+'">'+(nd>0?nd+(nd===1?' día':' días'):'revisa las fechas')+'</span></div>'+
       '<div class="al-chips" style="margin-top:6px">'+[7,15,30].map(function(d){ return '<button type="button" class="al-chip'+(nd===d?' sel dk':'')+'" data-al-dias="'+d+'">'+d+' días</button>'; }).join("")+'</div></div></div>'+
-    '<div class="al-opt"><span class="al-k">Cargo</span><div><b>Obligatorio, en ese momento y con selfie</b><small>Al completar 1.1, 1.4 y 1.6 la alerta se abre sola: la leen ahí mismo y cada técnico firma con su selfie. Sin eso no pueden seguir con la inspección (si no hay señal para consultar, no se bloquea). Las selfies quedan privadas: solo las ven SSOMA y el jefe del área.</small></div></div>'+
+    '<div class="al-opt"><span class="al-k">Cargo</span><div><b>Obligatorio, en ese momento y con selfie</b><small>Al completar la identificación (1.1, 1.4 y 1.6; en Networking e Inspección y Diseño, que inspeccionan sin cuadrilla, 1.1 y 1.4) la alerta se abre sola: la leen ahí mismo y cada técnico firma con su selfie. Sin eso no pueden seguir con la inspección (si no hay señal para consultar, no se bloquea). Las selfies quedan privadas: solo las ven SSOMA y el jefe del área.</small></div></div>'+
     '<div class="al-opt"><button type="button" class="al-tg'+(b.publicarPdf?' on':'')+'" data-al-tg="publicarPdf" aria-label="PDF original"'+(b.pdf?'':' disabled')+'></button><div><b>Mostrar «Ver el PDF original»</b><small>'+(b.pdf?'Enlace al PDF tal cual y su miniatura. Apágalo si el PDF trae nombres o datos personales.':'No hay PDF: se publica solo la alerta.')+'</small></div></div>'+
     '<div class="al-opt"><span class="al-k">Para</span><div><div class="al-chips">'+
       '<button type="button" class="al-chip'+(b.areas.indexOf("*")>=0?' sel dk':'')+'" data-al-area="*">Todas las áreas</button>'+
       AL_AREAS.map(function(g){ return '<button type="button" class="al-chip'+(b.areas.indexOf(g)>=0?' sel dk':'')+'" data-al-area="'+esc(g)+'">'+esc(AL_AREA_TXT[g])+'</button>'; }).join("")+
-    '</div><small style="display:block;color:var(--muted);font-size:12.5px;margin-top:6px">Aparece en el link de inspección cuando la cuadrilla completa 1.1, 1.4 y 1.6. El control es por DNI: quien ya firmó no la vuelve a ver, aunque cambie de cuadrilla.</small></div></div></div>');
+    '</div><small style="display:block;color:var(--muted);font-size:12.5px;margin-top:6px">Aparece en el link de inspección cuando la cuadrilla completa 1.1, 1.4 y 1.6 (en Networking e Inspección y Diseño, cuando la persona completa 1.1 y 1.4). El control es por DNI: quien ya firmó no la vuelve a ver, aunque cambie de cuadrilla.</small></div></div></div>');
   var err=alValidarBorrador();
   h.push('<div class="al-acts">'+(AL.conf==="publicar" && !err?'<span class="al-conf">Se publicará '+(alPublicaPrueba()?'<b>DE PRUEBA</b> · ':'')+'<b>'+esc(alAreasTxt(b.areas.indexOf("*")>=0?"*":b.areas.join("|")))+'</b> del '+esc(alrDiaCorto(b.vig_desde))+' al '+esc(alrDiaCorto(b.vig_hasta))+', con lectura y cargo con selfie obligatorios. ¿Confirmas?</span>'+
       '<button type="button" class="al-btn" data-al-act="cancelar">Volver</button><button type="button" class="al-btn on" data-al-act="publicar-ok"'+(AL.publicando?' disabled':'')+'>'+(AL.publicando?'Publicando…':'Confirmar y publicar')+'</button>'
@@ -9269,7 +9269,7 @@ function alRecordatorio(a){
   });
   var txt=(a.prueba?"[PRUEBA] ":"")+"*Alerta SSOMA N.° "+(a.numero||"—")+"* · "+a.titulo+"\n"+
     "Vigente hasta el "+alrDiaCorto(a.vig_hasta)+". Aún falta el cargo de entrega de:\n"+lin.join("\n")+"\n\n"+
-    "La alerta aparece en el link de inspección SEG-F-010 al completar 1.1, 1.4 y 1.6: la leen en ese momento y cada técnico firma el cargo con su selfie en el celular.";
+    "La alerta aparece en el link de inspección SEG-F-010 al completar los datos de la sección 1: la leen en ese momento y cada técnico firma el cargo con su selfie en el celular.";
   alCopiar(txt, "Recordatorio copiado: pégalo en el grupo de WhatsApp.");
 }
 function alCopiar(txt, ok){

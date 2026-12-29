@@ -1977,7 +1977,7 @@ function alrLectorCuerpo(a){
 
 // Bloque del cargo. tecnicos=[{tipo,num,nombre,rol,ya}] · marcados={num:true} (ya tiene su selfie) · listo: ya se firmó en este celular.
 // V78.2: cada técnico toca su nombre y se toma una SELFIE (sustento del cargo). op.selfies={num:"data:image/jpeg…"},
-// op.procesando=num (foto en proceso), op.corregir: ofrece volver a 1.6 si un dato está mal. op.fotos (comprobante)=[{url,nombre}].
+// op.procesando=num (foto en proceso), op.corregir: ofrece volver a la identificación si un dato está mal (true o el ítem: "1.6" en cuadrilla, "1.4" en áreas individuales). op.fotos (comprobante)=[{url,nombre}].
 function alrCargoHtml(a, tecnicos, marcados, op){
   op=op||{};
   var sf=op.selfies||{};
@@ -2003,7 +2003,7 @@ function alrCargoHtml(a, tecnicos, marcados, op){
       '<button type="button" class="a-btn a-dark" data-alr="volver">Volver a la inspección</button>' :
     '<div class="a-decl">Con su selfie, cada técnico declara que leyó y entendió esta alerta y sus recomendaciones de SST. La foto se guarda solo como sustento del cargo para SSOMA.</div>'+
     '<button type="button" class="a-btn a-green" data-alr="firmar"'+(n<pend.length||!pend.length?' disabled':'')+'>Firmar cargo ('+n+' de '+pend.length+' selfies)'+(n===pend.length&&pend.length?' ✓':'')+'</button>'+
-    (op.corregir?'<button type="button" class="a-fix" data-alr="corregir">¿Falta alguien o un dato de 1.6 está mal? Corregir la identificación</button>':''));
+    (op.corregir?'<button type="button" class="a-fix" data-alr="corregir">¿Falta alguien o un dato de '+(op.corregir==="1.4"?"1.4":"1.6")+' está mal? Corregir la identificación</button>':''));
 }
 
 // Eventos internos del lector (relato, carrusel, foto ampliada). Se llama tras pintar.
@@ -2026,8 +2026,9 @@ function alrLectorEventos(root){
 }
 /* =====================================================================
    V78 · ALERTAS SSOMA EN EL FORMULARIO SEG-F-010
-   Cuando 1.1 (área y división), 1.4 (cuadrilla o personas) y 1.6 (técnicos con documento y
-   nombres) están completos, pregunta al servidor si hay alertas vigentes para esa área que
+   Cuando 1.1 (área y división), 1.4 (cuadrilla) y 1.6 (técnicos con documento y nombres)
+   están completos (en las áreas individuales, Networking e Inspección y Diseño, basta con
+   1.1 y 1.4, donde se registra a las personas), pregunta al servidor si hay alertas vigentes para esa área que
    alguno de esos técnicos aún no firmó. Si las hay: franja arriba, hoja inferior y lector.
    Cada técnico toca su nombre y se registra el cargo de entrega (uno por técnico).
    · El cargo se guarda al firmar, aparte de la inspección.
@@ -2040,9 +2041,11 @@ function alrLectorEventos(root){
      (título sobre la foto, «Para tu cuadrilla», franja verde «firmada» y comprobante).
    · V78.2 (29-dic): EN ESE MISMO MOMENTO. Ya no hay «Más tarde»: la hoja no se cierra, el
      lector no deja volver a la inspección hasta firmar, y tocar la inspección fuera de
-     «1. Datos generales» vuelve a abrir la alerta. Solo se puede corregir 1.1, 1.4 y 1.6.
+     «1. Datos generales» vuelve a abrir la alerta. Solo se puede corregir la sección 1.
      Todas bloquean el envío. Cada técnico firma con una SELFIE (cámara frontal, con sello de
      alerta, nombre, documento enmascarado y hora), que va al servidor con el cargo.
+   · V78.3 (29-dic): en las áreas individuales (Networking, Inspección y Diseño) los textos
+     dicen 1.4, donde ahí se registra a las personas, y no 1.6, que en esas áreas no existe.
    Usa del formulario: ST, ROLES, ENDPOINT_URL, esIndividual, areaComposite, render (no),
    validar, setCloudStatus, mostrarIr, closeSheet, irA, VAL_SEL. Solo ES5.
    ===================================================================== */
@@ -2069,7 +2072,8 @@ function alrFijarActivo(v){
 }
 
 function alrDocValido(tipo, num){ num=String(num||"").trim(); return tipo==="CE" ? /^[A-Za-z0-9]{9,12}$/.test(num) : /^[0-9]{8}$/.test(num); }
-// Técnicos de la inspección con documento y nombres completos. null si 1.1/1.4/1.6 aún no están completos.
+// Técnicos de la inspección con documento y nombres completos. null si la sección 1 aún no está completa
+// (1.1/1.4/1.6 en cuadrilla; 1.1/1.4 en las áreas individuales).
 function alrEquipo(){
   if(!ST.area || !ST.division) return null;
   var lista=[], i, x;
@@ -2245,8 +2249,12 @@ function alrPintar(){
 // «la cuadrilla 7» / «el técnico» / «los técnicos» (inspección individual)
 function alrQuien(eq){ return esIndividual() ? ((eq && eq.personas.length===1)?"el técnico":"los técnicos") : "la cuadrilla "+(eq?eq.cuadrilla:""); }
 function alrDivision(eq){ var d=String((eq&&eq.area)||"").split("▸"); return (d[1]||d[0]||"").trim(); }
-// Hoja inferior: aparece recién cuando 1.1, 1.4 y 1.6 están completos, ya con los datos de la cuadrilla.
-// V78.2: sin «Más tarde» y sin cerrarse tocando afuera; solo «Leer alerta» o corregir 1.6.
+// V78.3 · Ítem donde está el personal: 1.6 (técnicos de la cuadrilla) o 1.4 en las áreas
+// individuales (Networking, Inspección y Diseño), que no tienen cuadrilla ni ítem 1.6.
+function alrItemPers(){ return esIndividual() ? "1.4" : "1.6"; }
+function alrItemsIdent(){ return esIndividual() ? "1.1 y 1.4" : "1.1, 1.4 y 1.6"; }
+// Hoja inferior: aparece recién cuando la sección 1 está completa, ya con los datos de la cuadrilla o de las personas.
+// V78.2: sin «Más tarde» y sin cerrarse tocando afuera; solo «Leer alerta» o corregir la identificación.
 function alrHoja(i){
   var eq=alrEquipo(), pend=eq?alrConPendientes(eq):[], a=pend[i||0]; if(!a) return;
   var ov=document.getElementById("alrOv"), img=alrUrlCss((a.fotos&&a.fotos[0])||a.lamina||"");
@@ -2264,10 +2272,10 @@ function alrHoja(i){
     '<div class="alr-crew"><div class="alr-ct">'+(esIndividual()?'Para esta inspección':'Para tu cuadrilla')+'</div>'+
       '<div class="alr-cr">'+(esIndividual()?'':'<b>Cuadrilla '+alrEsc(eq.cuadrilla)+'</b> · ')+alrEsc(eq.area)+'</div>'+
       '<div class="alr-av">'+av+'<span>'+p.length+(p.length===1?' técnico firmará el cargo con su selfie':' técnicos firmarán el cargo con su selfie')+'</span></div>'+
-      '<div class="alr-src">✓ Datos tomados de tu inspección (1.1, 1.4 y 1.6)</div></div>'+
+      '<div class="alr-src">✓ Datos tomados de tu inspección ('+alrItemsIdent()+')</div></div>'+
     '<button type="button" class="alr-b red" data-alr-leer="'+alrEsc(a.id)+'">Leer alerta ahora · 1 min</button>'+
     '<small>Es obligatoria: la inspección sigue cuando cada técnico la lea y firme el cargo con su selfie.</small>'+
-    '<button type="button" class="alr-b ghost" data-alr-corregir="1">¿Falta alguien o un dato de 1.6 está mal? Corregir</button></div></div>';
+    '<button type="button" class="alr-b ghost" data-alr-corregir="1">¿Falta alguien o un dato de '+alrItemPers()+' está mal? Corregir</button></div></div>';
   ov.classList.add("on");
 }
 function alrCerrarHoja(){ var ov=document.getElementById("alrOv"); if(ov){ ov.classList.remove("on"); ov.innerHTML=""; } }
@@ -2318,7 +2326,7 @@ function alrPintarCargo(){
   var bk=document.querySelector('#alrRd .a-top [data-alr="cerrar"]');
   if(bk) bk.hidden=alrLectorObliga();                // V78.2: sin «←» hasta que firmen
   var eq=alrEquipo();
-  if(!eq){ box.innerHTML='<div class="a-msg">Completa los datos de los técnicos en 1.6 (documento y nombres) para firmar el cargo.</div><button type="button" class="a-btn a-dark" data-alr="corregir">Ir a 1.6</button>'; if(bk) bk.hidden=false; return; }
+  if(!eq){ box.innerHTML='<div class="a-msg">Completa los datos '+(esIndividual()?'de las personas':'de los técnicos')+' en '+alrItemPers()+' (documento y nombres) para firmar el cargo.</div><button type="button" class="a-btn a-dark" data-alr="corregir">Ir a '+alrItemPers()+'</button>'; if(bk) bk.hidden=false; return; }
   if(ALR.alertas.indexOf(a)<0){ box.innerHTML='<div class="a-msg">'+alrEsc(ALR.msg||"Esta alerta ya no está vigente.")+'</div><button type="button" class="a-btn a-dark" data-alr="volver">Volver a la inspección</button>';
     var sub=document.querySelector("#alrRd .a-top .a-t span"); if(sub) sub.textContent="Ya no está vigente"; if(bk) bk.hidden=false; return; }
   var tecnicos=eq.personas.filter(function(p){ return (a.faltan||[]).indexOf(p.num)>=0 || alrHecha(a.id, p.num); }).map(function(p){
@@ -2334,8 +2342,8 @@ function alrPintarCargo(){
   }
   var sf=ALR.sf[a.id]||{}, urls={};
   for(var k in sf){ if(sf[k]) urls[k]=sf[k].url; }
-  var sub2=(esIndividual()?'':'Cuadrilla '+eq.cuadrilla+' · ')+alrDivision(eq)+'. Datos de tu inspección (1.6), no escribes nada. Cada técnico toca su nombre y se toma una selfie:';
-  box.innerHTML=(ALR.msg?'<div class="a-msg">'+alrEsc(ALR.msg)+'</div>':'')+alrCargoHtml(a, tecnicos, ALR.marcados, { sub:sub2, selfies:urls, procesando:ALR.procesando, corregir:true,
+  var sub2=(esIndividual()?'':'Cuadrilla '+eq.cuadrilla+' · ')+alrDivision(eq)+'. Datos de tu inspección ('+alrItemPers()+'), no escribes nada. Cada técnico toca su nombre y se toma una selfie:';
+  box.innerHTML=(ALR.msg?'<div class="a-msg">'+alrEsc(ALR.msg)+'</div>':'')+alrCargoHtml(a, tecnicos, ALR.marcados, { sub:sub2, selfies:urls, procesando:ALR.procesando, corregir:alrItemPers(),
     subListo:(esIndividual()?'':'Cuadrilla '+eq.cuadrilla+' · ')+alrDivision(eq)+'. Ya firmaron:' });
   if(ALR.firmando){ var b=box.querySelector('[data-alr="firmar"]'); if(b){ b.disabled=true; b.textContent="Firmando y subiendo las selfies…"; } }
 }
@@ -2423,7 +2431,7 @@ function alrFirmar(){
     } else if(r.error==="selfie_invalida" && fir[r.indice]){
       var q=fir[r.indice]; delete sf[q.num]; delete ALR.marcados[q.num];
       ALR.msg="La selfie de "+alrNombreTec(q)+" no se pudo guardar: toca su nombre y tómala de nuevo.";
-    } else ALR.msg="No se pudo registrar el cargo: revisa los documentos y nombres de 1.6 e inténtalo de nuevo.";
+    } else ALR.msg="No se pudo registrar el cargo: revisa los documentos y nombres de "+alrItemPers()+" e inténtalo de nuevo.";
     alrPintarCargo(); alrPintar();
   });
 }
@@ -2492,13 +2500,13 @@ function alrBloqueo(){
     if(!ALR.abierto) return;
     if(alrLectorObliga()){                             // V78.2: el «atrás» del celular no saca de la alerta sin firmar
       try{ history.pushState({ alrLector:1 }, ""); ALR.hist=true; }catch(e){}
-      alrAviso("Primero lean la alerta y firmen el cargo con su selfie. Si un dato de 1.6 está mal, usa «Corregir» al final.");
+      alrAviso("Primero lean la alerta y firmen el cargo con su selfie. Si un dato de "+alrItemPers()+" está mal, usa «Corregir» al final.");
       return;
     }
     alrCerrarLector(true);
   });
   // V78.2: con una alerta pendiente, tocar la inspección fuera de «1. Datos generales» (o el pie
-  // con «Guardar») vuelve a abrir la alerta en vez de seguir. Corregir 1.1, 1.4 y 1.6 sí se puede.
+  // con «Guardar») vuelve a abrir la alerta en vez de seguir. Corregir la sección 1 sí se puede.
   function alrInterceptar(e){
     if(ALR.abierto || !alrHayPendiente()) return;
     var t=e.target; if(!t || !t.closest) return;
